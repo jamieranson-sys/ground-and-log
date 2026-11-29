@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ground & Log — Calm ADHD Reset, Park Pile & Pattern Tracker</title>
+  <title>Ground &amp; Log — Calm Reset, Park Pile &amp; Pattern Tracker</title>
   <!-- Google Fonts: Inter & Plus Jakarta Sans for soft, highly readable typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,7 +156,7 @@
   <!-- Toast Notification Banner (Replaces alert()) -->
   <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-[92%] bg-sage-700 text-white px-4 py-3 rounded-2xl shadow-lg text-sm font-medium flex items-center justify-between gap-3 transition-all">
     <span id="toast-message">Saved</span>
-    <button onclick="hideToast()" class="text-white/80 hover:text-white text-xs font-semibold px-2.5 py-1 rounded-xl bg-white/10">OK</button>
+    <button type="button" onclick="hideToast()" class="text-white/80 hover:text-white text-xs font-semibold px-2.5 py-1 rounded-xl bg-white/10">OK</button>
   </div>
 
   <!-- Top Sticky Header -->
@@ -175,13 +175,13 @@
             <h1 class="font-display font-bold text-base sm:text-lg text-charcoal leading-tight">Ground &amp; Log</h1>
             <span id="header-meds-badge" class="hidden px-2 py-0.5 rounded-full bg-slatecalm-100 text-slatecalm-700 text-[11px] font-bold"></span>
           </div>
-          <p class="text-[11px] text-stone-500 leading-tight truncate">Calm ADHD reset, park pile &amp; log</p>
+          <p class="text-[11px] text-stone-500 leading-tight truncate">Calm reset, park pile &amp; log</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <!-- Low-Stimulus Toggle Button -->
-        <button id="btn-low-stimulus" onclick="toggleLowStimulusMode()" aria-label="Toggle Low-Stimulus Mode" title="Calm visual mode (reduces motion & contrast)" class="p-2.5 rounded-2xl bg-sand/80 hover:bg-sand text-stone-700 transition flex items-center gap-1.5 text-xs font-medium">
+        <button id="btn-low-stimulus" type="button" onclick="toggleLowStimulusMode()" aria-label="Toggle Low-Stimulus Mode" title="Calm visual mode (reduces motion & contrast)" class="p-2.5 rounded-2xl bg-sand/80 hover:bg-sand text-stone-700 transition flex items-center gap-1.5 text-xs font-medium">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -190,7 +190,7 @@
         </button>
 
         <!-- Settings / Setup Button -->
-        <button onclick="openSettingsModal()" aria-label="Setup & Meds Start Date" class="p-2.5 rounded-2xl bg-sand/80 hover:bg-sand text-stone-700 transition flex items-center gap-1.5 text-xs font-medium">
+        <button type="button" onclick="openSettingsModal()" aria-label="Setup & Meds Start Date" class="p-2.5 rounded-2xl bg-sand/80 hover:bg-sand text-stone-700 transition flex items-center gap-1.5 text-xs font-medium">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -199,7 +199,7 @@
         </button>
 
         <!-- Always-Visible Safety Net Button -->
-        <button onclick="openSafetyModal()" class="px-3.5 py-2.5 rounded-2xl bg-softcoral-100 hover:bg-softcoral-500 hover:text-white text-softcoral-700 border border-softcoral-500/30 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm">
+        <button type="button" onclick="openSafetyModal()" class="px-3.5 py-2.5 rounded-2xl bg-softcoral-100 hover:bg-softcoral-500 hover:text-white text-softcoral-700 border border-softcoral-500/30 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
           </svg>
@@ -220,16 +220,16 @@
       <div class="bg-white rounded-3xl p-4 border border-sand shadow-sm">
         <div class="flex items-center justify-between text-xs font-semibold text-stone-500 mb-2.5">
           <span>GROUNDING MAP</span>
-          <button onclick="resetTriageFlow()" class="text-sage-600 hover:text-sage-700 underline underline-offset-2">Start Over</button>
+          <button type="button" onclick="resetTriageFlow()" class="text-sage-600 hover:text-sage-700 underline underline-offset-2">Start Over</button>
         </div>
         <div class="grid grid-cols-3 gap-2">
-          <button onclick="goToTriageStep(1)" id="pill-step-1" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold transition text-center bg-sage-600 text-white shadow-sm">
+          <button type="button" onclick="goToTriageStep(1)" id="pill-step-1" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold transition text-center bg-sage-600 text-white shadow-sm">
             1. 90s Reset
           </button>
-          <button onclick="goToTriageStep(2)" id="pill-step-2" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold transition text-center bg-sand/80 text-stone-700">
+          <button type="button" onclick="goToTriageStep(2)" id="pill-step-2" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold transition text-center bg-sand/80 text-stone-700">
             2. Pick State
           </button>
-          <button onclick="goToTriageStep(3)" id="pill-step-3" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold transition text-center bg-sand/80 text-stone-700">
+          <button type="button" onclick="goToTriageStep(3)" id="pill-step-3" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold transition text-center bg-sand/80 text-stone-700">
             3. 120s Action
           </button>
         </div>
@@ -261,7 +261,7 @@
         <!-- High-Contrast Expanding 90s Breathing Ring -->
         <div class="bg-sage-50 rounded-3xl p-6 border border-sage-200 flex flex-col items-center text-center space-y-4">
           <div class="relative w-44 h-44 flex items-center justify-center">
-            <!-- Outer Expanding Ring (High-Contrast Garfield Ginger & Slate Glow) -->
+            <!-- Outer Expanding Ring -->
             <div id="reset-expanding-halo" class="absolute inset-1 rounded-full border-4 border-dashed border-sage-500 bg-sage-200/35 pointer-events-none"></div>
             <!-- Secondary Soft Inner Ring -->
             <div id="reset-mid-ring" class="absolute inset-5 rounded-full border-2 border-slatecalm-500/50 bg-white/60 pointer-events-none"></div>
@@ -273,7 +273,7 @@
             </div>
           </div>
 
-          <!-- Optional Focus Mode Helper Card (Shown when 5-4-3-2-1 Look or Calm Shape is chosen) -->
+          <!-- Optional Focus Mode Helper Card -->
           <div id="focus-helper-box" class="hidden w-full max-w-sm bg-white rounded-2xl p-3.5 border border-sage-200 text-left space-y-2">
             <div class="flex items-center gap-3">
               <svg class="w-10 h-10 shrink-0 text-sage-600" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -296,7 +296,7 @@
           </div>
         </div>
 
-        <!-- 4 Physical Micro-Checks (Clean 2x2 Grid) -->
+        <!-- 4 Physical Micro-Checks -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <button type="button" onclick="toggleBodyCheck(this)" class="body-check text-left p-3.5 rounded-2xl border border-sand bg-cream hover:border-sage-500 transition flex items-center gap-3">
             <span class="w-7 h-7 rounded-xl bg-white border border-sand flex items-center justify-center text-sage-600 font-bold text-sm shrink-0">✓</span>
@@ -324,7 +324,7 @@
         </button>
       </div>
 
-      <!-- STEP 2: PICK YOUR STATE (3 CLEAR CARDS) -->
+      <!-- STEP 2: PICK YOUR STATE -->
       <div id="triage-step-2" class="hidden space-y-4 fade-in">
         <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-2">
           <span class="inline-block px-3 py-1 rounded-full bg-slatecalm-100 text-slatecalm-700 text-xs font-semibold">Step 2 of 3 • Pick only one</span>
@@ -332,7 +332,6 @@
           <p class="text-stone-600 text-sm sm:text-base">Don't over-analyse. Tap the card that feels closest.</p>
         </div>
 
-        <!-- Card A: First-Time Wall -->
         <button type="button" onclick="selectStateBranch('First-Time Wall')" class="w-full text-left bg-white hover:bg-warmamber-50/70 rounded-3xl p-5 border-2 border-sand hover:border-warmamber-500 transition shadow-sm group">
           <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-warmamber-100 text-warmamber-600 flex items-center justify-center shrink-0 mt-0.5">
@@ -349,7 +348,6 @@
           </div>
         </button>
 
-        <!-- Card B: Task Pile-Up -->
         <button type="button" onclick="selectStateBranch('Task Pile-Up')" class="w-full text-left bg-white hover:bg-slatecalm-50 rounded-3xl p-5 border-2 border-sand hover:border-slatecalm-500 transition shadow-sm group">
           <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-slatecalm-100 text-slatecalm-600 flex items-center justify-center shrink-0 mt-0.5">
@@ -360,13 +358,12 @@
             <div class="space-y-1">
               <h3 class="font-display font-bold text-lg text-charcoal group-hover:text-slatecalm-600 transition">Task Pile-Up</h3>
               <p class="text-sm text-stone-600 leading-relaxed">
-                Too many inputs, tabs, or jobs at once. My brain has frozen.
+                Too many inputs, tabs, or jobs at once. Dump them right in Step 3 or pull a random one from a folder.
               </p>
             </div>
           </div>
         </button>
 
-        <!-- Card C: Heavy / Low / Unsafe -->
         <button type="button" onclick="selectStateBranch('Heavy / Low')" class="w-full text-left bg-white hover:bg-softcoral-50 rounded-3xl p-5 border-2 border-sand hover:border-softcoral-500 transition shadow-sm group">
           <div class="flex items-start gap-4">
             <div class="w-12 h-12 rounded-2xl bg-softcoral-100 text-softcoral-600 flex items-center justify-center shrink-0 mt-0.5">
@@ -377,7 +374,7 @@
             <div class="space-y-1">
               <h3 class="font-display font-bold text-lg text-charcoal group-hover:text-softcoral-600 transition">Heavy / Low / Unsafe</h3>
               <p class="text-sm text-stone-600 leading-relaxed">
-                Feeling flat, hopeless, or overwhelmed by dark thoughts while sertraline settles in.
+                Feeling flat, hopeless, or overwhelmed by dark thoughts while medication settles in.
               </p>
             </div>
           </div>
@@ -386,8 +383,6 @@
 
       <!-- STEP 3: LIVE 120-SECOND ACTION TIMER & BEFORE/AFTER LOGGING -->
       <div id="triage-step-3" class="hidden space-y-5 fade-in">
-
-        <!-- Branch A & B: Live 120-Second Micro-Action Timer -->
         <div id="branch-action-120s" class="bg-white rounded-3xl p-5 sm:p-6 border border-sand shadow-sm space-y-5">
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
@@ -396,8 +391,45 @@
             </div>
             <h2 id="branch-headline" class="font-display text-xl sm:text-2xl font-bold text-charcoal">Just 120 seconds—then full permission to stop</h2>
             <p id="branch-subcopy" class="text-stone-600 text-sm leading-relaxed">
-              Watching seconds tick down gives your ADHD brain a clear finish line. You don't have to finish—just poke at one tiny piece for 120s.
+              120 seconds is a low-friction starter spark—not a finish line. Poke at one tiny piece, or stop guilt-free when it ends.
             </p>
+          </div>
+
+          <!-- Inline Brain Dump + Folder Random Pick for Task Pile-Up -->
+          <div id="inline-pile-up-box" class="bg-slatecalm-50/80 rounded-2xl p-4 border border-slatecalm-500/20 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slatecalm-700">Quick Dump &amp; Random Folder Pick</span>
+              <span class="text-[11px] text-stone-500">Existing or new folder</span>
+            </div>
+
+            <textarea
+              id="inline-pile-dump-input"
+              rows="2"
+              placeholder="Dump messy thoughts or jobs (one per line) before starting..."
+              class="w-full p-3 rounded-xl bg-white border border-sand focus:border-slatecalm-500 focus:outline-none text-xs sm:text-sm text-charcoal"
+            ></textarea>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="step3-folder-select" aria-label="Choose existing folder for parking or random pick" class="flex-1 px-3 py-2.5 rounded-xl bg-white border border-sand text-xs font-semibold text-charcoal focus:border-sage-500 focus:outline-none"></select>
+              <button type="button" onclick="dumpInlineLinesToFolder()" class="px-3.5 py-2.5 rounded-xl bg-slatecalm-600 hover:bg-slatecalm-700 text-white text-xs font-semibold transition">
+                Dump to Folder
+              </button>
+              <button type="button" onclick="pickRandomTaskFromSelectedFolder()" class="px-3.5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition">
+                Random Pick
+              </button>
+            </div>
+
+            <div class="flex gap-2 pt-0.5">
+              <input
+                id="inline-new-folder-input"
+                type="text"
+                placeholder="New folder name (e.g. Placement Prep, Essay 2)..."
+                class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-sand text-xs text-charcoal focus:border-sage-500 focus:outline-none"
+              />
+              <button type="button" onclick="createFolderFromQuickDump()" class="px-3.5 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-700 text-xs font-semibold transition shrink-0">
+                + Add folder
+              </button>
+            </div>
           </div>
 
           <!-- Single Task Spotlight Box -->
@@ -405,9 +437,24 @@
             <label for="active-120s-task" class="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">Your ONE focus for these 120 seconds:</label>
             <div class="flex gap-2">
               <input id="active-120s-task" type="text" placeholder="e.g. Open lecture slides & read 1 heading..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-sand text-sm font-medium text-charcoal focus:border-sage-500 focus:outline-none" />
-              <button type="button" onclick="pullNextFromParkPile()" title="Pull top item from Park Pile" class="px-3 py-2.5 rounded-xl bg-slatecalm-100 hover:bg-slatecalm-500 hover:text-white text-slatecalm-700 text-xs font-semibold transition shrink-0">
+              <button type="button" onclick="pullNextFromParkPile()" title="Pull top item from Park Pile" class="px-3.5 py-2.5 rounded-xl bg-slatecalm-100 hover:bg-slatecalm-500 hover:text-white text-slatecalm-700 text-xs font-semibold transition shrink-0">
                 Pull from Pile
               </button>
+            </div>
+            <!-- Quick folder picker & creator for a new assignment or situation -->
+            <div class="pt-1 flex flex-col sm:flex-row gap-2">
+              <select id="action-120s-folder-select" aria-label="Choose folder for this 120s task" class="px-3 py-2 rounded-xl bg-white border border-sand text-xs font-semibold text-charcoal focus:border-sage-500 focus:outline-none">
+                <option value="Uni & Placement">Folder: Uni &amp; Placement</option>
+                <option value="Quick 120s Wins">Folder: Quick 120s Wins</option>
+                <option value="Life & Admin">Folder: Life &amp; Admin</option>
+                <option value="Later / Someday">Folder: Later / Someday</option>
+              </select>
+              <div class="flex gap-1.5 flex-1 min-w-0">
+                <input id="action-120s-new-folder" type="text" placeholder="New assignment or situation folder..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-sand text-xs text-charcoal focus:border-sage-500 focus:outline-none" />
+                <button type="button" onclick="createFolderFrom120sAction()" class="px-3 py-2 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-700 text-xs font-semibold transition shrink-0">
+                  + Add folder
+                </button>
+              </div>
             </div>
           </div>
 
@@ -430,15 +477,13 @@
             <div class="space-y-1">
               <p class="text-xs font-bold uppercase tracking-widest text-sage-700">Live Seconds Countdown</p>
               <div id="timer-120s-display" class="font-display text-6xl sm:text-7xl font-bold text-charcoal tabular-nums tracking-tight">120s</div>
-              <p id="timer-120s-status" class="text-xs text-stone-500">Finite &amp; safe. Stop the second it hits 0s if you want.</p>
+              <p id="timer-120s-status" class="text-xs text-stone-500">120s is enough to start a tiny piece—not finish everything. Stop at 0s if you want.</p>
             </div>
 
-            <!-- Smooth Progress Bar -->
             <div class="w-full h-3.5 bg-sage-200/70 rounded-full overflow-hidden">
               <div id="timer-120s-bar" class="h-full bg-sage-600 rounded-full transition-all duration-300" style="width: 100%"></div>
             </div>
 
-            <!-- Timer Controls -->
             <div class="flex flex-wrap justify-center gap-2.5 pt-1">
               <button id="btn-toggle-120s" type="button" onclick="toggle120sTimer()" class="px-6 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-base transition shadow-sm">
                 Start 120s
@@ -460,7 +505,6 @@
               <p class="text-xs text-stone-600">Tap any context tags so you can spot patterns later:</p>
             </div>
 
-            <!-- 1-Tap Context Tags -->
             <div class="flex flex-wrap gap-1.5" id="triage-context-tags">
               <button type="button" onclick="toggleContextTag(this, 'Poor sleep')" class="ctx-tag px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-medium text-stone-700 transition">Poor sleep</button>
               <button type="button" onclick="toggleContextTag(this, 'Skipped food')" class="ctx-tag px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-medium text-stone-700 transition">Skipped food</button>
@@ -470,13 +514,20 @@
               <button type="button" onclick="toggleContextTag(this, 'First-time skill')" class="ctx-tag px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-medium text-stone-700 transition">First-time skill</button>
             </div>
 
-            <!-- After Overwhelm Slider -->
             <div class="bg-white rounded-2xl p-3.5 border border-sand space-y-2">
               <div class="flex justify-between items-center text-xs font-semibold text-stone-600">
                 <span>Overwhelm AFTER reset:</span>
                 <span id="post-overwhelm-label" class="px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 font-bold">2 / 5</span>
               </div>
               <input id="post-overwhelm-slider" type="range" min="1" max="5" value="2" oninput="document.getElementById('post-overwhelm-label').textContent = this.value + ' / 5'" class="w-full" />
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 border border-sand space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="improve-next-time-input" class="text-xs font-semibold text-stone-700">How can I improve next time? (optional)</label>
+                <span class="text-[10px] text-stone-400">Tiny tweak only</span>
+              </div>
+              <input id="improve-next-time-input" type="text" placeholder="e.g. Open tab first, have water nearby, start with 1 line..." class="w-full px-3 py-2 rounded-xl bg-cream border border-sand text-xs text-charcoal focus:border-sage-500 focus:outline-none" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -490,13 +541,13 @@
           </div>
         </div>
 
-        <!-- Branch C: Heavy / Low / Unsafe (Immediate Safety Net Card) -->
+        <!-- Branch C: Heavy / Low / Unsafe -->
         <div id="branch-heavy-low" class="hidden bg-softcoral-50 rounded-3xl p-6 border-2 border-softcoral-500/40 shadow-sm space-y-5">
           <div class="space-y-2">
             <span class="inline-block px-3 py-1 rounded-full bg-softcoral-100 text-softcoral-700 text-xs font-semibold">Immediate Support • You don't have to carry this solo</span>
             <h2 class="font-display text-xl sm:text-2xl font-bold text-charcoal">Stop trying to fix anything right now</h2>
             <p class="text-stone-700 text-sm sm:text-base leading-relaxed">
-              When your mood drops heavy or sertraline is settling into your system, your brain lies to you and says you're stuck forever. <strong>You are not.</strong> Your only job right now is staying safe and letting someone in.
+              When your mood drops heavy or medication is settling in, heavy thoughts can feel permanent even when they aren't. <strong>You are not alone.</strong> Your only job right now is staying safe and letting someone in.
             </p>
           </div>
 
@@ -536,7 +587,7 @@
     </section>
 
     <!-- =====================================================================
-         VIEW 2: MULTI-LINE PARK PILE & FOLDER-ORGANIZED JOB LIST (TODOIST READY)
+         VIEW 2: MULTI-LINE PARK PILE & FOLDER-ORGANIZED JOB LIST
          ===================================================================== -->
     <section id="view-park" class="hidden space-y-5 fade-in">
       <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-4">
@@ -544,7 +595,7 @@
           <span class="inline-block px-3 py-1 rounded-full bg-slatecalm-100 text-slatecalm-700 text-xs font-semibold">Brain Dump • Get it out of your head</span>
           <h2 class="font-display text-xl font-bold text-charcoal">Multi-Line Park Pile</h2>
           <p class="text-xs sm:text-sm text-stone-500">
-            Dump as many lines as you want—<strong>one job per line</strong> (or paste a messy list). We'll split every line into a tickable job automatically.
+            Dump as many lines as you want—<strong>one job per line</strong>. You don't have to order them; pick a folder or grab a random one when ready.
           </p>
         </div>
 
@@ -556,14 +607,22 @@
         ></textarea>
 
         <div class="flex flex-col sm:flex-row gap-2.5">
-          <select id="park-folder-select" aria-label="Choose folder" class="px-4 py-3.5 rounded-2xl bg-cream border border-sand text-sm font-semibold text-charcoal focus:border-sage-500 focus:outline-none">
-            <option value="Uni & Placement">Folder: Uni &amp; Placement</option>
-            <option value="Quick 120s Wins">Folder: Quick 120s Wins</option>
-            <option value="Life & Admin">Folder: Life &amp; Admin</option>
-            <option value="Later / Someday">Folder: Later / Someday</option>
-          </select>
+          <select id="park-folder-select" aria-label="Choose folder" class="px-4 py-3.5 rounded-2xl bg-cream border border-sand text-sm font-semibold text-charcoal focus:border-sage-500 focus:outline-none"></select>
           <button type="button" onclick="addMultiLineParkItems()" class="flex-1 py-3.5 px-5 rounded-2xl bg-slatecalm-600 hover:bg-slatecalm-700 text-white font-semibold text-sm transition shadow-sm">
             Park All Lines into Folder
+          </button>
+        </div>
+
+        <!-- Create New Custom Folder Row -->
+        <div class="pt-2 border-t border-sand flex flex-col sm:flex-row gap-2">
+          <input
+            id="new-folder-name-input"
+            type="text"
+            placeholder="New folder name (e.g. Placement Prep, Essays, Quick Reset)..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-cream border border-sand text-xs sm:text-sm text-charcoal focus:border-sage-500 focus:outline-none"
+          />
+          <button type="button" onclick="createCustomFolder()" class="px-4 py-2.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-700 text-xs sm:text-sm font-semibold transition shrink-0">
+            + Add Folder
           </button>
         </div>
       </div>
@@ -575,6 +634,9 @@
             <p id="park-count-subtitle" class="text-xs text-stone-500">0 open jobs parked</p>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="pickRandomFromCurrentFolder()" class="px-3.5 py-2 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs transition">
+              Random 120s Pick
+            </button>
             <button type="button" onclick="copyForTodoist()" class="px-3.5 py-2 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-700 font-semibold text-xs transition flex items-center gap-1.5">
               <span>Copy for Todoist</span>
             </button>
@@ -584,13 +646,7 @@
           </div>
         </div>
 
-        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="folder-filter-tabs">
-          <button type="button" onclick="setFolderFilter('All')" class="folder-tab shrink-0 px-3.5 py-2 rounded-2xl bg-charcoal text-white text-xs font-semibold transition">All Folders</button>
-          <button type="button" onclick="setFolderFilter('Uni & Placement')" class="folder-tab shrink-0 px-3.5 py-2 rounded-2xl bg-cream text-stone-700 border border-sand text-xs font-semibold transition">Uni &amp; Placement</button>
-          <button type="button" onclick="setFolderFilter('Quick 120s Wins')" class="folder-tab shrink-0 px-3.5 py-2 rounded-2xl bg-cream text-stone-700 border border-sand text-xs font-semibold transition">Quick 120s Wins</button>
-          <button type="button" onclick="setFolderFilter('Life & Admin')" class="folder-tab shrink-0 px-3.5 py-2 rounded-2xl bg-cream text-stone-700 border border-sand text-xs font-semibold transition">Life &amp; Admin</button>
-          <button type="button" onclick="setFolderFilter('Later / Someday')" class="folder-tab shrink-0 px-3.5 py-2 rounded-2xl bg-cream text-stone-700 border border-sand text-xs font-semibold transition">Later / Someday</button>
-        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="folder-filter-tabs"></div>
 
         <div id="park-items-list" class="space-y-2.5"></div>
       </div>
@@ -629,9 +685,9 @@
             Frozen by uni work
           </button>
           <button type="button" onclick="sendCoachMessage('I tried something new and feel frustrated I am bad at it')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-white hover:bg-sage-50 border border-sand text-xs font-medium text-stone-700 transition shadow-sm">
-            Frustrated I'm bad at something
+            Frustrated on first try
           </button>
-          <button type="button" onclick="sendCoachMessage('My head feels heavy and sertraline is making me tired')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-white hover:bg-sage-50 border border-sand text-xs font-medium text-stone-700 transition shadow-sm">
+          <button type="button" onclick="sendCoachMessage('My head feels heavy and my medication is making me tired')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-white hover:bg-sage-50 border border-sand text-xs font-medium text-stone-700 transition shadow-sm">
             Tired / meds adjusting
           </button>
           <button type="button" onclick="sendCoachMessage('I just want to vent for a minute')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-white hover:bg-sage-50 border border-sand text-xs font-medium text-stone-700 transition shadow-sm">
@@ -651,7 +707,7 @@
     </section>
 
     <!-- =====================================================================
-         VIEW 4: PATTERNS, LOGS, MEDS COUNTER & CSV/JSON DATA ANALYSIS
+         VIEW 4: PATTERNS, WEEKLY GEMINI ANALYSIS, LOGS & EXPORT
          ===================================================================== -->
     <section id="view-patterns" class="hidden space-y-5 fade-in">
       <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-4">
@@ -693,6 +749,25 @@
         <button type="button" onclick="saveManualFeelingLog()" class="w-full py-3.5 px-5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm sm:text-base transition shadow-sm">
           Save Check-In
         </button>
+      </div>
+
+      <!-- Weekly Gemini Analysis Card -->
+      <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 text-[11px] font-semibold mb-1">Weekly Reflection</span>
+            <h3 class="font-display font-bold text-lg text-charcoal">Analyse the Week</h3>
+          </div>
+          <button id="btn-analyse-week" type="button" onclick="analyseWeekWithGemini()" class="px-4 py-2.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition shadow-sm">
+            Analyse Week
+          </button>
+        </div>
+        <p class="text-xs text-stone-500 leading-relaxed">
+          Reviews what you have felt this week, your "improve next time" notes, and short low-friction tweaks to try next.
+        </p>
+        <div id="weekly-analysis-output" class="bg-cream rounded-2xl p-4 border border-sand text-xs sm:text-sm text-stone-700 leading-relaxed space-y-2">
+          Tap <strong>Analyse Week</strong> to review this week's feelings, improvement notes, and short next steps.
+        </div>
       </div>
 
       <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-5">
@@ -915,10 +990,10 @@
         </div>
 
         <div class="space-y-1.5">
-          <label for="cfg-gemini-key" class="text-xs font-semibold text-stone-600">Gemini API Key (for live AI Check-In responses)</label>
+          <label for="cfg-gemini-key" class="text-xs font-semibold text-stone-600">Gemini API Key (for live AI Check-In &amp; Weekly Review)</label>
           <input id="cfg-gemini-key" type="password" placeholder="AIzaSy..." class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-sm focus:border-sage-500 focus:outline-none" />
           <p class="text-[11px] text-stone-500 leading-relaxed">
-            Without a key, the Check-In Coach still works using built-in ADHD-friendly grounding prompts. With a Gemini API key, it adapts naturally to whatever you write.
+            Without a key, check-ins and weekly reviews still work locally. With a Gemini API key, AI replies tailor guidance to your setup and recent entries.
           </p>
         </div>
 
@@ -928,7 +1003,7 @@
           <label class="flex items-start justify-between gap-3 cursor-pointer">
             <div>
               <span class="text-xs sm:text-sm font-semibold text-charcoal block">Coach Memory (Recent Chats &amp; Context)</span>
-              <span class="text-[11px] text-stone-500 block leading-snug">Saves turns in IndexedDB and sends recent turns plus a compact summary of recent feelings, Sertraline Day, and parked/open tasks to Gemini.</span>
+              <span class="text-[11px] text-stone-500 block leading-snug">Saves turns in IndexedDB and sends recent turns plus a compact summary of recent feelings, medication day, and parked/open tasks.</span>
             </div>
             <input id="cfg-coach-memory" type="checkbox" class="mt-1 w-5 h-5 accent-sage-600 rounded shrink-0" checked />
           </label>
@@ -1017,9 +1092,17 @@
     const STORAGE_KEYS = {
       LOGS: 'ground_and_log_entries_v2',
       PARK: 'ground_and_log_park_items_v2',
+      FOLDERS: 'ground_and_log_custom_folders_v1',
       SETTINGS: 'ground_and_log_settings_v2',
       COACH: 'ground_and_log_coach_turns_v1'
     };
+
+    const DEFAULT_FOLDERS = [
+      'Uni & Placement',
+      'Quick 120s Wins',
+      'Life & Admin',
+      'Later / Someday'
+    ];
 
     const DB_CONFIG = {
       NAME: 'GroundAndLogDB',
@@ -1030,6 +1113,7 @@
     let memoryCache = {
       logs: [],
       parkItems: [],
+      folders: [],
       settings: {},
       coachTurns: []
     };
@@ -1064,7 +1148,7 @@
         chips: ["I'll grab water now", "Had food/water recently", "Too frozen to move yet"]
       },
       {
-        reply: "That makes total sense, especially while your brain is unmedicated for ADHD and adjusting to sertraline. Do you want to pick ONE tiny 120-second step together, or offload everything into your Park Pile?",
+        reply: "That makes total sense, especially when your brain is juggling unmedicated ADHD friction and medication adjustments. Do you want to pick ONE tiny 120-second step together, or offload everything into your Park Pile?",
         chips: ["Do a 120s micro-step", "Dump thoughts in Park Pile", "I feel really low / heavy"]
       },
       {
@@ -1151,6 +1235,7 @@
 
       memoryCache.logs = await readWithMigration(STORAGE_KEYS.LOGS, []);
       memoryCache.parkItems = await readWithMigration(STORAGE_KEYS.PARK, []);
+      memoryCache.folders = await readWithMigration('ground_and_log_custom_folders_v1', []);
       memoryCache.settings = await readWithMigration(STORAGE_KEYS.SETTINGS, {});
       memoryCache.coachTurns = await readWithMigration(STORAGE_KEYS.COACH, []);
     }
@@ -1159,6 +1244,8 @@
       await hydrateFromDatabase();
       loadSettingsIntoUI();
       setFocusMode('halo');
+      syncFolderSelectors();
+      renderFolderControls();
       renderParkItems();
       renderPatternsAndHistory();
       initCoachChat();
@@ -1178,113 +1265,60 @@
     });
 
     // =========================================================================
-    // NAVIGATION, FOCUS MODES & LOW-STIMULUS MODE
+    // TAB NAVIGATION, TRIAGE FLOW, FOCUS MODES & CALM VIEW HELPERS
     // =========================================================================
-    function applyLowStimulusVisuals(enabled) {
-      document.body.classList.toggle('low-stimulus', Boolean(enabled));
-      const btn = document.getElementById('btn-low-stimulus');
-      if (btn) {
-        btn.classList.toggle('bg-sage-100', Boolean(enabled));
-        btn.classList.toggle('text-sage-700', Boolean(enabled));
-      }
-      update90RingAnimationState();
-    }
-
-    async function toggleLowStimulusMode() {
-      const existing = getAppSettings();
-      const nextVal = !Boolean(existing.lowStimulus);
-      const updated = { ...existing, lowStimulus: nextVal };
-      memoryCache.settings = updated;
-      await idbSet(STORAGE_KEYS.SETTINGS, updated);
-      applyLowStimulusVisuals(nextVal);
-      showToast(nextVal ? 'Calm View enabled.' : 'Standard view restored.');
-    }
-
-    function setFocusMode(mode) {
-      currentFocusMode = mode;
-      const modes = ['halo', 'look', 'shape'];
-      modes.forEach(m => {
-        const btn = document.getElementById(`focus-btn-${m}`);
-        if (!btn) return;
-        const active = m === mode;
-        btn.classList.toggle('bg-sage-600', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('bg-cream', !active);
-        btn.classList.toggle('text-stone-700', !active);
-        btn.classList.toggle('border', !active);
-        btn.classList.toggle('border-sand', !active);
-      });
-
-      const helperBox = document.getElementById('focus-helper-box');
-      const helperText = document.getElementById('focus-helper-text');
-      if (helperBox && helperText) {
-        if (mode === 'look') {
-          helperBox.classList.remove('hidden');
-          helperText.textContent = '5-4-3-2-1 Look: spot 5 calm objects around you, 4 textures, 3 sounds, 2 smells, 1 breath.';
-        } else if (mode === 'shape') {
-          helperBox.classList.remove('hidden');
-          helperText.textContent = 'Calm Shape: let your eyes trace the rounded square and inner circle slowly with no rush.';
-        } else {
-          helperBox.classList.add('hidden');
-        }
-      }
-      update90TimerUI();
-    }
-
     function switchTab(tabName) {
       const tabs = ['reset', 'park', 'coach', 'patterns'];
       tabs.forEach(t => {
-        const section = document.getElementById(`view-${t}`);
-        const navBtn = document.getElementById(`nav-${t}`);
-        if (section) section.classList.toggle('hidden', t !== tabName);
-        if (navBtn) {
+        const viewEl = document.getElementById(`view-${t}`);
+        const navEl = document.getElementById(`nav-${t}`);
+        if (viewEl) viewEl.classList.toggle('hidden', t !== tabName);
+        if (navEl) {
           if (t === tabName) {
-            navBtn.classList.add('bg-sage-100', 'text-sage-700');
-            navBtn.classList.remove('text-stone-500');
+            navEl.classList.remove('text-stone-500', 'hover:bg-cream');
+            navEl.classList.add('bg-sage-100', 'text-sage-700');
           } else {
-            navBtn.classList.remove('bg-sage-100', 'text-sage-700');
-            navBtn.classList.add('text-stone-500');
+            navEl.classList.remove('bg-sage-100', 'text-sage-700');
+            navEl.classList.add('text-stone-500', 'hover:bg-cream');
           }
         }
       });
 
-      if (tabName === 'park') renderParkItems();
-      if (tabName === 'patterns') renderPatternsAndHistory();
-      if (tabName === 'coach') {
+      if (tabName === 'park') {
+        syncFolderSelectors();
+        renderFolderControls();
+        renderParkItems();
+      } else if (tabName === 'coach') {
         maybeOfferReturnCheckInPrompt();
-        checkScheduledReminderToast();
+      } else if (tabName === 'patterns') {
+        renderPatternsAndHistory();
       }
     }
 
-    function getMedsDayNumber() {
-      const startDateStr = getAppSettings().sertralineStartDate;
-      if (!startDateStr) return null;
-      const start = new Date(`${startDateStr}T00:00:00`);
-      if (Number.isNaN(start.getTime())) return null;
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      const diffDays = Math.floor((today.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
-      return diffDays >= 0 ? diffDays + 1 : 1;
-    }
-
-    // =========================================================================
-    // INTERACTIVE GROUNDING MAP (90s BODY RESET -> STATE -> 120s ACTION)
-    // =========================================================================
     function goToTriageStep(stepNum) {
-      [1, 2, 3].forEach(num => {
-        const panel = document.getElementById(`triage-step-${num}`);
-        const pill = document.getElementById(`pill-step-${num}`);
-        if (panel) panel.classList.toggle('hidden', num !== stepNum);
-        if (pill) {
-          if (num === stepNum) {
-            pill.classList.add('bg-sage-600', 'text-white', 'shadow-sm');
-            pill.classList.remove('bg-sand/80', 'text-stone-700');
-          } else {
-            pill.classList.remove('bg-sage-600', 'text-white', 'shadow-sm');
-            pill.classList.add('bg-sand/80', 'text-stone-700');
-          }
+      const step1 = document.getElementById('triage-step-1');
+      const step2 = document.getElementById('triage-step-2');
+      const step3 = document.getElementById('triage-step-3');
+
+      if (step1) step1.classList.toggle('hidden', stepNum !== 1);
+      if (step2) step2.classList.toggle('hidden', stepNum !== 2);
+      if (step3) step3.classList.toggle('hidden', stepNum !== 3);
+
+      [1, 2, 3].forEach(n => {
+        const pill = document.getElementById(`pill-step-${n}`);
+        if (!pill) return;
+        if (n === stepNum) {
+          pill.classList.remove('bg-sand/80', 'text-stone-700');
+          pill.classList.add('bg-sage-600', 'text-white', 'shadow-sm');
+        } else {
+          pill.classList.remove('bg-sage-600', 'text-white', 'shadow-sm');
+          pill.classList.add('bg-sand/80', 'text-stone-700');
         }
       });
+
+      if (stepNum === 3) {
+        syncStep3BranchUI();
+      }
     }
 
     function resetTriageFlow() {
@@ -1296,47 +1330,267 @@
         btn.classList.add('bg-white', 'text-stone-700', 'border-sand');
       });
       document.querySelectorAll('.body-check').forEach(btn => {
-        btn.classList.remove('bg-sage-100', 'border-sage-500');
-        btn.classList.add('bg-cream', 'border-sand');
+        btn.classList.remove('border-sage-600', 'bg-sage-50');
+        btn.classList.add('border-sand', 'bg-cream');
       });
       goToTriageStep(1);
     }
 
-    function toggleBodyCheck(btn) {
-      const checked = btn.classList.toggle('bg-sage-100');
-      btn.classList.toggle('border-sage-500', checked);
-      btn.classList.toggle('bg-cream', !checked);
-      btn.classList.toggle('border-sand', !checked);
+    function selectStateBranch(triggerName) {
+      currentTrigger = triggerName;
+      goToTriageStep(3);
     }
 
-    function selectStateBranch(stateName) {
-      currentTrigger = stateName;
-      goToTriageStep(3);
+    function syncStep3BranchUI() {
+      const actionBox = document.getElementById('branch-action-120s');
+      const heavyBox = document.getElementById('branch-heavy-low');
+      const inlinePileBox = document.getElementById('inline-pile-up-box');
+      const badgeEl = document.getElementById('branch-badge');
+      const headlineEl = document.getElementById('branch-headline');
+      const subcopyEl = document.getElementById('branch-subcopy');
 
-      const actionCard = document.getElementById('branch-action-120s');
-      const heavyCard = document.getElementById('branch-heavy-low');
-      const badge = document.getElementById('branch-badge');
-      const headline = document.getElementById('branch-headline');
-      const subcopy = document.getElementById('branch-subcopy');
+      syncFolderSelectors();
+      const step3Select = document.getElementById('step3-folder-select');
+      if (step3Select) {
+        const folders = getAllFolders();
+        const prev = step3Select.value;
+        step3Select.innerHTML = [
+          '<option value="All">Random from: Any Folder</option>',
+          ...folders.map(f => `<option value="${escapeHtml(f)}">Folder: ${escapeHtml(f)}</option>`)
+        ].join('');
+        if (prev && Array.from(step3Select.options).some(o => o.value === prev)) {
+          step3Select.value = prev;
+        }
+      }
 
-      if (stateName === 'Heavy / Low') {
-        if (actionCard) actionCard.classList.add('hidden');
-        if (heavyCard) heavyCard.classList.remove('hidden');
+      if (currentTrigger === 'Heavy / Low') {
+        if (actionBox) actionBox.classList.add('hidden');
+        if (heavyBox) heavyBox.classList.remove('hidden');
         return;
       }
 
-      if (heavyCard) heavyCard.classList.add('hidden');
-      if (actionCard) actionCard.classList.remove('hidden');
-
-      if (stateName === 'First-Time Wall') {
-        if (badge) badge.textContent = 'First-Time Wall • 120s Messy Start';
-        if (headline) headline.textContent = 'Being clunky on day one is normal, not proof you can’t do it';
-        if (subcopy) subcopy.textContent = 'Give yourself permission to do a rough, imperfect 120-second attempt—then stop guilt-free.';
-      } else {
-        if (badge) badge.textContent = 'Task Pile-Up • 120s Single Focus';
-        if (headline) headline.textContent = 'Just 120 seconds on ONE tiny piece—then stop';
-        if (subcopy) subcopy.textContent = 'You do not have to clear the whole pile right now. Park the rest and stay with one small step for 120s.';
+      if (actionBox) actionBox.classList.remove('hidden');
+      if (heavyBox) heavyBox.classList.add('hidden');
+      if (inlinePileBox) {
+        inlinePileBox.classList.toggle('hidden', currentTrigger !== 'Task Pile-Up');
       }
+
+      if (currentTrigger === 'First-Time Wall') {
+        if (badgeEl) badgeEl.textContent = 'First-Time Wall • Messy Start';
+        if (headlineEl) headlineEl.textContent = 'Day-one clumsiness is normal—just do 120s';
+        if (subcopyEl) subcopyEl.textContent = 'You do not have to be smooth or fast on a first try. Give one tiny step 120 seconds, then stop guilt-free.';
+      } else if (currentTrigger === 'Task Pile-Up') {
+        if (badgeEl) badgeEl.textContent = 'Task Pile-Up • Dump & Pick';
+        if (headlineEl) headlineEl.textContent = 'Park the pile or grab a random task for 120s';
+        if (subcopyEl) subcopyEl.textContent = 'Dump scattered lines into a folder or pull a random unranked job—120 seconds is just to get a foot in the door.';
+      } else {
+        if (badgeEl) badgeEl.textContent = '120-Second Reset';
+        if (headlineEl) headlineEl.textContent = 'Just 120 seconds—then full permission to stop';
+        if (subcopyEl) subcopyEl.textContent = '120 seconds is a low-friction starter spark—not a finish line. Poke at one tiny piece, or stop guilt-free when it ends.';
+      }
+    }
+
+    function setFocusMode(mode) {
+      currentFocusMode = mode;
+      const modes = ['halo', 'look', 'shape'];
+      modes.forEach(m => {
+        const btn = document.getElementById(`focus-btn-${m}`);
+        if (!btn) return;
+        if (m === mode) {
+          btn.classList.remove('bg-cream', 'hover:bg-sand', 'border', 'border-sand', 'text-stone-700');
+          btn.classList.add('bg-sage-600', 'text-white');
+        } else {
+          btn.classList.remove('bg-sage-600', 'text-white');
+          btn.classList.add('bg-cream', 'hover:bg-sand', 'border', 'border-sand', 'text-stone-700');
+        }
+      });
+
+      const helperBox = document.getElementById('focus-helper-box');
+      const helperText = document.getElementById('focus-helper-text');
+      if (helperBox && helperText) {
+        if (mode === 'look') {
+          helperBox.classList.remove('hidden');
+          helperText.textContent = 'Gently name 5 things you can see, 4 physical textures you can touch, and 3 sounds around you.';
+        } else if (mode === 'shape') {
+          helperBox.classList.remove('hidden');
+          helperText.textContent = 'Let your eyes trace the rounded square and inner circle slowly while keeping your jaw unclenched.';
+        } else {
+          helperBox.classList.add('hidden');
+        }
+      }
+      update90TimerUI();
+    }
+
+    function update90TimerUI() {
+      const displayEl = document.getElementById('reset-timer-display');
+      const cueEl = document.getElementById('reset-breath-cue');
+      const startBtn = document.getElementById('btn-start-reset-timer');
+      const clampedSec = Math.max(0, Math.ceil(reset90RemainingSec));
+
+      if (displayEl) {
+        displayEl.textContent = `${clampedSec}s`;
+      }
+
+      if (cueEl) {
+        if (!reset90Running && clampedSec === RESET_90_DURATION_SEC) {
+          cueEl.textContent = currentFocusMode === 'look'
+            ? '5-4-3-2-1 look'
+            : (currentFocusMode === 'shape' ? 'Trace shape' : 'Body reset');
+        } else if (clampedSec === 0) {
+          cueEl.textContent = 'Reset complete';
+        } else {
+          // 8-second cycle: first 4s expand/inhale, next 4s soften/exhale
+          const cycleSec = (RESET_90_DURATION_SEC - clampedSec) % 8;
+          if (currentFocusMode === 'halo') {
+            cueEl.textContent = cycleSec < 4 ? 'Breathe in' : 'Breathe out';
+          } else if (currentFocusMode === 'look') {
+            cueEl.textContent = cycleSec < 4 ? 'Notice 5 sights' : 'Notice touch & sound';
+          } else {
+            cueEl.textContent = cycleSec < 4 ? 'Follow outer edge' : 'Soften inner ring';
+          }
+        }
+      }
+
+      if (startBtn) {
+        startBtn.textContent = reset90Running ? 'Pause 90s' : (clampedSec < RESET_90_DURATION_SEC && clampedSec > 0 ? 'Resume 90s' : 'Start 90s Timer');
+      }
+
+      update90RingAnimationState();
+    }
+
+    function toggleResetTimer() {
+      if (reset90Running) {
+        reset90Running = false;
+        if (reset90TargetEndMs) {
+          reset90RemainingSec = Math.max(0, Math.ceil((reset90TargetEndMs - Date.now()) / 1000));
+        }
+        reset90TargetEndMs = null;
+        if (reset90Interval) {
+          clearInterval(reset90Interval);
+          reset90Interval = null;
+        }
+        update90TimerUI();
+        return;
+      }
+
+      if (reset90RemainingSec <= 0) {
+        reset90RemainingSec = RESET_90_DURATION_SEC;
+      }
+
+      reset90Running = true;
+      reset90TargetEndMs = Date.now() + reset90RemainingSec * 1000;
+      if (reset90Interval) {
+        clearInterval(reset90Interval);
+      }
+      reset90Interval = setInterval(() => {
+        syncTimersWithClock();
+      }, 250);
+      update90TimerUI();
+    }
+
+    function reset90Timer() {
+      reset90Running = false;
+      reset90TargetEndMs = null;
+      reset90RemainingSec = RESET_90_DURATION_SEC;
+      if (reset90Interval) {
+        clearInterval(reset90Interval);
+        reset90Interval = null;
+      }
+      update90TimerUI();
+    }
+
+    function syncTimersWithClock() {
+      if (reset90Running && reset90TargetEndMs) {
+        const remaining = Math.max(0, Math.ceil((reset90TargetEndMs - Date.now()) / 1000));
+        reset90RemainingSec = remaining;
+        if (remaining <= 0) {
+          reset90Running = false;
+          reset90TargetEndMs = null;
+          if (reset90Interval) {
+            clearInterval(reset90Interval);
+            reset90Interval = null;
+          }
+          showToast('90-second body reset finished.');
+        }
+      }
+
+      if (timer120Running && timer120TargetEndMs) {
+        const remaining120 = Math.max(0, Math.ceil((timer120TargetEndMs - Date.now()) / 1000));
+        timer120RemainingSec = remaining120;
+        if (remaining120 <= 0) {
+          timer120Running = false;
+          timer120TargetEndMs = null;
+          if (timer120Interval) {
+            clearInterval(timer120Interval);
+            timer120Interval = null;
+          }
+          showToast('120 seconds complete—stop guilt-free or log how it went.');
+        }
+      }
+
+      update90TimerUI();
+      if (typeof update120sTimerUI === 'function') {
+        update120sTimerUI();
+      }
+    }
+
+    function toggleBodyCheck(btn) {
+      const checked = btn.classList.toggle('border-sage-600');
+      btn.classList.toggle('bg-sage-50', checked);
+      btn.classList.toggle('border-sand', !checked);
+      btn.classList.toggle('bg-cream', !checked);
+    }
+
+    function applyLowStimulusVisuals(enabled) {
+      document.body.classList.toggle('low-stimulus', Boolean(enabled));
+      const btn = document.getElementById('btn-low-stimulus');
+      if (btn) {
+        btn.classList.toggle('bg-sage-600', Boolean(enabled));
+        btn.classList.toggle('text-white', Boolean(enabled));
+        btn.classList.toggle('bg-sand/80', !enabled);
+        btn.classList.toggle('text-stone-700', !enabled);
+      }
+      update90RingAnimationState();
+    }
+
+    function update90RingAnimationState() {
+      const haloEl = document.getElementById('reset-expanding-halo');
+      const midRingEl = document.getElementById('reset-mid-ring');
+      const coreEl = document.getElementById('reset-ring');
+      const lowStimulus = document.body.classList.contains('low-stimulus');
+      const shouldAnimate = Boolean(reset90Running) && !lowStimulus;
+
+      if (haloEl) {
+        haloEl.classList.toggle('halo-expanding', shouldAnimate);
+      }
+      if (midRingEl) {
+        midRingEl.classList.toggle('core-breathing', shouldAnimate);
+      }
+      if (coreEl) {
+        coreEl.classList.toggle('core-breathing', shouldAnimate);
+      }
+    }
+
+    async function toggleLowStimulusMode() {
+      const current = getAppSettings();
+      const nextVal = !Boolean(current.lowStimulus);
+      const updated = { ...current, lowStimulus: nextVal };
+      memoryCache.settings = updated;
+      await idbSet(STORAGE_KEYS.SETTINGS, updated);
+      applyLowStimulusVisuals(nextVal);
+      showToast(nextVal ? 'Calm View enabled (reduced motion & contrast).' : 'Standard visual view restored.');
+    }
+
+    function getMedsDayNumber() {
+      const startStr = getAppSettings().sertralineStartDate;
+      if (!startStr) return null;
+      const parts = String(startStr).split('-').map(Number);
+      if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+      const startLocal = new Date(parts[0], parts[1] - 1, parts[2]);
+      const now = new Date();
+      const todayLocal = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diffDays = Math.floor((todayLocal.getTime() - startLocal.getTime()) / (24 * 60 * 60 * 1000));
+      return diffDays >= 0 ? diffDays + 1 : null;
     }
 
     // =========================================================================
@@ -1347,100 +1601,291 @@
     }
 
     async function saveParkItems(items) {
-      memoryCache.parkItems = items;
-      await idbSet(STORAGE_KEYS.PARK, items);
-      renderParkItems();
+      const safeItems = Array.isArray(items) ? items : [];
+      memoryCache.parkItems = safeItems;
+      await idbSet(STORAGE_KEYS.PARK, safeItems);
     }
 
-    async function addMultiLineParkItems() {
-      const textarea = document.getElementById('park-multiline-input');
-      const folderSelect = document.getElementById('park-folder-select');
-      if (!textarea || !folderSelect) return;
+    function getAllFolders() {
+      const custom = Array.isArray(memoryCache.folders) ? memoryCache.folders : [];
+      const fromItems = getParkItems().map(i => i.folder).filter(Boolean);
+      return Array.from(new Set([...DEFAULT_FOLDERS, ...custom, ...fromItems]));
+    }
 
-      const rawLines = textarea.value
-        .split(/\r?\n/)
-        .map(line => line.replace(/^[-*•\d.)\s]+/, '').trim())
-        .filter(Boolean);
+    function syncFolderSelectors(preferredFolder = null) {
+      const folders = getAllFolders();
+      const selectIds = ['park-folder-select', 'action-120s-folder-select'];
 
-      if (rawLines.length === 0) {
-        showToast('Type or paste at least one line first.');
-        return;
+      selectIds.forEach(id => {
+        const selectEl = document.getElementById(id);
+        if (!selectEl) return;
+        const prevVal = preferredFolder || selectEl.value || DEFAULT_FOLDERS[0];
+        selectEl.innerHTML = folders
+          .map(f => `<option value="${escapeHtml(f)}">Folder: ${escapeHtml(f)}</option>`)
+          .join('');
+        selectEl.value = folders.includes(prevVal) ? prevVal : (folders[0] || DEFAULT_FOLDERS[0]);
+      });
+    }
+
+    function renderFolderControls(preferredFolder = null) {
+      syncFolderSelectors(preferredFolder);
+      const folders = getAllFolders();
+      const tabsEl = document.getElementById('folder-filter-tabs');
+      if (!tabsEl) return;
+
+      if (!folders.includes(currentFolderFilter) && currentFolderFilter !== 'All') {
+        currentFolderFilter = 'All';
       }
 
-      const folder = folderSelect.value || 'Uni & Placement';
-      const newItems = rawLines.map((text, idx) => ({
+      const allActive = currentFolderFilter === 'All';
+      const allCls = allActive
+        ? 'bg-charcoal text-white'
+        : 'bg-cream text-stone-700 border border-sand hover:bg-sand';
+
+      const folderBtnsHtml = folders.map(f => {
+        const active = currentFolderFilter === f;
+        const cls = active
+          ? 'bg-sage-600 text-white'
+          : 'bg-cream text-stone-700 border border-sand hover:bg-sand';
+        return `<button type="button" onclick="setFolderFilter(${JSON.stringify(f)})" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition ${cls}">${escapeHtml(f)}</button>`;
+      }).join('');
+
+      tabsEl.innerHTML = `<button type="button" onclick="setFolderFilter('All')" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition ${allCls}">All Folders</button>${folderBtnsHtml}`;
+    }
+
+    function setFolderFilter(folderName) {
+      currentFolderFilter = folderName || 'All';
+      renderFolderControls();
+      if (typeof renderParkItems === 'function') {
+        renderParkItems();
+      }
+    }
+
+    async function createFolderFromQuickDump() {
+      const input = document.getElementById('inline-new-folder-input');
+      if (!input) return;
+      const created = await addCustomFolderByName(input.value);
+      if (created) {
+        input.value = '';
+        renderFolderControls(created);
+        const step3Select = document.getElementById('step3-folder-select');
+        if (step3Select && Array.from(step3Select.options).some(o => o.value === created)) {
+          step3Select.value = created;
+        }
+      }
+    }
+
+    async function createCustomFolder() {
+      const input = document.getElementById('new-folder-name-input');
+      if (!input) return;
+      const created = await addCustomFolderByName(input.value);
+      if (created) {
+        input.value = '';
+        currentFolderFilter = created;
+        renderFolderControls(created);
+        renderParkItems();
+      }
+    }
+
+    async function createFolderFrom120sAction() {
+      const input = document.getElementById('action-120s-new-folder');
+      if (!input) return;
+      const created = await addCustomFolderByName(input.value);
+      if (created) {
+        input.value = '';
+        renderFolderControls(created);
+        const selectEl = document.getElementById('action-120s-folder-select');
+        if (selectEl && Array.from(selectEl.options).some(o => o.value === created)) {
+          selectEl.value = created;
+        }
+      }
+    }
+
+    async function addCustomFolderByName(rawName) {
+      const cleanName = String(rawName || '').trim().replace(/\s+/g, ' ');
+      if (!cleanName) {
+        showToast('Type a folder name first.');
+        return null;
+      }
+      const existing = getAllFolders();
+      const matched = existing.find(f => f.toLowerCase() === cleanName.toLowerCase());
+      const targetFolder = matched || cleanName;
+      if (!matched) {
+        const updatedCustom = Array.from(new Set([...(memoryCache.folders || []), cleanName]));
+        memoryCache.folders = updatedCustom;
+        await idbSet(STORAGE_KEYS.FOLDERS, updatedCustom);
+      }
+      renderFolderControls(targetFolder);
+      showToast(matched ? `Selected existing folder "${matched}".` : `Created folder "${cleanName}".`);
+      return targetFolder;
+    }
+
+    async function addParkLinesToFolder(rawText, targetFolder) {
+      const lines = String(rawText || '')
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      if (lines.length === 0) {
+        showToast('Type or paste at least one line first.');
+        return 0;
+      }
+
+      const folderName = targetFolder || DEFAULT_FOLDERS[0];
+      if (!DEFAULT_FOLDERS.includes(folderName)) {
+        const updatedCustom = Array.from(new Set([...(memoryCache.folders || []), folderName]));
+        memoryCache.folders = updatedCustom;
+        await idbSet(STORAGE_KEYS.FOLDERS, updatedCustom);
+      }
+
+      const existingItems = getParkItems();
+      const createdItems = lines.map((text, idx) => ({
         id: Date.now() + idx,
         text,
-        folder,
+        folder: folderName,
         done: false,
         createdAt: new Date().toISOString()
       }));
 
-      await saveParkItems([...newItems, ...getParkItems()]);
-      textarea.value = '';
-      showToast(`Added ${newItems.length} ${newItems.length === 1 ? 'job' : 'jobs'} to ${folder}.`);
-    }
-
-    function setFolderFilter(folderName) {
-      currentFolderFilter = folderName;
-      document.querySelectorAll('.folder-tab').forEach(btn => {
-        const isActive = btn.textContent.trim() === (folderName === 'All' ? 'All Folders' : folderName);
-        btn.classList.toggle('bg-charcoal', isActive);
-        btn.classList.toggle('text-white', isActive);
-        btn.classList.toggle('bg-cream', !isActive);
-        btn.classList.toggle('text-stone-700', !isActive);
-        btn.classList.toggle('border', !isActive);
-        btn.classList.toggle('border-sand', !isActive);
-      });
+      await saveParkItems([...createdItems, ...existingItems]);
+      renderFolderControls(folderName);
       renderParkItems();
+      return createdItems.length;
     }
 
-    async function toggleParkItemDone(itemId) {
-      const updated = getParkItems().map(item =>
-        item.id === itemId ? { ...item, done: !item.done } : item
-      );
-      await saveParkItems(updated);
+    async function addMultiLineParkItems() {
+      const textarea = document.getElementById('park-multiline-input');
+      const selectEl = document.getElementById('park-folder-select');
+      if (!textarea) return;
+      const folderName = selectEl ? selectEl.value : DEFAULT_FOLDERS[0];
+      const count = await addParkLinesToFolder(textarea.value, folderName);
+      if (count > 0) {
+        textarea.value = '';
+        showToast(`Parked ${count} ${count === 1 ? 'item' : 'items'} in "${folderName}".`);
+      }
     }
 
-    async function deleteParkItem(itemId) {
-      const updated = getParkItems().filter(item => item.id !== itemId);
-      await saveParkItems(updated);
+    async function dumpInlineLinesToFolder() {
+      const textarea = document.getElementById('inline-pile-dump-input');
+      const step3Select = document.getElementById('step3-folder-select');
+      if (!textarea) return;
+      let folderName = step3Select ? step3Select.value : 'All';
+      if (!folderName || folderName === 'All') {
+        folderName = DEFAULT_FOLDERS[0];
+      }
+      const count = await addParkLinesToFolder(textarea.value, folderName);
+      if (count > 0) {
+        textarea.value = '';
+        showToast(`Dumped ${count} ${count === 1 ? 'item' : 'items'} into "${folderName}".`);
+      }
     }
 
-    async function clearCompletedParkItems() {
-      const remaining = getParkItems().filter(item => !item.done);
-      await saveParkItems(remaining);
-      showToast('Cleared completed jobs.');
+    function pickRandomTaskFromPool(pool) {
+      if (!Array.isArray(pool) || pool.length === 0) return null;
+      const randIndex = Math.floor(Math.random() * pool.length);
+      return pool[randIndex];
     }
 
-    function sendParkJobTo120sTimer(taskText) {
-      const input = document.getElementById('active-120s-task');
-      if (input) input.value = taskText;
+    function pickRandomTaskFromSelectedFolder() {
+      const step3Select = document.getElementById('step3-folder-select');
+      const selected = step3Select ? step3Select.value : 'All';
+      const openItems = getParkItems().filter(i => !i.done);
+      const pool = selected && selected !== 'All'
+        ? openItems.filter(i => i.folder === selected)
+        : openItems;
+
+      const chosen = pickRandomTaskFromPool(pool);
+      if (!chosen) {
+        showToast(selected && selected !== 'All'
+          ? `No open items in "${selected}" yet.`
+          : 'No open items in Park Pile yet.');
+        return;
+      }
+
+      const taskInput = document.getElementById('active-120s-task');
+      if (taskInput) taskInput.value = chosen.text;
+      const actionFolderSelect = document.getElementById('action-120s-folder-select');
+      if (actionFolderSelect && chosen.folder && Array.from(actionFolderSelect.options).some(o => o.value === chosen.folder)) {
+        actionFolderSelect.value = chosen.folder;
+      }
+      showToast(`Random pick (${chosen.folder}): "${chosen.text}"`);
+    }
+
+    function pickRandomFromCurrentFolder() {
+      const openItems = getParkItems().filter(i => !i.done);
+      const pool = currentFolderFilter && currentFolderFilter !== 'All'
+        ? openItems.filter(i => i.folder === currentFolderFilter)
+        : openItems;
+
+      const chosen = pickRandomTaskFromPool(pool);
+      if (!chosen) {
+        showToast('No open tasks available in this folder to pick randomly.');
+        return;
+      }
+
+      const taskInput = document.getElementById('active-120s-task');
+      if (taskInput) taskInput.value = chosen.text;
+      currentTrigger = 'Task Pile-Up';
       switchTab('reset');
-      selectStateBranch('Task Pile-Up');
-      reset120sTimer();
-      showToast('Loaded task into your 120s timer.');
+      goToTriageStep(3);
+      showToast(`Pulled random task into 120s: "${chosen.text}"`);
     }
 
     function pullNextFromParkPile() {
-      const openItem = getParkItems().find(item => !item.done);
-      const input = document.getElementById('active-120s-task');
-      if (!openItem) {
-        showToast('No open items in your Park Pile yet.');
+      const openItems = getParkItems().filter(i => !i.done);
+      if (openItems.length === 0) {
+        showToast('Your Park Pile has no open items right now.');
         return;
       }
-      if (input) input.value = openItem.text;
-      showToast(`Pulled "${openItem.text}"`);
+      const nextItem = openItems[0];
+      const taskInput = document.getElementById('active-120s-task');
+      if (taskInput) taskInput.value = nextItem.text;
+      showToast(`Pulled "${nextItem.text}" into your 120s focus.`);
+    }
+
+    function sendParkJobTo120sTimer(itemId) {
+      const item = getParkItems().find(i => i.id === itemId);
+      if (!item) return;
+      const taskInput = document.getElementById('active-120s-task');
+      if (taskInput) taskInput.value = item.text;
+      currentTrigger = 'Task Pile-Up';
+      switchTab('reset');
+      goToTriageStep(3);
+      showToast(`Loaded "${item.text}" into 120s timer.`);
+    }
+
+    async function toggleParkItemDone(itemId) {
+      const updated = getParkItems().map(i => i.id === itemId ? { ...i, done: !i.done } : i);
+      await saveParkItems(updated);
+      renderParkItems();
+    }
+
+    async function deleteParkItem(itemId) {
+      const updated = getParkItems().filter(i => i.id !== itemId);
+      await saveParkItems(updated);
+      renderParkItems();
+    }
+
+    async function clearCompletedParkItems() {
+      const remaining = getParkItems().filter(i => !i.done);
+      await saveParkItems(remaining);
+      renderParkItems();
+      showToast('Cleared completed Park Pile items.');
     }
 
     function copyForTodoist() {
-      const items = getParkItems().filter(item => !item.done);
-      if (items.length === 0) {
-        showToast('No open jobs to copy for Todoist.');
+      const openItems = getParkItems().filter(i => !i.done);
+      const filtered = currentFolderFilter && currentFolderFilter !== 'All'
+        ? openItems.filter(i => i.folder === currentFolderFilter)
+        : openItems;
+
+      if (filtered.length === 0) {
+        showToast('No open items to copy for Todoist.');
         return;
       }
-      const lines = items.map(item => `${item.text} (${item.folder})`);
-      copyRawText(lines.join('\n'), `Copied ${lines.length} tasks for Todoist Quick Add.`);
+
+      const lines = filtered.map(i => `${i.text} #${i.folder.replace(/[^a-zA-Z0-9]+/g, '_')}`);
+      copyRawText(lines.join('\n'), `Copied ${filtered.length} items for Todoist.`);
     }
 
     function renderParkItems() {
@@ -1450,275 +1895,109 @@
       const openCount = allItems.filter(i => !i.done).length;
 
       if (subtitleEl) {
-        subtitleEl.textContent = `${openCount} open ${openCount === 1 ? 'job' : 'jobs'} parked`;
+        subtitleEl.textContent = `${openCount} open ${openCount === 1 ? 'job' : 'jobs'} parked (${allItems.length} total)`;
       }
 
       if (!listEl) return;
-      const visibleItems = currentFolderFilter === 'All'
-        ? allItems
-        : allItems.filter(i => i.folder === currentFolderFilter);
+
+      const visibleItems = currentFolderFilter && currentFolderFilter !== 'All'
+        ? allItems.filter(i => i.folder === currentFolderFilter)
+        : allItems;
 
       if (visibleItems.length === 0) {
-        listEl.innerHTML = `<div class="p-4 rounded-2xl bg-cream border border-sand text-center text-xs text-stone-500">No jobs in this folder yet. Paste lines above to park them safely.</div>`;
+        listEl.innerHTML = `<div class="p-4 rounded-2xl bg-cream border border-sand text-center text-xs text-stone-500">No items in this folder yet. Dump lines above to park them.</div>`;
         return;
       }
 
       listEl.innerHTML = visibleItems.map(item => `
         <div class="p-3.5 rounded-2xl bg-cream border border-sand flex items-center justify-between gap-2.5">
-          <button type="button" onclick="toggleParkItemDone(${item.id})" class="flex items-start gap-3 text-left flex-1 min-w-0">
-            <span class="mt-0.5 w-5 h-5 rounded-lg border ${item.done ? 'bg-sage-600 border-sage-600 text-white' : 'bg-white border-stone-300'} flex items-center justify-center text-xs font-bold shrink-0">
-              ${item.done ? '✓' : ''}
-            </span>
+          <button type="button" onclick="toggleParkItemDone(${item.id})" class="flex items-start gap-2.5 text-left flex-1 min-w-0">
+            <span class="mt-0.5 w-5 h-5 rounded-lg border flex items-center justify-center text-xs shrink-0 ${item.done ? 'bg-sage-600 border-sage-600 text-white' : 'bg-white border-stone-300 text-transparent'}">✓</span>
             <span class="min-w-0 flex-1">
-              <span class="block text-sm font-medium ${item.done ? 'line-through text-stone-400' : 'text-charcoal'} break-words">${escapeHtml(item.text)}</span>
-              <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-white border border-sand text-[10px] font-semibold text-stone-500">${escapeHtml(item.folder)}</span>
+              <span class="block text-xs sm:text-sm font-medium text-charcoal break-words ${item.done ? 'line-through text-stone-400' : ''}">${escapeHtml(item.text)}</span>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-white border border-sand text-[10px] font-semibold text-stone-600">${escapeHtml(item.folder || DEFAULT_FOLDERS[0])}</span>
             </span>
           </button>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="sendParkJobTo120sTimer(${JSON.stringify(item.text).replace(/"/g, '&quot;')})" class="px-2.5 py-1.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-700 text-xs font-semibold transition">120s</button>
-            <button type="button" onclick="deleteParkItem(${item.id})" aria-label="Delete job" class="px-2 py-1.5 rounded-xl bg-white hover:bg-softcoral-50 text-stone-400 hover:text-softcoral-600 text-xs font-semibold border border-sand transition">×</button>
+            <button type="button" onclick="sendParkJobTo120sTimer(${item.id})" class="px-2.5 py-1.5 rounded-xl bg-sage-100 hover:bg-sage-600 hover:text-white text-sage-700 text-[11px] font-semibold transition">
+              120s
+            </button>
+            <button type="button" onclick="deleteParkItem(${item.id})" aria-label="Remove item" class="p-1.5 rounded-xl bg-white hover:bg-softcoral-100 text-stone-400 hover:text-softcoral-700 text-xs transition">
+              ✕
+            </button>
           </div>
         </div>
       `).join('');
     }
 
     // =========================================================================
-    // 90s BODY RESET TIMER & 120s MICRO-ACTION TIMER (SECONDS COUNTDOWN)
+    // 120-SECOND MICRO-ACTION TIMER & SESSION LOGGING
     // =========================================================================
-    function update90RingAnimationState() {
-      const halo = document.getElementById('reset-expanding-halo');
-      const ring = document.getElementById('reset-ring');
-      const lowStim = document.body.classList.contains('low-stimulus');
-      const shouldAnimate = Boolean(reset90Running) && !lowStim;
-
-      if (halo) {
-        halo.classList.toggle('halo-expanding', shouldAnimate);
-      }
-      if (ring) {
-        ring.classList.toggle('core-breathing', shouldAnimate);
-      }
-    }
-
-    function update90TimerUI() {
-      const display = document.getElementById('reset-timer-display');
-      const cue = document.getElementById('reset-breath-cue');
-      const startBtn = document.getElementById('btn-start-reset-timer');
-
-      const clampedSec = Math.max(0, Math.ceil(reset90RemainingSec));
-      if (display) display.textContent = `${clampedSec}s`;
-
-      if (cue) {
-        if (reset90Running) {
-          const elapsed = RESET_90_DURATION_SEC - clampedSec;
-          const phase = elapsed % 8;
-          if (currentFocusMode === 'look') {
-            cue.textContent = 'Look & notice';
-          } else if (currentFocusMode === 'shape') {
-            cue.textContent = 'Trace shape';
-          } else {
-            cue.textContent = phase < 4 ? 'Expand: Inhale' : 'Settle: Exhale';
-          }
-        } else if (clampedSec === 0) {
-          cue.textContent = 'Reset complete';
-        } else {
-          cue.textContent = 'Body reset';
-        }
-      }
-
-      update90RingAnimationState();
-
-      if (startBtn) {
-        startBtn.textContent = reset90Running ? 'Pause 90s' : (clampedSec === 0 ? 'Restart 90s' : 'Start 90s Timer');
-      }
-    }
-
-    function stop90IntervalOnly() {
-      if (reset90Interval !== null) {
-        clearInterval(reset90Interval);
-        reset90Interval = null;
-      }
-    }
-
-    function toggleResetTimer() {
-      syncTimersWithClock();
-      if (reset90Running) {
-        reset90Running = false;
-        reset90RemainingSec = Math.max(0, Math.ceil((reset90TargetEndMs - Date.now()) / 1000));
-        reset90TargetEndMs = null;
-        stop90IntervalOnly();
-        update90TimerUI();
-        return;
-      }
-
-      if (reset90RemainingSec <= 0) {
-        reset90RemainingSec = RESET_90_DURATION_SEC;
-      }
-      reset90Running = true;
-      reset90TargetEndMs = Date.now() + reset90RemainingSec * 1000;
-      stop90IntervalOnly();
-      update90TimerUI();
-
-      reset90Interval = setInterval(() => {
-        sync90TimerTick();
-      }, 200);
-    }
-
-    function sync90TimerTick() {
-      if (!reset90Running || !reset90TargetEndMs) {
-        update90TimerUI();
-        return;
-      }
-      const remSec = Math.max(0, Math.ceil((reset90TargetEndMs - Date.now()) / 1000));
-      reset90RemainingSec = remSec;
-      update90TimerUI();
-
-      if (remSec <= 0) {
-        reset90Running = false;
-        reset90TargetEndMs = null;
-        reset90RemainingSec = 0;
-        stop90IntervalOnly();
-        update90TimerUI();
-        playGentleCompletionCue();
-        showToast('90s body reset finished.');
-      }
-    }
-
-    function reset90Timer() {
-      reset90Running = false;
-      reset90TargetEndMs = null;
-      reset90RemainingSec = RESET_90_DURATION_SEC;
-      stop90IntervalOnly();
-      update90TimerUI();
-    }
-
-    function update120TimerUI() {
-      const display = document.getElementById('timer-120s-display');
-      const status = document.getElementById('timer-120s-status');
-      const bar = document.getElementById('timer-120s-bar');
+    function update120sTimerUI() {
+      const displayEl = document.getElementById('timer-120s-display');
+      const barEl = document.getElementById('timer-120s-bar');
+      const statusEl = document.getElementById('timer-120s-status');
       const toggleBtn = document.getElementById('btn-toggle-120s');
+      const clamped = Math.max(0, Math.ceil(timer120RemainingSec));
 
-      const clampedSec = Math.max(0, Math.ceil(timer120RemainingSec));
-      if (display) display.textContent = `${clampedSec}s`;
-
-      const pct = Math.max(0, Math.min(100, (clampedSec / TIMER_120_DURATION_SEC) * 100));
-      if (bar) bar.style.width = `${pct}%`;
-
-      if (status) {
-        if (timer120Running) {
-          status.textContent = `Counting down in seconds... ${clampedSec}s left.`;
-        } else if (clampedSec === 0) {
-          status.textContent = '120s complete! Stop guilt-free below, or run another 120s.';
-        } else if (clampedSec < TIMER_120_DURATION_SEC) {
-          status.textContent = `Paused at ${clampedSec}s. Resume whenever you are ready.`;
+      if (displayEl) displayEl.textContent = `${clamped}s`;
+      if (barEl) {
+        const pct = Math.max(0, Math.min(100, (clamped / TIMER_120_DURATION_SEC) * 100));
+        barEl.style.width = `${pct}%`;
+      }
+      if (statusEl) {
+        if (clamped === 0) {
+          statusEl.textContent = '120s done! Stop guilt-free, log your shift below, or start another 120s.';
+        } else if (timer120Running) {
+          statusEl.textContent = 'Counting down gently—just one small step at a time.';
         } else {
-          status.textContent = 'Finite & safe. Stop the second it hits 0s if you want.';
+          statusEl.textContent = '120s is enough to start a tiny piece—not finish everything. Stop at 0s if you want.';
         }
       }
-
       if (toggleBtn) {
-        toggleBtn.textContent = timer120Running ? 'Running 120s' : (clampedSec === 0 ? 'Restart 120s' : 'Start 120s');
-      }
-    }
-
-    function stop120IntervalOnly() {
-      if (timer120Interval !== null) {
-        clearInterval(timer120Interval);
-        timer120Interval = null;
+        toggleBtn.textContent = timer120Running
+          ? 'Running 120s...'
+          : (clamped < TIMER_120_DURATION_SEC && clamped > 0 ? 'Resume 120s' : 'Start 120s');
       }
     }
 
     function toggle120sTimer() {
-      syncTimersWithClock();
-      if (timer120Running) {
-        return;
-      }
+      if (timer120Running) return;
       if (timer120RemainingSec <= 0) {
         timer120RemainingSec = TIMER_120_DURATION_SEC;
       }
       timer120Running = true;
       timer120TargetEndMs = Date.now() + timer120RemainingSec * 1000;
-      stop120IntervalOnly();
-      update120TimerUI();
-
+      if (timer120Interval) clearInterval(timer120Interval);
       timer120Interval = setInterval(() => {
-        sync120TimerTick();
-      }, 200);
+        syncTimersWithClock();
+      }, 250);
+      update120sTimerUI();
     }
 
     function pause120sTimer() {
-      sync120TimerTick();
       if (!timer120Running) return;
       timer120Running = false;
-      timer120RemainingSec = Math.max(0, Math.ceil((timer120TargetEndMs - Date.now()) / 1000));
+      if (timer120TargetEndMs) {
+        timer120RemainingSec = Math.max(0, Math.ceil((timer120TargetEndMs - Date.now()) / 1000));
+      }
       timer120TargetEndMs = null;
-      stop120IntervalOnly();
-      update120TimerUI();
-      showToast('120s timer paused.');
-    }
-
-    function sync120TimerTick() {
-      if (!timer120Running || !timer120TargetEndMs) {
-        update120TimerUI();
-        return;
+      if (timer120Interval) {
+        clearInterval(timer120Interval);
+        timer120Interval = null;
       }
-      const remSec = Math.max(0, Math.ceil((timer120TargetEndMs - Date.now()) / 1000));
-      timer120RemainingSec = remSec;
-      update120TimerUI();
-
-      if (remSec <= 0) {
-        timer120Running = false;
-        timer120TargetEndMs = null;
-        timer120RemainingSec = 0;
-        stop120IntervalOnly();
-        update120TimerUI();
-        playGentleCompletionCue();
-        showToast('120s finished — stop guilt-free or log how it felt.');
-      }
+      update120sTimerUI();
     }
 
     function reset120sTimer() {
       timer120Running = false;
       timer120TargetEndMs = null;
       timer120RemainingSec = TIMER_120_DURATION_SEC;
-      stop120IntervalOnly();
-      update120TimerUI();
-    }
-
-    function syncTimersWithClock() {
-      sync90TimerTick();
-      sync120TimerTick();
-    }
-
-    function playGentleCompletionCue() {
-      try {
-        if (navigator.vibrate) {
-          navigator.vibrate([80, 60, 80]);
-        }
-      } catch {
-        // Ignore unsupported vibration API
+      if (timer120Interval) {
+        clearInterval(timer120Interval);
+        timer120Interval = null;
       }
-
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (AudioCtx) {
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(528, ctx.currentTime);
-          gain.gain.setValueAtTime(0.03, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.36);
-          setTimeout(() => {
-            try { ctx.close(); } catch {}
-          }, 500);
-        }
-      } catch {
-        // Ignore autoplay/sandbox restrictions on audio
-      }
+      update120sTimerUI();
     }
 
     function toggleContextTag(btn, tagName) {
@@ -1733,776 +2012,321 @@
       }
     }
 
-    function saveTriageSessionLog(shouldFinish) {
-      const beforeVal = Number(document.getElementById('pre-overwhelm-slider').value);
-      const afterVal = Number(document.getElementById('post-overwhelm-slider').value);
-      const taskNote = document.getElementById('active-120s-task').value.trim();
+    function saveTriageSessionLog(shouldResetFlow = true) {
+      const preOverwhelm = Number(document.getElementById('pre-overwhelm-slider')?.value || 4);
+      const postOverwhelm = Number(document.getElementById('post-overwhelm-slider')?.value || 2);
+      const taskText = (document.getElementById('active-120s-task')?.value || '').trim();
+      const folderName = (document.getElementById('action-120s-folder-select')?.value || '').trim();
+      const improveNext = (document.getElementById('improve-next-time-input')?.value || '').trim();
+
+      const noteParts = [];
+      if (taskText) noteParts.push(`Task: ${taskText}`);
+      if (folderName) noteParts.push(`Folder: ${folderName}`);
+      if (improveNext) noteParts.push(`Improve next time: ${improveNext}`);
 
       appendLogEntry({
         eventType: '120s Reset',
-        trigger: currentTrigger,
-        overwhelmBefore: beforeVal,
-        overwhelmAfter: afterVal,
+        trigger: currentTrigger || '120s Reset',
+        overwhelmBefore: preOverwhelm,
+        overwhelmAfter: postOverwhelm,
         energy: null,
         tags: Array.from(selectedContextTags),
-        note: taskNote ? `Task: ${taskNote}` : 'Completed 120s grounding step'
+        improveNextTime: improveNext,
+        note: noteParts.join(' | ')
       });
 
-      showToast('Session logged to Patterns!');
-      if (shouldFinish) {
+      const improveInput = document.getElementById('improve-next-time-input');
+      if (improveInput) improveInput.value = '';
+
+      if (shouldResetFlow) {
+        resetTriageFlow();
+        showToast('Saved 120s reset & pattern check-in.');
+      } else {
         reset120sTimer();
-        offerPost120sGentleCheckIn(taskNote, beforeVal, afterVal);
+        showToast('Saved! Ready for another 120s spark.');
       }
     }
 
     function runAnother120s() {
       saveTriageSessionLog(false);
-      reset120sTimer();
       toggle120sTimer();
     }
 
     // =========================================================================
-    // VIEW 3: GEMINI-BACKED SUPPORTIVE CHECK-IN COACH (MEMORY & GENTLE CHECK-INS)
+    // GEMINI AI COACH, CONTEXT MEMORY & WEEKLY ANALYSIS
     // =========================================================================
-    function isCoachMemoryEnabled() {
-      const s = getAppSettings();
-      return s.coachMemory !== false;
+    async function saveCoachTurns(turns) {
+      const settings = getAppSettings();
+      const trimmed = settings.coachMemory === false ? [] : (Array.isArray(turns) ? turns.slice(-20) : []);
+      chatHistory = trimmed;
+      await idbSet(STORAGE_KEYS.COACH, trimmed);
     }
 
-    function isGentleCheckInsEnabled() {
-      const s = getAppSettings();
-      return s.gentleCheckIns !== false;
-    }
+    function renderCoachMessages(chipsToShow = null) {
+      const container = document.getElementById('coach-messages');
+      const chipsRow = document.getElementById('quick-reply-chips');
+      if (!container) return;
 
-    function getCoachTurns() {
-      return Array.isArray(memoryCache.coachTurns) ? memoryCache.coachTurns : [];
-    }
-
-    function saveCoachTurns(turns) {
-      const trimmed = turns.slice(-30);
-      memoryCache.coachTurns = trimmed;
-      idbSet(STORAGE_KEYS.COACH, trimmed);
-    }
-
-    function recordCoachTurn(role, text) {
-      if (!isCoachMemoryEnabled()) return;
-      const updated = [
-        ...getCoachTurns(),
-        {
-          id: Date.now() + Math.random(),
-          role,
-          text,
-          timestamp: new Date().toISOString()
-        }
-      ];
-      saveCoachTurns(updated);
-    }
-
-    function buildCompactContextSnapshot() {
-      const logs = getFeelingLogs();
-      const park = getParkItems().filter(i => !i.done);
-      const medsDay = getMedsDayNumber();
-
-      const parts = [];
-      if (medsDay) {
-        parts.push(`Sertraline Day ${medsDay}`);
+      if (!chatHistory || chatHistory.length === 0) {
+        container.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-200 text-xs sm:text-sm text-charcoal leading-relaxed">
+            Hey—we can take this one tiny step at a time. Tell me what feels heaviest right now, or tap a chip below.
+          </div>
+        `;
+      } else {
+        container.innerHTML = chatHistory.map(turn => {
+          const isUser = turn.role === 'user';
+          return `
+            <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+              <div class="max-w-[85%] p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${isUser ? 'bg-sage-600 text-white' : 'bg-cream border border-sand text-charcoal'}">
+                ${escapeHtml(turn.text)}
+              </div>
+            </div>
+          `;
+        }).join('');
       }
 
-      if (logs.length > 0) {
-        const latest = logs[0];
-        const latestOverwhelm = latest.overwhelmAfter ?? latest.overwhelmBefore;
-        if (typeof latestOverwhelm === 'number') {
-          parts.push(`Latest overwhelm: ${latestOverwhelm}/5 (${latest.trigger || 'Check-In'})`);
-        }
+      container.scrollTop = container.scrollHeight;
 
-        const triggerCounts = {};
-        logs.slice(0, 12).forEach(l => {
-          if (l.trigger) triggerCounts[l.trigger] = (triggerCounts[l.trigger] || 0) + 1;
-        });
-        const topTrigger = Object.entries(triggerCounts).sort((a, b) => b[1] - a[1])[0];
-        if (topTrigger) {
-          parts.push(`Top recent trigger: ${topTrigger[0]}`);
-        }
+      if (chipsRow && Array.isArray(chipsToShow) && chipsToShow.length > 0) {
+        chipsRow.innerHTML = chipsToShow.map(chip => `
+          <button type="button" onclick="sendCoachMessage(${JSON.stringify(chip)})" class="shrink-0 px-3.5 py-2 rounded-2xl bg-white hover:bg-sage-50 border border-sand text-xs font-medium text-stone-700 transition shadow-sm">
+            ${escapeHtml(chip)}
+          </button>
+        `).join('');
       }
-
-      if (park.length > 0) {
-        const topTasks = park.slice(0, 3).map(t => `${t.text} [${t.folder}]`).join('; ');
-        parts.push(`Open/parked tasks (up to 3): ${topTasks}`);
-      }
-
-      return parts.join(' | ');
     }
 
     function initCoachChat() {
-      chatHistory = [];
-      guidedStepIndex = 0;
-      const container = document.getElementById('coach-messages');
-      if (!container) return;
-      container.innerHTML = '';
-
-      const savedTurns = isCoachMemoryEnabled() ? getCoachTurns() : [];
-      if (savedTurns.length > 0) {
-        savedTurns.slice(-10).forEach(turn => {
-          appendCoachBubble(turn.text, turn.role === 'user' ? 'user' : 'ai');
-          chatHistory.push({
-            role: turn.role === 'user' ? 'user' : 'model',
-            text: turn.text
-          });
-        });
+      const settings = getAppSettings();
+      if (settings.coachMemory !== false && Array.isArray(memoryCache.coachTurns) && memoryCache.coachTurns.length > 0) {
+        chatHistory = memoryCache.coachTurns.slice(-20);
       } else {
-        appendCoachBubble(
-          "Hey. Take a slow breath—there's no rush here. What is one thing weighing on you right now, or how is your head feeling today?",
-          'ai'
-        );
+        chatHistory = [];
       }
+      guidedStepIndex = 0;
+      renderCoachMessages();
     }
 
-    function offerPost120sGentleCheckIn(taskNote, beforeVal, afterVal) {
-      if (!isGentleCheckInsEnabled()) return;
-      const shiftDelta = beforeVal - afterVal;
-      const shiftPhrase = shiftDelta > 0
-        ? `overwhelm dropped from ${beforeVal}/5 to ${afterVal}/5`
-        : `overwhelm is at ${afterVal}/5`;
-      const taskPhrase = taskNote ? ` on "${taskNote}"` : '';
-      const promptMsg = `120s reset logged (${shiftPhrase}${taskPhrase}). Zero pressure either way—how does your head feel right now?`;
-
-      appendCoachBubble(promptMsg, 'ai');
-      recordCoachTurn('model', promptMsg);
-      updateQuickChips([
-        "Feeling a bit steadier",
-        "Still stuck — shrink next 120s",
-        "Done for now — rest"
+    async function resetCoachChat() {
+      guidedStepIndex = 0;
+      await saveCoachTurns([]);
+      renderCoachMessages([
+        'Frozen by uni work',
+        'Frustrated on first try',
+        'Tired / meds adjusting',
+        'Just want to vent'
       ]);
-    }
-
-    function maybeOfferReturnCheckInPrompt() {
-      if (!isGentleCheckInsEnabled()) return;
-      const container = document.getElementById('coach-messages');
-      if (!container || container.dataset.returnPromptShown === 'true') return;
-
-      const openTasks = getParkItems().filter(i => !i.done);
-      const logs = getFeelingLogs();
-      const medsDay = getMedsDayNumber();
-
-      let question = '';
-      let chips = [];
-
-      if (openTasks.length > 0) {
-        const sampleTask = openTasks[0].text;
-        question = `Welcome back—no pressure at all on "${sampleTask}". Want a gentle check-in on how that feels or how your energy is right now?`;
-        chips = ["Try 120s on this task", "Park it for later", "Just checking my mood"];
-      } else if (logs.length > 0 || medsDay) {
-        const dayPrefix = medsDay ? `Sertraline Day ${medsDay} • ` : '';
-        question = `${dayPrefix}Glad you're here. How is your head or energy feeling right now compared to your last log?`;
-        chips = ["A bit steadier", "Wobbly / tired", "Stuck on a task"];
-      }
-
-      if (question) {
-        container.dataset.returnPromptShown = 'true';
-        appendCoachBubble(question, 'ai');
-        recordCoachTurn('model', question);
-        updateQuickChips(chips);
-      }
-    }
-
-    function checkScheduledReminderToast() {
-      if (!isGentleCheckInsEnabled()) return;
-      const reminderTime = getAppSettings().checkinReminderTime;
-      if (!reminderTime) return;
-      const now = new Date();
-      const hhmm = now.toTimeString().slice(0, 5);
-      if (hhmm === reminderTime) {
-        showToast('Gentle check-in time — no rush, tap AI Coach or Patterns whenever ready.');
-      }
+      showToast('Started a fresh check-in.');
     }
 
     async function clearCoachContextThread() {
-      chatHistory = [];
       guidedStepIndex = 0;
-      memoryCache.coachTurns = [];
-      await idbSet(STORAGE_KEYS.COACH, []);
-      const container = document.getElementById('coach-messages');
-      if (container) container.dataset.returnPromptShown = 'false';
-      initCoachChat();
-      updateQuickChips([
-        "Frozen by uni work",
-        "Frustrated I'm bad at something",
-        "Tired / meds adjusting",
-        "Just want to vent"
-      ]);
-      closeSettingsModal();
-      showToast('Started a fresh AI Coach thread (your feeling logs stay intact).');
+      await saveCoachTurns([]);
+      renderCoachMessages();
+      showToast('Cleared saved coach chat thread.');
     }
 
-    function resetCoachChat() {
-      clearCoachContextThread();
+    function maybeOfferReturnCheckInPrompt() {
+      const settings = getAppSettings();
+      if (settings.gentleCheckIns === false) return;
+      if (chatHistory.length > 0) return;
+      const openTasks = getParkItems().filter(i => !i.done).length;
+      const latestLog = getFeelingLogs()[0];
+      if (openTasks > 0 || latestLog) {
+        const hint = openTasks > 0
+          ? `No pressure—you have ${openTasks} open ${openTasks === 1 ? 'item' : 'items'} parked. Want to pick one random 120s spark or just talk it through?`
+          : `Welcome back. Last check-in was "${latestLog.trigger}". Want a gentle 120s step or just space to vent?`;
+        const container = document.getElementById('coach-messages');
+        if (container) {
+          container.innerHTML = `
+            <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-200 text-xs sm:text-sm text-charcoal leading-relaxed">
+              ${escapeHtml(hint)}
+            </div>
+          `;
+        }
+      }
     }
 
     function handleCoachFormSubmit(event) {
       event.preventDefault();
       const input = document.getElementById('coach-input');
       if (!input) return;
-      const text = input.value.trim();
-      if (!text) return;
+      const msg = input.value.trim();
+      if (!msg) return;
       input.value = '';
-      sendCoachMessage(text);
+      sendCoachMessage(msg);
     }
 
-    async function sendCoachMessage(userText) {
-      appendCoachBubble(userText, 'user');
-      recordCoachTurn('user', userText);
-      chatHistory.push({ role: 'user', text: userText });
+    function buildCompactContextSummary() {
+      const medsDay = getMedsDayNumber();
+      const recentLogs = getFeelingLogs().slice(0, 6).map(l => {
+        const score = (typeof l.overwhelmBefore === 'number' && typeof l.overwhelmAfter === 'number')
+          ? `${l.overwhelmBefore}->${l.overwhelmAfter}/5`
+          : (typeof l.overwhelmBefore === 'number' ? `${l.overwhelmBefore}/5` : '');
+        return `${l.trigger}${score ? ` (${score})` : ''}${l.improveNextTime ? ` [tweak: ${l.improveNextTime}]` : ''}`;
+      });
+      const openTasks = getParkItems().filter(i => !i.done).slice(0, 6).map(i => `${i.text} [${i.folder}]`);
+      return [
+        medsDay ? `Medication Day: ${medsDay}` : '',
+        recentLogs.length ? `Recent logs: ${recentLogs.join('; ')}` : '',
+        openTasks.length ? `Open parked tasks: ${openTasks.join('; ')}` : ''
+      ].filter(Boolean).join(' | ');
+    }
 
-      const safetyTriggered = detectDistressKeywords(userText);
-      const typingId = appendTypingIndicator();
-      const settings = getAppSettings();
-      const memoryActive = isCoachMemoryEnabled();
+    async function callGeminiCoachAPI(userMessage) {
+      const apiKey = (getAppSettings().geminiApiKey || '').trim();
+      if (!apiKey) return null;
+
+      const contextSummary = buildCompactContextSummary();
+      const systemInstruction = [
+        'You are a warm, calm, concise ADHD-informed support coach inside Ground & Log.',
+        'Keep responses short (2-4 sentences), low-pressure, non-judgmental, and practical for ADHD executive function and emotional friction.',
+        'Always account for ADHD in your reasoning and guidance so advice is realistic for ADHD brains.',
+        contextSummary ? `User context: ${contextSummary}` : ''
+      ].filter(Boolean).join('\n');
+
+      const contents = [
+        ...chatHistory.slice(-8).map(t => ({
+          role: t.role === 'user' ? 'user' : 'model',
+          parts: [{ text: t.text }]
+        })),
+        {
+          role: 'user',
+          parts: [{ text: userMessage }]
+        }
+      ];
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error(`Gemini request failed (${res.status})`);
+      }
+
+      const data = await res.json();
+      const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      return replyText || null;
+    }
+
+    async function sendCoachMessage(text) {
+      const clean = String(text || '').trim();
+      if (!clean) return;
+
+      const nextTurns = [...chatHistory, { role: 'user', text: clean }];
+      await saveCoachTurns(nextTurns);
+      renderCoachMessages();
+
+      let replyText = '';
+      let chips = null;
 
       try {
-        let replyText = '';
-        let suggestedChips = [];
-
-        if (safetyTriggered) {
-          replyText =
-            "I'm really glad you said that out loud instead of holding it alone. When everything feels dark or unsafe—especially while sertraline is settling in—please don't try to sit through it by yourself. Reach out to Dad right now, message University Wellbeing, or call/text NHS 111 (Option 2) or Samaritans on 116 123.";
-          suggestedChips = ["Open Safety Net", "Copy message for Dad"];
-          openSafetyModal();
-        } else if (settings.geminiApiKey) {
-          const turnsForApi = memoryActive ? chatHistory.slice(-8) : [{ role: 'user', text: userText }];
-          const snapshotForApi = memoryActive ? buildCompactContextSnapshot() : '';
-          const aiResponse = await callGeminiCoachAPI(settings.geminiApiKey, turnsForApi, snapshotForApi);
-          replyText = aiResponse.reply;
-          suggestedChips = aiResponse.chips;
-        } else {
-          const step = FALLBACK_GUIDED_FLOW[Math.min(guidedStepIndex, FALLBACK_GUIDED_FLOW.length - 1)];
-          guidedStepIndex++;
-          replyText = step.reply;
-          suggestedChips = step.chips;
-        }
-
-        removeTypingIndicator(typingId);
-        appendCoachBubble(replyText, 'ai');
-        recordCoachTurn('model', replyText);
-        chatHistory.push({ role: 'model', text: replyText });
-        if (suggestedChips.length > 0) {
-          updateQuickChips(suggestedChips);
+        const aiReply = await callGeminiCoachAPI(clean);
+        if (aiReply) {
+          replyText = aiReply;
         }
       } catch {
-        removeTypingIndicator(typingId);
-        appendCoachBubble(
-          "My connection hiccuped for a second, so let's keep it super simple: take one sip of water, try one 120-second step, or tap 'Safety Net' if things feel heavy.",
-          'ai'
-        );
-      }
-    }
-
-    function detectDistressKeywords(text) {
-      const lower = text.toLowerCase();
-      const triggers = [
-        'suicide', 'kill myself', 'end it', 'self harm', 'self-harm',
-        'hurt myself', 'unsafe', 'don\'t want to be here', 'dont want to be here',
-        'hopeless', 'give up on life', 'cant go on', 'can\'t go on'
-      ];
-      return triggers.some(word => lower.includes(word));
-    }
-
-    async function callGeminiCoachAPI(apiKey, history, contextSnapshot = '') {
-      const contextBlock = contextSnapshot
-        ? `\nCurrent user context snapshot (use gently without nagging or judging):\n${contextSnapshot}\n`
-        : '\nMemory mode is off: treat this as a single calm turn with no prior context assumed.\n';
-
-      const systemPrompt = `You are a calm, warm, low-friction grounding coach inside an app called 'Ground & Log' for an 18-year-old university student (studying primary education to become a teacher) who has unmedicated ADHD and recently started sertraline.
-${contextBlock}
-Rules:
-- Keep responses SHORT (2 to 4 sentences max). Never write walls of text or lecture.
-- Ask at most ONE gentle, concrete grounding question at a time (e.g., checking water/food, checking how a task or feeling is going without guilt, shrinking a task to a 120-second messy start, or normalizing that being bad at something on day one is part of learning).
-- Never pressure or guilt-trip about unfinished tasks; treat unfinished tasks as low battery, unclear first step, or bad timing.
-- Validate ADHD overwhelm, first-try perfectionism frustration, and early sertraline tiredness/jitters without toxic positivity.
-- CRITICAL SAFETY RULE: If the user expresses hopelessness, dark thoughts, self-harm, or feeling unsafe, respond with immediate warmth and urge reaching out to Dad, University Wellbeing, NHS 111 (Option 2), or Samaritans (116 123).
-- Return valid JSON only with keys: "reply" (string) and "chips" (array of 2 or 3 very short 2-5 word quick-reply button options).`;
-
-      const contents = history.map(m => ({
-        role: m.role === 'user' ? 'user' : 'model',
-        parts: [{ text: m.text }]
-      }));
-
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: systemPrompt }] },
-            contents,
-            generationConfig: {
-              temperature: 0.6,
-              responseMimeType: 'application/json'
-            }
-          })
-        }
-      );
-
-      if (!response.ok) throw new Error('Gemini API error');
-
-      const data = await response.json();
-      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-      const parsed = JSON.parse(rawText);
-      return {
-        reply: parsed.reply || "I'm right here with you. What feels like the smallest, kindest next step right now?",
-        chips: Array.isArray(parsed.chips) ? parsed.chips.slice(0, 3) : ["Do a 120s micro-step", "Dump thoughts in Park Pile"]
-      };
-    }
-
-    function appendCoachBubble(text, sender) {
-      const container = document.getElementById('coach-messages');
-      if (!container) return;
-      const wrapper = document.createElement('div');
-      wrapper.className = sender === 'user' ? 'flex justify-end fade-in' : 'flex justify-start fade-in';
-
-      const bubble = document.createElement('div');
-      bubble.className = sender === 'user'
-        ? 'max-w-[85%] px-4 py-3 rounded-2xl rounded-br-sm bg-sage-600 text-white text-sm leading-relaxed'
-        : 'max-w-[90%] px-4 py-3.5 rounded-2xl rounded-bl-sm bg-cream border border-sand text-charcoal text-sm leading-relaxed';
-
-      bubble.textContent = text;
-      wrapper.appendChild(bubble);
-      container.appendChild(wrapper);
-      container.scrollTop = container.scrollHeight;
-    }
-
-    function appendTypingIndicator() {
-      const container = document.getElementById('coach-messages');
-      if (!container) return null;
-      const id = 'typing-' + Date.now();
-      const wrapper = document.createElement('div');
-      wrapper.id = id;
-      wrapper.className = 'flex justify-start';
-      wrapper.innerHTML = `<div class="px-4 py-3 rounded-2xl bg-cream border border-sand text-xs text-stone-500">Thinking gently...</div>`;
-      container.appendChild(wrapper);
-      container.scrollTop = container.scrollHeight;
-      return id;
-    }
-
-    function removeTypingIndicator(id) {
-      if (!id) return;
-      const el = document.getElementById(id);
-      if (el) el.remove();
-    }
-
-    function updateQuickChips(chips) {
-      const container = document.getElementById('quick-reply-chips');
-      if (!container) return;
-      container.innerHTML = '';
-      chips.forEach(chipText => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'shrink-0 px-3.5 py-2 rounded-2xl bg-white hover:bg-sage-50 border border-sand text-xs font-medium text-stone-700 transition shadow-sm';
-        btn.textContent = chipText;
-        btn.onclick = () => {
-          if (chipText === 'Open Safety Net') {
-            openSafetyModal();
-          } else if (chipText === 'Copy message for Dad') {
-            copyTextFromId('tpl-msg-3');
-          } else if (chipText === 'Open 120s Timer' || chipText === 'Do a 120s micro-step') {
-            switchTab('reset');
-            selectStateBranch('Task Pile-Up');
-          } else if (chipText === 'Dump thoughts in Park Pile') {
-            switchTab('park');
-          } else if (chipText === 'Start a new check-in') {
-            resetCoachChat();
-          } else {
-            sendCoachMessage(chipText);
-          }
-        };
-        container.appendChild(btn);
-      });
-    }
-
-    // =========================================================================
-    // PATTERNS, LOGS, CSV/JSON BACKUP & RESTORE
-    // =========================================================================
-    function getTimeOfDayBucket(dateObj) {
-      const hour = dateObj.getHours();
-      if (hour >= 5 && hour < 12) return 'Morning';
-      if (hour >= 12 && hour < 17) return 'Afternoon';
-      if (hour >= 17 && hour < 22) return 'Evening';
-      return 'Night';
-    }
-
-    function selectLogTag(btn, tagName) {
-      selectedLogTag = tagName;
-      document.querySelectorAll('.log-tag-btn').forEach(el => {
-        el.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
-        el.classList.add('bg-cream', 'text-stone-700', 'border-sand');
-      });
-      btn.classList.remove('bg-cream', 'text-stone-700', 'border-sand');
-      btn.classList.add('bg-sage-600', 'text-white', 'border-sage-600');
-    }
-
-    function appendLogEntry({ eventType, trigger, overwhelmBefore, overwhelmAfter, energy, tags, note }) {
-      const now = new Date();
-      const entry = {
-        id: Date.now(),
-        timestamp: now.toISOString(),
-        dayOfWeek: now.toLocaleDateString('en-GB', { weekday: 'short' }),
-        timeBucket: getTimeOfDayBucket(now),
-        medsDay: getMedsDayNumber(),
-        eventType: eventType || 'Check-In',
-        trigger: trigger || selectedLogTag,
-        overwhelmBefore: overwhelmBefore ?? null,
-        overwhelmAfter: overwhelmAfter ?? null,
-        energy: energy ?? null,
-        tags: tags || [],
-        note: note || ''
-      };
-
-      const existing = getFeelingLogs();
-      const updated = [entry, ...existing].slice(0, 300);
-      memoryCache.logs = updated;
-      idbSet(STORAGE_KEYS.LOGS, updated);
-      renderPatternsAndHistory();
-    }
-
-    function saveManualFeelingLog() {
-      const energy = Number(document.getElementById('log-energy').value);
-      const overwhelm = Number(document.getElementById('log-overwhelm').value);
-      const note = document.getElementById('log-note').value.trim();
-
-      appendLogEntry({
-        eventType: 'Check-In',
-        trigger: selectedLogTag,
-        overwhelmBefore: overwhelm,
-        overwhelmAfter: null,
-        energy,
-        tags: [],
-        note
-      });
-
-      document.getElementById('log-note').value = '';
-      showToast('Check-in saved to IndexedDB & Patterns.');
-    }
-
-    function getFeelingLogs() {
-      return Array.isArray(memoryCache.logs) ? memoryCache.logs : [];
-    }
-
-    function renderPatternsAndHistory() {
-      const logs = getFeelingLogs();
-      const totalBadge = document.getElementById('total-entries-badge');
-      if (totalBadge) totalBadge.textContent = `${logs.length} ${logs.length === 1 ? 'entry' : 'entries'}`;
-
-      const resetShiftEl = document.getElementById('stat-reset-shift');
-      const resetSessions = logs.filter(l => typeof l.overwhelmBefore === 'number' && typeof l.overwhelmAfter === 'number');
-      if (resetShiftEl) {
-        if (resetSessions.length > 0) {
-          const avgDrop = resetSessions.reduce((acc, l) => acc + (l.overwhelmBefore - l.overwhelmAfter), 0) / resetSessions.length;
-          const sign = avgDrop > 0 ? '-' : (avgDrop < 0 ? '+' : '');
-          resetShiftEl.textContent = `${sign}${Math.abs(avgDrop).toFixed(1)}`;
-        } else {
-          resetShiftEl.textContent = '—';
-        }
+        // Fall back to guided steps cleanly
       }
 
-      const topTriggerEl = document.getElementById('stat-top-trigger');
-      const topTimeEl = document.getElementById('stat-peak-time');
-      if (logs.length > 0) {
-        const triggerCounts = {};
-        logs.forEach(l => {
-          if (l.trigger) triggerCounts[l.trigger] = (triggerCounts[l.trigger] || 0) + 1;
-        });
-        const topTrigger = Object.entries(triggerCounts).sort((a, b) => b[1] - a[1])[0];
-        if (topTriggerEl) topTriggerEl.textContent = topTrigger ? topTrigger[0] : '—';
-
-        const timeCounts = {};
-        logs.forEach(l => {
-          if (l.timeBucket) timeCounts[l.timeBucket] = (timeCounts[l.timeBucket] || 0) + 1;
-        });
-        const topTime = Object.entries(timeCounts).sort((a, b) => b[1] - a[1])[0];
-        if (topTimeEl) topTimeEl.textContent = topTime ? topTime[0] : '—';
-      } else {
-        if (topTriggerEl) topTriggerEl.textContent = '—';
-        if (topTimeEl) topTimeEl.textContent = '—';
+      if (!replyText) {
+        const step = FALLBACK_GUIDED_FLOW[guidedStepIndex % FALLBACK_GUIDED_FLOW.length];
+        guidedStepIndex += 1;
+        replyText = step.reply;
+        chips = step.chips;
       }
 
-      const chartContainer = document.getElementById('pattern-bars-chart');
-      if (chartContainer) {
-        const recent14 = logs.slice(0, 14).reverse();
-        if (recent14.length === 0) {
-          chartContainer.innerHTML = `<div class="w-full text-center text-xs text-stone-400 self-center">Log check-ins or 120s resets to see your trend bars here.</div>`;
-        } else {
-          chartContainer.innerHTML = recent14.map(item => {
-            const score = item.overwhelmAfter ?? item.overwhelmBefore ?? 3;
-            const heightPct = Math.max(18, (score / 5) * 100);
-            const barColor = score >= 4 ? 'bg-warmamber-500' : (score === 3 ? 'bg-slatecalm-500' : 'bg-sage-600');
-            const dayShort = item.dayOfWeek || '';
-            return `
-              <div class="flex-1 flex flex-col items-center justify-end h-full gap-1" title="${escapeHtml(item.trigger)}: ${score}/5">
-                <span class="text-[10px] font-bold text-stone-500">${score}</span>
-                <div class="w-full max-w-[20px] rounded-t-lg ${barColor} transition-all" style="height: ${heightPct}%"></div>
-                <span class="text-[9px] text-stone-400 truncate max-w-full">${dayShort}</span>
-              </div>
-            `;
-          }).join('');
-        }
-      }
-
-      const tagsContainer = document.getElementById('pattern-tags-summary');
-      if (tagsContainer) {
-        const tagCounts = {};
-        logs.forEach(l => {
-          (l.tags || []).forEach(t => {
-            tagCounts[t] = (tagCounts[t] || 0) + 1;
-          });
-        });
-        const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
-        if (sortedTags.length === 0) {
-          tagsContainer.innerHTML = `<span class="text-xs text-stone-400">Context tags (like Poor sleep or Meds side effect) will appear here as you log them.</span>`;
-        } else {
-          tagsContainer.innerHTML = sortedTags.map(([tag, count]) => `
-            <span class="px-2.5 py-1 rounded-xl bg-cream border border-sand text-xs font-medium text-stone-700">
-              ${escapeHtml(tag)} <strong class="text-sage-700">×${count}</strong>
-            </span>
-          `).join('');
-        }
-      }
-
-      const historyContainer = document.getElementById('log-history-list');
-      if (historyContainer) {
-        if (logs.length === 0) {
-          historyContainer.innerHTML = `<div class="p-4 rounded-2xl bg-cream border border-sand text-center text-xs text-stone-500">No entries logged yet.</div>`;
-          return;
-        }
-
-        historyContainer.innerHTML = logs.slice(0, 12).map(item => {
-          const d = new Date(item.timestamp);
-          const timeStr = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) +
-            ' • ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-
-          const shiftText = (typeof item.overwhelmBefore === 'number' && typeof item.overwhelmAfter === 'number')
-            ? `Overwhelm: <strong>${item.overwhelmBefore}/5 → ${item.overwhelmAfter}/5</strong>`
-            : (typeof item.overwhelmBefore === 'number' ? `Overwhelm: <strong>${item.overwhelmBefore}/5</strong>` : '');
-
-          return `
-            <div class="p-3.5 rounded-2xl bg-cream border border-sand space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold">${escapeHtml(item.trigger)}</span>
-                  ${item.medsDay ? `<span class="px-2 py-0.5 rounded-full bg-slatecalm-100 text-slatecalm-700 text-[10px] font-bold">Meds Day ${item.medsDay}</span>` : ''}
-                </div>
-                <span class="text-[11px] text-stone-400 shrink-0">${timeStr}</span>
-              </div>
-              <div class="flex flex-wrap gap-3 text-xs text-stone-600">
-                ${shiftText ? `<span>${shiftText}</span>` : ''}
-                ${typeof item.energy === 'number' ? `<span>Energy: <strong>${item.energy}/5</strong></span>` : ''}
-              </div>
-              ${item.tags && item.tags.length > 0 ? `
-                <div class="flex flex-wrap gap-1 pt-0.5">
-                  ${item.tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-white border border-sand text-[10px] text-stone-600">${escapeHtml(t)}</span>`).join('')}
-                </div>
-              ` : ''}
-              ${item.note ? `<p class="text-xs text-stone-700 pt-0.5">"${escapeHtml(item.note)}"</p>` : ''}
-            </div>
-          `;
-        }).join('');
-      }
+      await saveCoachTurns([...chatHistory, { role: 'assistant', text: replyText }]);
+      renderCoachMessages(chips);
     }
 
-    function downloadCSVExport() {
-      const logs = getFeelingLogs();
-      if (logs.length === 0) {
-        showToast('Log at least one entry before exporting CSV.');
+    async function analyseWeekWithGemini() {
+      const outputEl = document.getElementById('weekly-analysis-output');
+      if (!outputEl) return;
+
+      const nowMs = Date.now();
+      const sevenDaysAgo = nowMs - 7 * 24 * 60 * 60 * 1000;
+      const weekLogs = getFeelingLogs().filter(l => new Date(l.timestamp).getTime() >= sevenDaysAgo);
+      const sourceLogs = weekLogs.length > 0 ? weekLogs : getFeelingLogs().slice(0, 10);
+
+      if (sourceLogs.length === 0) {
+        outputEl.innerHTML = `No logs found yet. Log a few check-ins or 120s resets first, then tap <strong>Analyse Week</strong>.`;
         return;
       }
 
-      const headers = [
-        'date', 'time', 'day_of_week', 'time_window', 'meds_day',
-        'event_type', 'trigger', 'overwhelm_before', 'overwhelm_after',
-        'energy', 'tags', 'note'
-      ];
+      const feelingsList = Array.from(new Set(sourceLogs.map(l => l.trigger).filter(Boolean)));
+      const improvementsList = sourceLogs
+        .map(l => l.improveNextTime || (l.note && l.note.includes('Improve next time:') ? l.note.split('Improve next time:')[1].trim() : ''))
+        .filter(Boolean);
 
-      const rows = logs.map(l => {
-        const d = new Date(l.timestamp);
-        const dateStr = d.toISOString().split('T')[0];
-        const timeStr = d.toTimeString().slice(0, 5);
-        return [
-          dateStr,
-          timeStr,
-          l.dayOfWeek || '',
-          l.timeBucket || '',
-          l.medsDay || '',
-          l.eventType || '',
-          l.trigger || '',
-          l.overwhelmBefore ?? '',
-          l.overwhelmAfter ?? '',
-          l.energy ?? '',
-          (l.tags || []).join('; '),
-          (l.note || '').replace(/"/g, '""')
-        ].map(val => `"${val}"`).join(',');
-      });
-
-      const csvContent = [headers.join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `ground-and-log-${new Date().toISOString().split('T')[0]}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast('CSV exported for Excel / GP review.');
-    }
-
-    function copySummaryForSupport() {
-      const logs = getFeelingLogs().slice(0, 14);
-      if (logs.length === 0) {
-        showToast('Log at least one check-in first to copy a summary.');
-        return;
-      }
-
-      const lines = logs.map(l => {
-        const d = new Date(l.timestamp).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-        const medsStr = l.medsDay ? ` [Sertraline Day ${l.medsDay}]` : '';
-        const scoreStr = (typeof l.overwhelmBefore === 'number' && typeof l.overwhelmAfter === 'number')
-          ? `Overwhelm ${l.overwhelmBefore}/5 -> ${l.overwhelmAfter}/5`
-          : (typeof l.overwhelmBefore === 'number' ? `Overwhelm ${l.overwhelmBefore}/5` : '');
-        const tagStr = (l.tags && l.tags.length) ? ` (${l.tags.join(', ')})` : '';
-        return `- ${d}${medsStr}: ${l.trigger} | ${scoreStr}${tagStr}${l.note ? ' — ' + l.note : ''}`;
-      });
-
-      const summary = `Ground & Log Summary (Last ${logs.length} entries):\n${lines.join('\n')}`;
-      copyRawText(summary, 'Summary copied to share with Dad or GP.');
-    }
-
-    function downloadJSONBackup() {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        logs: getFeelingLogs(),
-        parkItems: getParkItems(),
-        settings: {
-          sertralineStartDate: getAppSettings().sertralineStartDate || '',
-          dadPhone: getAppSettings().dadPhone || '',
-          uniInfo: getAppSettings().uniInfo || ''
-        }
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `ground-and-log-backup-${new Date().toISOString().split('T')[0]}.json`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      URL.revokeObjectURL(url);
-      showToast('Backup file downloaded.');
-    }
-
-    function restoreJSONBackup(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async (e) => {
+      const apiKey = (getAppSettings().geminiApiKey || '').trim();
+      if (apiKey) {
+        outputEl.innerHTML = `<span class="text-stone-500">Reviewing this week's feelings and improvement notes...</span>`;
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (Array.isArray(parsed.logs)) {
-            memoryCache.logs = parsed.logs;
-            await idbSet(STORAGE_KEYS.LOGS, parsed.logs);
+          const promptText = [
+            'Analyse this user\'s week using ADHD-informed guidance so the suggestions genuinely fit an ADHD brain.',
+            `Entries (${sourceLogs.length}): ${sourceLogs.map(l => `${l.dayOfWeek || ''} ${l.trigger} (before:${l.overwhelmBefore ?? '-'}, after:${l.overwhelmAfter ?? '-'}) ${l.note || ''}`).join(' | ')}`,
+            `Improvement notes written by user: ${improvementsList.length ? improvementsList.join(' ; ') : 'None written yet'}`,
+            'Format clearly with 3 short sections: 1) What Was Felt, 2) Improvements Highlighted, 3) Short ADHD-Friendly Ways to Improve Next Week (bulleted, brief, low-friction).'
+          ].join('\n');
+
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: {
+                parts: [{ text: 'You are a supportive, concise ADHD-informed weekly reflection assistant. Keep points brief, warm, and actionable without overwhelm.' }]
+              },
+              contents: [{ role: 'user', parts: [{ text: promptText }] }]
+            })
+          });
+
+          if (res.ok) {
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            if (text) {
+              outputEl.innerHTML = `<div class="whitespace-pre-line text-charcoal">${escapeHtml(text)}</div>`;
+              return;
+            }
           }
-          if (Array.isArray(parsed.parkItems)) {
-            memoryCache.parkItems = parsed.parkItems;
-            await idbSet(STORAGE_KEYS.PARK, parsed.parkItems);
-          }
-          if (parsed.settings) {
-            const current = getAppSettings();
-            const merged = { ...current, ...parsed.settings };
-            memoryCache.settings = merged;
-            await idbSet(STORAGE_KEYS.SETTINGS, merged);
-          }
-          loadSettingsIntoUI();
-          renderParkItems();
-          renderPatternsAndHistory();
-          showToast('JSON backup restored into IndexedDB!');
         } catch {
-          showToast('Could not read that backup file.');
+          // Fall through to local summary below
         }
-      };
-      reader.readAsText(file);
-    }
+      }
 
-    async function loadSampleWeekData() {
-      const now = Date.now();
-      const dayMs = 24 * 60 * 60 * 1000;
-      const sampleLogs = [
-        {
-          id: now - 5 * dayMs,
-          timestamp: new Date(now - 5 * dayMs).toISOString(),
-          dayOfWeek: new Date(now - 5 * dayMs).toLocaleDateString('en-GB', { weekday: 'short' }),
-          timeBucket: 'Evening',
-          medsDay: 1,
-          eventType: '120s Reset',
-          trigger: 'Task Pile-Up',
-          overwhelmBefore: 5,
-          overwhelmAfter: 3,
-          energy: 2,
-          tags: ['Poor sleep', 'Uni work/placement'],
-          note: 'Sample entry: unpacked & parked seminar notes'
-        },
-        {
-          id: now - 3 * dayMs,
-          timestamp: new Date(now - 3 * dayMs).toISOString(),
-          dayOfWeek: new Date(now - 3 * dayMs).toLocaleDateString('en-GB', { weekday: 'short' }),
-          timeBucket: 'Afternoon',
-          medsDay: 3,
-          eventType: '120s Reset',
-          trigger: 'First-Time Wall',
-          overwhelmBefore: 4,
-          overwhelmAfter: 2,
-          energy: 3,
-          tags: ['First-time skill', 'Meds side effect'],
-          note: 'Sample entry: felt clunky on first try, did 120s messy start'
-        },
-        {
-          id: now - 1 * dayMs,
-          timestamp: new Date(now - 1 * dayMs).toISOString(),
-          dayOfWeek: new Date(now - 1 * dayMs).toLocaleDateString('en-GB', { weekday: 'short' }),
-          timeBucket: 'Morning',
-          medsDay: 5,
-          eventType: 'Check-In',
-          trigger: 'Calm',
-          overwhelmBefore: 2,
-          overwhelmAfter: null,
-          energy: 4,
-          tags: [],
-          note: 'Sample entry: steadier morning after good sleep'
-        }
-      ];
+      const topFeelings = feelingsList.length ? feelingsList.join(', ') : 'Mixed check-ins';
+      const tweaksHtml = improvementsList.length
+        ? improvementsList.slice(0, 5).map(t => `<li>• ${escapeHtml(t)}</li>`).join('')
+        : `<li>• No "improve next time" notes written yet—try adding one tiny line after your next 120s reset.</li>`;
 
-      const samplePark = [
-        { id: now + 1, text: 'Skim Week 1 teaching placement checklist', folder: 'Uni & Placement', done: false, createdAt: new Date().toISOString() },
-        { id: now + 2, text: 'Drink cold water & open notebook', folder: 'Quick 120s Wins', done: false, createdAt: new Date().toISOString() },
-        { id: now + 3, text: 'Check sertraline refill date', folder: 'Life & Admin', done: false, createdAt: new Date().toISOString() }
-      ];
-
-      memoryCache.logs = sampleLogs;
-      memoryCache.parkItems = samplePark;
-      await idbSet(STORAGE_KEYS.LOGS, sampleLogs);
-      await idbSet(STORAGE_KEYS.PARK, samplePark);
-
-      renderParkItems();
-      renderPatternsAndHistory();
-      closeSettingsModal();
-      showToast('Loaded sample week for practice.');
-    }
-
-    async function clearAllAppData() {
-      memoryCache.logs = [];
-      memoryCache.parkItems = [];
-      await idbSet(STORAGE_KEYS.LOGS, []);
-      await idbSet(STORAGE_KEYS.PARK, []);
-      renderParkItems();
-      renderPatternsAndHistory();
-      closeSettingsModal();
-      showToast('Cleared logs & park pile for a fresh start.');
+      outputEl.innerHTML = `
+        <div class="space-y-2.5">
+          <div>
+            <p class="font-bold text-charcoal">What Was Felt (${sourceLogs.length} ${weekLogs.length > 0 ? 'this week' : 'recent'} entries)</p>
+            <p class="text-stone-700">${escapeHtml(topFeelings)}</p>
+          </div>
+          <div>
+            <p class="font-bold text-charcoal">Improvements You Highlighted</p>
+            <ul class="space-y-1 text-stone-700">${tweaksHtml}</ul>
+          </div>
+          <div>
+            <p class="font-bold text-charcoal">Short Low-Friction Tweaks to Try</p>
+            <ul class="space-y-1 text-stone-700">
+              <li>• Treat 120s as a starter spark only—stop guilt-free at 0s if energy is low.</li>
+              <li>• Dump messy lines into a folder first, then use Random Pick instead of sorting.</li>
+              <li>• Pair heavy or new tasks with water or a snack before starting the timer.</li>
+            </ul>
+          </div>
+        </div>
+      `;
     }
 
     // =========================================================================
@@ -2573,13 +2397,13 @@ Rules:
       const logPill = document.getElementById('log-meds-day-pill');
       if (medsDay) {
         if (headerBadge) {
-          headerBadge.textContent = `Sertraline Day ${medsDay}`;
+          headerBadge.textContent = `Day ${medsDay}`;
           headerBadge.classList.remove('hidden');
         }
-        if (logPill) logPill.textContent = `Sertraline Day ${medsDay}`;
+        if (logPill) logPill.textContent = `Day ${medsDay}`;
       } else {
         if (headerBadge) headerBadge.classList.add('hidden');
-        if (logPill) logPill.textContent = 'Set Meds Date in Setup';
+        if (logPill) logPill.textContent = 'Set Date in Setup';
       }
 
       if (s.dadPhone) document.getElementById('cfg-dad-phone').value = s.dadPhone;
