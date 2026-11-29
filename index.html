@@ -1,0 +1,2695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ground & Log — Calm ADHD Reset, Park Pile & Pattern Tracker</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for soft, highly readable typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: '#F7F6F2',
+            sand: '#ECE9E1',
+            charcoal: '#242926',
+            sage: {
+              50: '#F2F6F3',
+              100: '#E1ECE4',
+              200: '#C4D9CA',
+              500: '#5C836B',
+              600: '#496A56',
+              700: '#385243',
+            },
+            slatecalm: {
+              50: '#F1F5F8',
+              100: '#E1E9F0',
+              500: '#546E85',
+              600: '#42586B',
+              700: '#324352',
+            },
+            warmamber: {
+              50: '#FDF8F0',
+              100: '#FAECD8',
+              500: '#C97B36',
+              600: '#A86224',
+            },
+            softcoral: {
+              50: '#FDF3F2',
+              100: '#FBE3E0',
+              500: '#C85A53',
+              600: '#A6443E',
+              700: '#85332E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F7F6F2;
+      color: #242926;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Gentle fade & slide transitions for low cognitive friction */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subtle breathing pulse for the 90s reset ring */
+    @keyframes breatheRing {
+      0%, 100% { transform: scale(1); opacity: 0.88; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .breathe-active {
+      animation: breatheRing 8s infinite ease-in-out;
+    }
+
+    /* Custom clean range sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #E1ECE4;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 26px;
+      width: 26px;
+      border-radius: 50%;
+      background: #496A56;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+      margin-top: -8px;
+    }
+
+    /* Hide scrollbar on horizontal chip rows */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Optional Low-Stimulus Mode: softens contrast, turns off animations & reduces visual noise */
+    body.low-stimulus {
+      background-color: #F4F3EE;
+    }
+    body.low-stimulus .breathe-active,
+    body.low-stimulus .fade-in {
+      animation: none !important;
+    }
+    body.low-stimulus .shadow-sm,
+    body.low-stimulus .shadow-lg,
+    body.low-stimulus .shadow-2xl {
+      box-shadow: none !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-sage-200 selection:text-sage-700">
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-[92%] bg-sage-700 text-white px-4 py-3 rounded-2xl shadow-lg text-sm font-medium flex items-center justify-between gap-3 transition-all">
+    <span id="toast-message">Saved</span>
+    <button onclick="hideToast()" class="text-white/80 hover:text-white text-xs font-semibold px-2.5 py-1 rounded-xl bg-white/10">OK</button>
+  </div>
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-sand">
+    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-sage-100 border border-sage-200 flex items-center justify-center text-sage-700 shrink-0">
+          <!-- Leaf / Grounding SVG Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5 0-8-3.5-8-8 0-5.5 6-9 8-10 2 1 8 4.5 8 10 0 4.5-3.5 8-8 8z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21V9m0 5l-3-2m3 0l3-2" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-bold text-base sm:text-lg text-charcoal leading-tight">Ground &amp; Log</h1>
+            <span id="header-meds-badge" class="hidden px-2 py-0.5 rounded-full bg-slatecalm-100 text-slatecalm-700 text-[11px] font-bold"></span>
+          </div>
+          <p class="text-[11px] text-stone-500 leading-tight">Calm ADHD reset, park pile &amp; log</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Low-Stimulus Toggle Button -->
+        <button id="btn-low-stimulus" onclick="toggleLowStimulusMode()" aria-label="Toggle Low-Stimulus Mode" title="Calm visual mode (reduces motion & contrast)" class="p-2.5 rounded-2xl bg-sand/70 hover:bg-sand text-stone-600 transition flex items-center gap-1.5 text-xs font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span class="hidden sm:inline">Calm View</span>
+        </button>
+
+        <!-- Settings / Setup Button -->
+        <button onclick="openSettingsModal()" aria-label="Setup & Meds Start Date" class="p-2.5 rounded-2xl bg-sand/70 hover:bg-sand text-stone-600 transition flex items-center gap-1.5 text-xs font-medium">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="hidden sm:inline">Setup</span>
+        </button>
+
+        <!-- Always-Visible Safety Net Button -->
+        <button onclick="openSafetyModal()" class="px-3.5 py-2.5 rounded-2xl bg-softcoral-100 hover:bg-softcoral-500 hover:text-white text-softcoral-700 border border-softcoral-500/30 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span>Safety Net</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-xl w-full mx-auto px-4 pt-5 pb-28">
+
+    <!-- =====================================================================
+         VIEW 1: INTERACTIVE GROUNDING MAP (90s BODY RESET -> STATE -> 120s TIMER)
+         ===================================================================== -->
+    <section id="view-reset" class="space-y-5 fade-in">
+      <!-- Visual Flowchart Progress Pill Bar -->
+      <div class="bg-white rounded-3xl p-4 border border-sand shadow-sm">
+        <div class="flex items-center justify-between text-xs font-semibold text-stone-500 mb-2.5">
+          <span>GROUNDING MAP</span>
+          <button onclick="resetTriageFlow()" class="text-sage-600 hover:text-sage-700 underline underline-offset-2">Start Over</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="goToTriageStep(1)" id="pill-step-1" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold transition text-center bg-sage-600 text-white shadow-sm">
+            1. 90s Reset
+          </button>
+          <button onclick="goToTriageStep(2)" id="pill-step-2" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold transition text-center bg-sand/70 text-stone-600">
+            2. Pick State
+          </button>
+          <button onclick="goToTriageStep(3)" id="pill-step-3" class="py-2.5 px-2 rounded-2xl text-xs sm:text-sm font-semibold transition text-center bg-sand/70 text-stone-600">
+            3. 120s Action
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 1: 90-SECOND BODY RESET (COUNTING IN SECONDS) -->
+      <div id="triage-step-1" class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-5 fade-in">
+        <div class="space-y-1.5">
+          <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold">Step 1 of 3 • No thinking required</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-charcoal">Pause & break the freeze</h2>
+          <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+            When overwhelm hits, your thinking brain goes offline first. Let's reset your body for <strong>90 seconds</strong> before deciding anything.
+          </p>
+        </div>
+
+        <!-- 4 Physical Micro-Checks -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="toggleBodyCheck(this)" class="body-check text-left p-3.5 rounded-2xl border border-sand bg-cream hover:border-sage-500 transition flex items-center gap-3">
+            <span class="w-7 h-7 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-sage-600 font-bold text-sm shrink-0">✓</span>
+            <span class="text-sm font-medium text-stone-700">Drop shoulders away from ears</span>
+          </button>
+          <button onclick="toggleBodyCheck(this)" class="body-check text-left p-3.5 rounded-2xl border border-sand bg-cream hover:border-sage-500 transition flex items-center gap-3">
+            <span class="w-7 h-7 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-sage-600 font-bold text-sm shrink-0">✓</span>
+            <span class="text-sm font-medium text-stone-700">Unclench jaw & rest tongue</span>
+          </button>
+          <button onclick="toggleBodyCheck(this)" class="body-check text-left p-3.5 rounded-2xl border border-sand bg-cream hover:border-sage-500 transition flex items-center gap-3">
+            <span class="w-7 h-7 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-sage-600 font-bold text-sm shrink-0">✓</span>
+            <span class="text-sm font-medium text-stone-700">Put both feet flat on the floor</span>
+          </button>
+          <button onclick="toggleBodyCheck(this)" class="body-check text-left p-3.5 rounded-2xl border border-sand bg-cream hover:border-sage-500 transition flex items-center gap-3">
+            <span class="w-7 h-7 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-sage-600 font-bold text-sm shrink-0">✓</span>
+            <span class="text-sm font-medium text-stone-700">Sip cold water or splash face</span>
+          </button>
+        </div>
+
+        <!-- Optional 90-Second Grounding Ring Timer -->
+        <div class="bg-sage-50 rounded-3xl p-5 border border-sage-200/80 flex flex-col items-center text-center space-y-3">
+          <div id="reset-ring" class="w-28 h-28 rounded-full bg-white border-4 border-sage-500/40 flex flex-col items-center justify-center shadow-inner">
+            <span id="reset-timer-display" class="font-display text-3xl font-bold text-sage-700 tabular-nums">90s</span>
+            <span id="reset-breath-cue" class="text-[11px] font-medium text-sage-600 mt-0.5">Body reset</span>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2.5">
+            <button id="btn-start-reset-timer" onclick="toggleResetTimer()" class="px-4 py-2.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition shadow-sm">
+              Start 90s Timer
+            </button>
+            <button onclick="reset90Timer()" class="px-3.5 py-2.5 rounded-2xl bg-white hover:bg-sand text-stone-600 border border-stone-200 text-sm font-medium transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <button onclick="goToTriageStep(2)" class="w-full py-4 px-5 rounded-2xl bg-charcoal hover:bg-stone-900 text-white font-semibold text-base transition flex items-center justify-center gap-2 shadow-sm">
+          <span>I'm ready for Step 2</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- STEP 2: PICK YOUR STATE (3 CLEAR CARDS) -->
+      <div id="triage-step-2" class="hidden space-y-4 fade-in">
+        <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-slatecalm-100 text-slatecalm-700 text-xs font-semibold">Step 2 of 3 • Pick only one</span>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-charcoal">What is happening right now?</h2>
+          <p class="text-stone-600 text-sm sm:text-base">Don't over-analyse. Tap the card that feels closest.</p>
+        </div>
+
+        <!-- Card A: First-Time Wall -->
+        <button onclick="selectStateBranch('First-Time Wall')" class="w-full text-left bg-white hover:bg-warmamber-50/70 rounded-3xl p-5 border-2 border-sand hover:border-warmamber-500 transition shadow-sm group">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-warmamber-100 text-warmamber-600 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-display font-bold text-lg text-charcoal group-hover:text-warmamber-600 transition">First-Time Wall</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                I'm not good at this immediately & feel frustrated, stupid, or down.
+              </p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Card B: Task Pile-Up -->
+        <button onclick="selectStateBranch('Task Pile-Up')" class="w-full text-left bg-white hover:bg-slatecalm-50 rounded-3xl p-5 border-2 border-sand hover:border-slatecalm-500 transition shadow-sm group">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-slatecalm-100 text-slatecalm-600 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-display font-bold text-lg text-charcoal group-hover:text-slatecalm-600 transition">Task Pile-Up</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Too many inputs, tabs, or jobs at once. My brain has frozen.
+              </p>
+            </div>
+          </div>
+        </button>
+
+        <!-- Card C: Heavy / Low / Unsafe -->
+        <button onclick="selectStateBranch('Heavy / Low')" class="w-full text-left bg-white hover:bg-softcoral-50 rounded-3xl p-5 border-2 border-sand hover:border-softcoral-500 transition shadow-sm group">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-softcoral-100 text-softcoral-600 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-display font-bold text-lg text-charcoal group-hover:text-softcoral-600 transition">Heavy / Low / Unsafe</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">
+                Feeling flat, hopeless, or overwhelmed by dark thoughts while sertraline settles in.
+              </p>
+            </div>
+          </div>
+        </button>
+      </div>
+
+      <!-- STEP 3: LIVE 120-SECOND ACTION TIMER & BEFORE/AFTER LOGGING -->
+      <div id="triage-step-3" class="hidden space-y-5 fade-in">
+
+        <!-- Branch A & B: Live 120-Second Micro-Action Timer -->
+        <div id="branch-action-120s" class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-5">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="branch-badge" class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold">120-Second Reset</span>
+              <button onclick="switchTab('park')" class="text-xs font-semibold text-slatecalm-600 hover:underline">Open Park Pile →</button>
+            </div>
+            <h2 id="branch-headline" class="font-display text-xl sm:text-2xl font-bold text-charcoal">Just 120 seconds—then full permission to stop</h2>
+            <p id="branch-subcopy" class="text-stone-600 text-sm leading-relaxed">
+              Watching seconds tick down gives your ADHD brain a clear finish line. You don't have to finish—just poke at one tiny piece for 120s.
+            </p>
+          </div>
+
+          <!-- Single Task Spotlight Box -->
+          <div class="bg-cream rounded-2xl p-4 border border-sand space-y-2">
+            <label for="active-120s-task" class="text-[11px] font-bold uppercase tracking-wider text-stone-500 block">Your ONE focus for these 120 seconds:</label>
+            <div class="flex gap-2">
+              <input id="active-120s-task" type="text" placeholder="e.g. Open lecture slides & read 1 heading..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-sand text-sm font-medium text-charcoal focus:border-sage-500 focus:outline-none" />
+              <button onclick="pullNextFromParkPile()" title="Pull top item from Park Pile" class="px-3 py-2.5 rounded-xl bg-slatecalm-100 hover:bg-slatecalm-500 hover:text-white text-slatecalm-700 text-xs font-semibold transition shrink-0">
+                Pull from Pile
+              </button>
+            </div>
+          </div>
+
+          <!-- Pre-Timer Overwhelm Rating (1-5) -->
+          <div class="bg-cream/80 rounded-2xl p-4 border border-sand space-y-2">
+            <div class="flex justify-between items-center text-xs font-semibold text-stone-600">
+              <span>Overwhelm right now (Before):</span>
+              <span id="pre-overwhelm-label" class="px-2.5 py-0.5 rounded-full bg-warmamber-100 text-warmamber-600 font-bold">4 / 5</span>
+            </div>
+            <input id="pre-overwhelm-slider" type="range" min="1" max="5" value="4" oninput="document.getElementById('pre-overwhelm-label').textContent = this.value + ' / 5'" class="w-full" />
+            <div class="flex justify-between text-[11px] text-stone-400">
+              <span>1 • Calm</span>
+              <span>3 • Buzzing</span>
+              <span>5 • Paralysed</span>
+            </div>
+          </div>
+
+          <!-- LIVE 120-SECOND COUNTDOWN DISPLAY -->
+          <div class="bg-sage-50 rounded-3xl p-6 border-2 border-sage-200 text-center space-y-4">
+            <div class="space-y-1">
+              <p class="text-xs font-bold uppercase tracking-widest text-sage-700">Live Seconds Countdown</p>
+              <div id="timer-120s-display" class="font-display text-6xl sm:text-7xl font-bold text-charcoal tabular-nums tracking-tight">120s</div>
+              <p id="timer-120s-status" class="text-xs text-stone-500">Finite & safe. Stop the second it hits 0s if you want.</p>
+            </div>
+
+            <!-- Smooth Progress Bar -->
+            <div class="w-full h-3.5 bg-sage-200/70 rounded-full overflow-hidden">
+              <div id="timer-120s-bar" class="h-full bg-sage-600 rounded-full transition-all duration-300" style="width: 100%"></div>
+            </div>
+
+            <!-- Timer Controls -->
+          <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+            <button id="btn-toggle-120s" type="button" onclick="toggle120sTimer()" class="px-6 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-base transition shadow-sm">
+              Start 120s
+            </button>
+            <button id="btn-pause-120s" type="button" onclick="pause120sTimer()" class="px-4 py-3.5 rounded-2xl bg-sand hover:bg-stone-300/70 text-charcoal border border-stone-200 text-sm font-semibold transition">
+              Pause
+            </button>
+            <button id="btn-reset-120s" type="button" onclick="reset120sTimer()" class="px-4 py-3.5 rounded-2xl bg-white hover:bg-sand text-stone-600 border border-stone-200 text-sm font-semibold transition">
+              Reset
+            </button>
+          </div>
+
+          <!-- POST-TIMER COMPLETION & AUTO-LOG PANEL -->
+          <div id="post-120s-panel" class="bg-warmamber-50 rounded-3xl p-5 border border-warmamber-500/30 space-y-4">
+            <div class="space-y-1">
+              <span id="post-120s-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-warmamber-100 text-warmamber-600 text-[11px] font-bold">Quick Pattern Check</span>
+              <h3 id="post-120s-title" class="font-display font-bold text-base sm:text-lg text-charcoal">Log how that shifted things (or finish 120s)</h3>
+              <p class="text-xs text-stone-600">Tap any context tags so you can spot patterns later:</p>
+            </div>
+
+            <!-- 1-Tap Context Tags -->
+            <div class="flex flex-wrap gap-1.5" id="triage-context-tags">
+              <button type="button" onclick="toggleContextTag(this, 'Poor sleep')" class="ctx-tag px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-medium text-stone-700 transition">Poor sleep</button>
+              <button type="button" onclick="toggleContextTag(this, 'Skipped food')" class="ctx-tag px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-medium text-stone-700 transition">Skipped food</button>
+              <button type="button" onclick="toggleContextTag(this, 'Uni work/placement')" class="ctx-tag px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-medium text-stone-700 transition">Uni work/placement</button>
+              <button type="button" onclick="toggleContextTag(this, 'Meds side effect')" class="ctx-tag px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-medium text-stone-700 transition">Meds side effect</button>
+              <button type="button" onclick="toggleContextTag(this, 'Social overload')" class="ctx-tag px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-medium text-stone-700 transition">Social overload</button>
+              <button type="button" onclick="toggleContextTag(this, 'First-time skill')" class="ctx-tag px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-medium text-stone-700 transition">First-time skill</button>
+            </div>
+
+            <!-- After Overwhelm Slider -->
+            <div class="bg-white rounded-2xl p-3.5 border border-sand space-y-2">
+              <div class="flex justify-between items-center text-xs font-semibold text-stone-600">
+                <span>Overwhelm AFTER reset:</span>
+                <span id="post-overwhelm-label" class="px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 font-bold">2 / 5</span>
+              </div>
+              <input id="post-overwhelm-slider" type="range" min="1" max="5" value="2" oninput="document.getElementById('post-overwhelm-label').textContent = this.value + ' / 5'" class="w-full" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onclick="saveTriageSessionLog(true)" class="py-3.5 px-4 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm transition shadow-sm">
+                Save & Stop Guilt-Free
+              </button>
+              <button onclick="runAnother120s()" class="py-3.5 px-4 rounded-2xl bg-white hover:bg-sand border border-stone-300 text-charcoal font-semibold text-sm transition">
+                Save & Do Another 120s
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Branch C: Heavy / Low / Unsafe (Immediate Safety Net Card) -->
+        <div id="branch-heavy-low" class="hidden bg-softcoral-50 rounded-3xl p-6 border-2 border-softcoral-500/40 shadow-sm space-y-5">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-softcoral-100 text-softcoral-700 text-xs font-semibold">Immediate Support • You don't have to carry this solo</span>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-charcoal">Stop trying to fix anything right now</h2>
+            <p class="text-stone-700 text-sm sm:text-base leading-relaxed">
+              When your mood drops heavy or sertraline is settling into your system, your brain lies to you and says you're stuck forever. <strong>You are not.</strong> Your only job right now is staying safe and letting someone in.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-softcoral-500/20 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-softcoral-700">One-Tap Text to Dad (No explaining needed)</p>
+            <p id="branch-dad-msg" class="text-sm text-stone-700 bg-cream p-3 rounded-xl border border-sand">
+              "Low battery right now — don't need fixing, just wanted you to know so I'm not holding it alone."
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="copyTextFromId('branch-dad-msg')" class="flex-1 py-3 px-4 rounded-2xl bg-softcoral-600 hover:bg-softcoral-700 text-white font-semibold text-sm transition">
+                Copy Message for Dad
+              </button>
+              <button onclick="sendSmsTemplate('branch-dad-msg')" class="py-3 px-4 rounded-2xl bg-white border border-softcoral-500/40 text-softcoral-700 font-semibold text-sm hover:bg-softcoral-100 transition text-center">
+                Text App
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-4 border border-sand space-y-2.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500">24/7 Free UK Support (If you need someone right now)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a href="tel:111" class="p-3 rounded-xl bg-cream hover:bg-sand border border-sand transition block">
+                <span class="font-bold text-sm text-charcoal block">NHS 111 (Option 2)</span>
+                <span class="text-xs text-stone-500">24/7 urgent mental health</span>
+              </a>
+              <a href="tel:116123" class="p-3 rounded-xl bg-cream hover:bg-sand border border-sand transition block">
+                <span class="font-bold text-sm text-charcoal block">Samaritans: 116 123</span>
+                <span class="text-xs text-stone-500">Free, confidential, 24/7</span>
+              </a>
+            </div>
+            <button onclick="openSafetyModal()" class="w-full py-2.5 text-xs font-semibold text-softcoral-700 hover:underline">
+              View all support options & Uni Wellbeing →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: MULTI-LINE PARK PILE & FOLDER-ORGANIZED JOB LIST (TODOIST READY)
+         ===================================================================== -->
+    <section id="view-park" class="hidden space-y-5 fade-in">
+      <!-- Multi-Line Brain Dump Input Card -->
+      <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-4">
+        <div class="space-y-1">
+          <span class="inline-block px-3 py-1 rounded-full bg-slatecalm-100 text-slatecalm-700 text-xs font-semibold">Brain Dump • Get it out of your head</span>
+          <h2 class="font-display text-xl font-bold text-charcoal">Multi-Line Park Pile</h2>
+          <p class="text-xs sm:text-sm text-stone-500">
+            Dump as many lines as you want—<strong>one job per line</strong> (or paste a messy list). We'll split every line into a tickable job automatically.
+          </p>
+        </div>
+
+        <textarea
+          id="park-multiline-input"
+          rows="4"
+          placeholder="Type or paste multiple lines here, e.g.&#10;Read placement handbook intro&#10;Email tutor about seminar&#10;Wash bedding&#10;Eat something proper"
+          class="w-full p-4 rounded-2xl bg-cream border border-sand focus:border-slatecalm-500 focus:outline-none text-sm text-charcoal leading-relaxed"
+        ></textarea>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <select id="park-folder-select" aria-label="Choose folder" class="px-4 py-3.5 rounded-2xl bg-cream border border-sand text-sm font-semibold text-charcoal focus:border-sage-500 focus:outline-none">
+            <option value="Uni & Placement">Folder: Uni & Placement</option>
+            <option value="Quick 120s Wins">Folder: Quick 120s Wins</option>
+            <option value="Life & Admin">Folder: Life & Admin</option>
+            <option value="Later / Someday">Folder: Later / Someday</option>
+          </select>
+          <button onclick="addMultiLineParkItems()" class="flex-1 py-3.5 px-5 rounded-2xl bg-slatecalm-600 hover:bg-slatecalm-700 text-white font-semibold text-sm transition shadow-sm">
+            Park All Lines into Folder
+          </button>
+        </div>
+      </div>
+
+      <!-- Folder Filter Bar & Todoist Export Actions -->
+      <div class="bg-white rounded-3xl p-5 border border-sand shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display font-bold text-lg text-charcoal">Folder Job List</h3>
+            <p id="park-count-subtitle" class="text-xs text-stone-500">0 open jobs parked</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copyForTodoist()" class="px-3.5 py-2 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-700 font-semibold text-xs transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              <span>Copy for Todoist</span>
+            </button>
+            <button onclick="clearCompletedParkItems()" class="px-3 py-2 rounded-2xl bg-cream hover:bg-sand border border-sand text-stone-600 font-semibold text-xs transition">
+              Clear Done
+            </button>
+          </div>
+        </div>
+
+        <!-- Clean Folder Tabs (Instead of messy tags) -->
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="folder-filter-tabs">
+          <button onclick="setFolderFilter('All')" class="folder-tab shrink-0 px-3.5 py-2 rounded-2xl bg-charcoal text-white text-xs font-semibold transition">All Folders</button>
+          <button onclick="setFolderFilter('Uni & Placement')" class="folder-tab shrink-0 px-3.5 py-2 rounded-2xl bg-cream text-stone-700 border border-sand text-xs font-semibold transition">Uni & Placement</button>
+          <button onclick="setFolderFilter('Quick 120s Wins')" class="folder-tab shrink-0 px-3.5 py-2 rounded-2xl bg-cream text-stone-700 border border-sand text-xs font-semibold transition">Quick 120s Wins</button>
+          <button onclick="setFolderFilter('Life & Admin')" class="folder-tab shrink-0 px-3.5 py-2 rounded-2xl bg-cream text-stone-700 border border-sand text-xs font-semibold transition">Life & Admin</button>
+          <button onclick="setFolderFilter('Later / Someday')" class="folder-tab shrink-0 px-3.5 py-2 rounded-2xl bg-cream text-stone-700 border border-sand text-xs font-semibold transition">Later / Someday</button>
+        </div>
+
+        <!-- Todoist Quick-Add Tip Banner -->
+        <div class="bg-sage-50/80 border border-sage-200/80 rounded-2xl p-3 text-xs text-stone-600 leading-relaxed">
+          <strong class="text-sage-700">Todoist tip:</strong> Tap <em>Copy for Todoist</em>, open Todoist's Quick Add, and paste—Todoist automatically asks if you want to add each line as a separate task. Or tap <strong>120s</strong> on any job below to tackle just one right here.
+        </div>
+
+        <!-- Job Items List -->
+        <div id="park-items-list" class="space-y-2.5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: GEMINI-BACKED SUPPORTIVE CHECK-IN & Q&A COACH
+         ===================================================================== -->
+    <section id="view-coach" class="hidden space-y-4 fade-in">
+      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-sand shadow-sm flex items-center justify-between gap-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 text-[11px] font-semibold mb-1">Gemini Gentle Coach</span>
+          <h2 class="font-display font-bold text-lg text-charcoal">Calm Check-In</h2>
+          <p class="text-xs text-stone-500">One gentle question at a time. No lectures.</p>
+        </div>
+        <button onclick="resetCoachChat()" class="px-3 py-2 rounded-2xl bg-cream hover:bg-sand border border-sand text-xs font-semibold text-stone-600 transition">
+          New Check-In
+        </button>
+      </div>
+
+      <!-- API Key Helper Banner -->
+      <div id="gemini-key-banner" class="bg-warmamber-50 border border-warmamber-500/30 rounded-2xl p-3.5 flex items-center justify-between gap-3 text-xs">
+        <div class="text-stone-700">
+          <strong class="text-warmamber-600">Smart Guided Mode active:</strong> Add a free Gemini API key in Setup for live personalized AI replies.
+        </div>
+        <button onclick="openSettingsModal()" class="shrink-0 px-3 py-1.5 rounded-xl bg-white border border-warmamber-500/40 text-warmamber-600 font-semibold hover:bg-warmamber-100 transition">
+          Add Key
+        </button>
+      </div>
+
+      <!-- Chat Messages Container -->
+      <div id="coach-messages" class="bg-white rounded-3xl p-4 border border-sand shadow-sm space-y-3.5 min-h-[290px] max-h-[420px] overflow-y-auto">
+        <!-- Messages injected via JS -->
+      </div>
+
+      <!-- Quick-Tap Reply Chips -->
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-semibold text-stone-500 px-1">Tap a quick reply if typing feels hard:</p>
+        <div id="quick-reply-chips" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="sendCoachMessage('I am frozen and overwhelmed by uni work')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-white hover:bg-sage-50 border border-sand text-xs font-medium text-stone-700 transition shadow-sm">
+            Frozen by uni work
+          </button>
+          <button onclick="sendCoachMessage('I tried something new and feel frustrated I am bad at it')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-white hover:bg-sage-50 border border-sand text-xs font-medium text-stone-700 transition shadow-sm">
+            Frustrated I'm bad at something
+          </button>
+          <button onclick="sendCoachMessage('My head feels heavy and sertraline is making me tired')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-white hover:bg-sage-50 border border-sand text-xs font-medium text-stone-700 transition shadow-sm">
+            Tired / meds adjusting
+          </button>
+          <button onclick="sendCoachMessage('I just want to vent for a minute')" class="shrink-0 px-3.5 py-2 rounded-2xl bg-white hover:bg-sage-50 border border-sand text-xs font-medium text-stone-700 transition shadow-sm">
+            Just want to vent
+          </button>
+        </div>
+      </div>
+
+      <!-- Free-Text Input Bar -->
+      <form onsubmit="handleCoachFormSubmit(event)" class="flex items-center gap-2 bg-white p-2 rounded-3xl border border-sand shadow-sm">
+        <input id="coach-input" type="text" placeholder="Type a short thought or tap above..." class="flex-1 px-3.5 py-2.5 bg-transparent text-sm text-charcoal focus:outline-none" />
+        <button type="submit" aria-label="Send message" class="p-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 4: PATTERNS, LOGS, MEDS COUNTER & CSV/JSON DATA ANALYSIS
+         ===================================================================== -->
+    <section id="view-patterns" class="hidden space-y-5 fade-in">
+
+      <!-- Quick Feeling Log Card -->
+      <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold mb-1">1-Tap Check-In</span>
+            <h2 class="font-display text-xl font-bold text-charcoal">Log How You Feel</h2>
+          </div>
+          <span id="log-meds-day-pill" class="px-3 py-1 rounded-full bg-slatecalm-100 text-slatecalm-700 text-xs font-bold">Meds Day —</span>
+        </div>
+
+        <!-- State Tags -->
+        <div id="log-tag-group" class="flex flex-wrap gap-2">
+          <button type="button" onclick="selectLogTag(this, 'Overwhelmed')" class="log-tag-btn px-3.5 py-2 rounded-2xl border border-sand bg-cream text-xs sm:text-sm font-medium text-stone-700 transition">Overwhelmed</button>
+          <button type="button" onclick="selectLogTag(this, 'First-Try Frustration')" class="log-tag-btn px-3.5 py-2 rounded-2xl border border-sand bg-cream text-xs sm:text-sm font-medium text-stone-700 transition">First-Try Frustration</button>
+          <button type="button" onclick="selectLogTag(this, 'Tired / Meds Adjusting')" class="log-tag-btn px-3.5 py-2 rounded-2xl border border-sand bg-cream text-xs sm:text-sm font-medium text-stone-700 transition">Tired / Meds Adjusting</button>
+          <button type="button" onclick="selectLogTag(this, 'Calm')" class="log-tag-btn px-3.5 py-2 rounded-2xl border border-sand bg-cream text-xs sm:text-sm font-medium text-stone-700 transition">Calm</button>
+          <button type="button" onclick="selectLogTag(this, 'Small 120s Win')" class="log-tag-btn px-3.5 py-2 rounded-2xl border border-sand bg-cream text-xs sm:text-sm font-medium text-stone-700 transition">Small 120s Win</button>
+        </div>
+
+        <!-- Sliders -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-cream p-4 rounded-2xl border border-sand">
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold text-stone-600">
+              <span>Energy / Battery</span>
+              <span id="energy-val-label" class="text-sage-700">3 / 5</span>
+            </div>
+            <input id="log-energy" type="range" min="1" max="5" value="3" oninput="document.getElementById('energy-val-label').textContent = this.value + ' / 5'" class="w-full" />
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-semibold text-stone-600">
+              <span>Overwhelm Level</span>
+              <span id="overwhelm-val-label" class="text-slatecalm-700">3 / 5</span>
+            </div>
+            <input id="log-overwhelm" type="range" min="1" max="5" value="3" oninput="document.getElementById('overwhelm-val-label').textContent = this.value + ' / 5'" class="w-full" />
+          </div>
+        </div>
+
+        <input id="log-note" type="text" placeholder="Optional 1-line note (e.g. sleep, sertraline side effects, uni win)..." class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand focus:border-sage-500 focus:outline-none text-sm text-charcoal" />
+
+        <button onclick="saveManualFeelingLog()" class="w-full py-3.5 px-5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm sm:text-base transition shadow-sm">
+          Save Check-In
+        </button>
+      </div>
+
+      <!-- VISUAL PATTERN RECOGNITION DASHBOARD -->
+      <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-slatecalm-100 text-slatecalm-700 text-[11px] font-semibold mb-1">Pattern Analysis</span>
+            <h3 class="font-display font-bold text-lg text-charcoal">What Your Data Shows</h3>
+          </div>
+          <span id="total-entries-badge" class="text-xs font-semibold text-stone-500">0 entries</span>
+        </div>
+
+        <!-- 3 Key Insight Cards -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="bg-sage-50 border border-sage-200/80 rounded-2xl p-3 text-center">
+            <p class="text-[11px] font-semibold text-sage-700">120s Reset Shift</p>
+            <p id="stat-reset-shift" class="font-display text-lg sm:text-xl font-bold text-charcoal mt-0.5">—</p>
+            <p class="text-[10px] text-stone-500">avg overwhelm drop</p>
+          </div>
+          <div class="bg-warmamber-50 border border-warmamber-500/20 rounded-2xl p-3 text-center">
+            <p class="text-[11px] font-semibold text-warmamber-600">Top Trigger</p>
+            <p id="stat-top-trigger" class="font-display text-xs sm:text-sm font-bold text-charcoal mt-1 leading-tight">—</p>
+            <p class="text-[10px] text-stone-500 mt-0.5">most frequent</p>
+          </div>
+          <div class="bg-slatecalm-50 border border-slatecalm-500/20 rounded-2xl p-3 text-center">
+            <p class="text-[11px] font-semibold text-slatecalm-700">Peak Window</p>
+            <p id="stat-peak-time" class="font-display text-xs sm:text-sm font-bold text-charcoal mt-1 leading-tight">—</p>
+            <p class="text-[10px] text-stone-500 mt-0.5">time of day</p>
+          </div>
+        </div>
+
+        <!-- 14-Day Overwhelm Trend Bars -->
+        <div class="space-y-2">
+          <div class="flex justify-between items-center text-xs font-semibold text-stone-600">
+            <span>Last 14 Check-Ins (Overwhelm Level)</span>
+            <span class="text-[11px] text-stone-400">Lower bar = calmer</span>
+          </div>
+          <div id="pattern-bars-chart" class="h-28 bg-cream rounded-2xl p-3 border border-sand flex items-end gap-1.5">
+            <!-- Bars rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Top Context Tags Breakdown -->
+        <div class="space-y-2">
+          <p class="text-xs font-semibold text-stone-600">Most Common Context Factors</p>
+          <div id="pattern-tags-summary" class="flex flex-wrap gap-1.5">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- Export & Backup Controls -->
+        <div class="pt-2 border-t border-sand space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500">IndexedDB Backup & Export</p>
+            <button onclick="openBackupGuideModal()" class="text-xs font-semibold text-sage-700 hover:underline">Drive Auto-Sync Guide →</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button onclick="downloadCSVExport()" class="py-3 px-4 rounded-2xl bg-charcoal hover:bg-stone-900 text-white font-semibold text-xs transition flex items-center justify-center gap-1.5">
+              <span>Export CSV (Excel / GP)</span>
+            </button>
+            <button onclick="copySummaryForSupport()" class="py-3 px-4 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-700 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+              <span>Copy Summary for Dad / GP</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="downloadJSONBackup()" class="py-2.5 px-3 rounded-2xl bg-cream hover:bg-sand border border-sand text-stone-700 font-semibold text-xs transition">
+              Save JSON Backup
+            </button>
+            <label class="py-2.5 px-3 rounded-2xl bg-cream hover:bg-sand border border-sand text-stone-700 font-semibold text-xs transition text-center cursor-pointer">
+              Import JSON Backup
+              <input type="file" accept=".json" onchange="restoreJSONBackup(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Timeline Feed -->
+      <div class="bg-white rounded-3xl p-6 border border-sand shadow-sm space-y-3">
+        <h3 class="font-display font-bold text-base text-charcoal">Recent Timeline</h3>
+        <div id="log-history-list" class="space-y-2.5">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar (4 Clear Tabs) -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-sand">
+    <div class="max-w-xl mx-auto px-2 py-2 grid grid-cols-4 gap-1.5">
+      <button onclick="switchTab('reset')" id="nav-reset" class="py-2 px-1 rounded-2xl flex flex-col items-center justify-center gap-1 bg-sage-100 text-sage-700 font-semibold text-[11px] sm:text-xs transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>120s Reset</span>
+      </button>
+
+      <button onclick="switchTab('park')" id="nav-park" class="py-2 px-1 rounded-2xl flex flex-col items-center justify-center gap-1 text-stone-500 hover:bg-cream font-semibold text-[11px] sm:text-xs transition relative">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+        </svg>
+        <span>Park Pile</span>
+      </button>
+
+      <button onclick="switchTab('coach')" id="nav-coach" class="py-2 px-1 rounded-2xl flex flex-col items-center justify-center gap-1 text-stone-500 hover:bg-cream font-semibold text-[11px] sm:text-xs transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+        <span>AI Coach</span>
+      </button>
+
+      <button onclick="switchTab('patterns')" id="nav-patterns" class="py-2 px-1 rounded-2xl flex flex-col items-center justify-center gap-1 text-stone-500 hover:bg-cream font-semibold text-[11px] sm:text-xs transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span>Patterns</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       ALWAYS-ACCESSIBLE SAFETY NET MODAL
+       ===================================================================== -->
+  <div id="safety-modal" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 max-h-[90vh] overflow-y-auto space-y-5 shadow-2xl fade-in">
+      <div class="flex items-center justify-between border-b border-sand pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-2xl bg-softcoral-100 text-softcoral-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+          </span>
+          <div>
+            <h2 class="font-display font-bold text-lg text-charcoal">Safety Net</h2>
+            <p class="text-xs text-stone-500">Zero-effort ways to reach out right now</p>
+          </div>
+        </div>
+        <button onclick="closeSafetyModal()" class="p-2 rounded-2xl bg-cream hover:bg-sand text-stone-600 text-sm font-semibold">Close</button>
+      </div>
+
+      <!-- Quick Copy / Text Templates for Dad -->
+      <div class="space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500">Low-Battery Messages for Dad</h3>
+
+        <div class="bg-cream rounded-2xl p-3.5 border border-sand space-y-2.5">
+          <p id="tpl-msg-1" class="text-sm text-charcoal">Low battery right now — don't need fixing, just wanted you to know.</p>
+          <div class="flex gap-2">
+            <button onclick="copyTextFromId('tpl-msg-1')" class="flex-1 py-2.5 px-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition">Copy Text</button>
+            <button onclick="sendSmsTemplate('tpl-msg-1')" class="py-2.5 px-3.5 rounded-xl bg-white border border-sand text-stone-700 text-xs font-semibold hover:bg-sand transition">Text App</button>
+          </div>
+        </div>
+
+        <div class="bg-warmamber-50 rounded-2xl p-3.5 border border-warmamber-500/30 space-y-2.5">
+          <p id="tpl-msg-2" class="text-sm text-charcoal">Having a wobbly meds day, can we chat later?</p>
+          <div class="flex gap-2">
+            <button onclick="copyTextFromId('tpl-msg-2')" class="flex-1 py-2.5 px-3 rounded-xl bg-warmamber-500 hover:bg-warmamber-600 text-white text-xs font-semibold transition">Copy Text</button>
+            <button onclick="sendSmsTemplate('tpl-msg-2')" class="py-2.5 px-3.5 rounded-xl bg-white border border-warmamber-500/30 text-warmamber-600 text-xs font-semibold hover:bg-warmamber-100 transition">Text App</button>
+          </div>
+        </div>
+
+        <div class="bg-softcoral-50 rounded-2xl p-3.5 border border-softcoral-500/30 space-y-2.5">
+          <p id="tpl-msg-3" class="text-sm text-charcoal">Feeling really overwhelmed and need backup right now.</p>
+          <div class="flex gap-2">
+            <button onclick="copyTextFromId('tpl-msg-3')" class="flex-1 py-2.5 px-3 rounded-xl bg-softcoral-600 hover:bg-softcoral-700 text-white text-xs font-semibold transition">Copy Text</button>
+            <button onclick="sendSmsTemplate('tpl-msg-3')" class="py-2.5 px-3.5 rounded-xl bg-white border border-softcoral-500/30 text-softcoral-700 text-xs font-semibold hover:bg-softcoral-100 transition">Text App</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- UK Support Numbers & Uni Wellbeing -->
+      <div class="space-y-2.5">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-stone-500">UK 24/7 Support & Uni Help</h3>
+        <div class="grid grid-cols-1 gap-2">
+          <a href="tel:111" class="p-3.5 rounded-2xl bg-cream hover:bg-sand border border-sand flex items-center justify-between transition">
+            <div>
+              <p class="font-bold text-sm text-charcoal">NHS 111 (Select Option 2)</p>
+              <p class="text-xs text-stone-500">Free 24/7 urgent mental health support (England & Wales)</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-bold text-sage-700">Call 111</span>
+          </a>
+
+          <a href="tel:116123" class="p-3.5 rounded-2xl bg-cream hover:bg-sand border border-sand flex items-center justify-between transition">
+            <div>
+              <p class="font-bold text-sm text-charcoal">Samaritans</p>
+              <p class="text-xs text-stone-500">Free, confidential listening 24/7</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-bold text-sage-700">116 123</span>
+          </a>
+
+          <a href="sms:85258?body=SHOUT" class="p-3.5 rounded-2xl bg-cream hover:bg-sand border border-sand flex items-center justify-between transition">
+            <div>
+              <p class="font-bold text-sm text-charcoal">Shout Crisis Text Line</p>
+              <p class="text-xs text-stone-500">Free 24/7 text support if speaking feels impossible</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-sand text-xs font-bold text-sage-700">Text 85258</span>
+          </a>
+
+          <div class="p-3.5 rounded-2xl bg-slatecalm-50 border border-slatecalm-500/20">
+            <p class="font-bold text-sm text-slatecalm-700">University Student Wellbeing / Disability Team</p>
+            <p id="uni-wellbeing-display" class="text-xs text-stone-600 mt-0.5">Add your university wellbeing number or email in Setup for one-tap access.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SETUP, SERTRALINE DAY COUNTER & GEMINI API KEY MODAL
+       ===================================================================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 max-h-[90vh] overflow-y-auto space-y-5 shadow-2xl fade-in">
+      <div class="flex items-center justify-between border-b border-sand pb-3">
+        <div>
+          <h2 class="font-display font-bold text-lg text-charcoal">Personalise Ground & Log</h2>
+          <p class="text-xs text-stone-500">Stored privately in this browser only</p>
+        </div>
+        <button onclick="closeSettingsModal()" class="p-2 rounded-2xl bg-cream hover:bg-sand text-stone-600 text-sm font-semibold">Close</button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="space-y-1.5">
+          <label for="cfg-sertraline-date" class="text-xs font-semibold text-stone-600">Sertraline Start Date (auto-tracks Day 1, Day 2... on logs)</label>
+          <input id="cfg-sertraline-date" type="date" class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-sm focus:border-sage-500 focus:outline-none" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="cfg-dad-phone" class="text-xs font-semibold text-stone-600">Dad's Mobile Number (optional, for 1-tap text)</label>
+          <input id="cfg-dad-phone" type="tel" placeholder="e.g. 07700 900000" class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-sm focus:border-sage-500 focus:outline-none" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="cfg-uni-info" class="text-xs font-semibold text-stone-600">University Wellbeing Contact (optional)</label>
+          <input id="cfg-uni-info" type="text" placeholder="e.g. Student Hub 01234 567890 / wellbeing@uni.ac.uk" class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-sm focus:border-sage-500 focus:outline-none" />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="cfg-gemini-key" class="text-xs font-semibold text-stone-600">Gemini API Key (for live AI Check-In responses)</label>
+          <input id="cfg-gemini-key" type="password" placeholder="AIzaSy..." class="w-full px-4 py-3 rounded-2xl bg-cream border border-sand text-sm focus:border-sage-500 focus:outline-none" />
+          <p class="text-[11px] text-stone-500 leading-relaxed">
+            Without a key, the Check-In Coach still works using built-in ADHD-friendly grounding prompts. With a Gemini API key, it adapts naturally to whatever you write.
+          </p>
+        </div>
+
+        <!-- Coach Memory & Gentle Check-Ins Controls -->
+        <div class="bg-sage-50/80 border border-sage-200/80 rounded-2xl p-4 space-y-3.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-sage-700">AI Coach Memory & Gentle Check-Ins</p>
+
+          <label class="flex items-start justify-between gap-3 cursor-pointer">
+            <div>
+              <span class="text-xs sm:text-sm font-semibold text-charcoal block">Coach Memory (Recent Chats & Context)</span>
+              <span class="text-[11px] text-stone-500 block leading-snug">Saves turns in IndexedDB and sends recent turns plus a compact summary of recent feelings, Sertraline Day, and parked/open tasks to Gemini. Turn off for single-turn replies.</span>
+            </div>
+            <input id="cfg-coach-memory" type="checkbox" class="mt-1 w-5 h-5 accent-sage-600 rounded shrink-0" checked />
+          </label>
+
+          <label class="flex items-start justify-between gap-3 cursor-pointer pt-2 border-t border-sage-200/60">
+            <div>
+              <span class="text-xs sm:text-sm font-semibold text-charcoal block">Gentle Check-Ins (Zero Guilt)</span>
+              <span class="text-[11px] text-stone-500 block leading-snug">Offers calm, optional check-in prompts after 120s resets and when returning to the Coach with open tasks or recent logs.</span>
+            </div>
+            <input id="cfg-gentle-checkins" type="checkbox" class="mt-1 w-5 h-5 accent-sage-600 rounded shrink-0" checked />
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-sage-200/60">
+            <div class="space-y-1">
+              <label for="cfg-checkin-time" class="text-[11px] font-semibold text-stone-600 block">Optional Check-In Reminder Time</label>
+              <input id="cfg-checkin-time" type="time" class="w-full px-3 py-2 rounded-xl bg-white border border-sand text-xs font-medium text-charcoal focus:border-sage-500 focus:outline-none" />
+            </div>
+            <div class="flex flex-col justify-end">
+              <button type="button" onclick="clearCoachContextThread()" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-sand border border-sand text-xs font-semibold text-stone-700 transition">
+                Clear Coach Context / New Thread
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="saveAppSettings()" class="w-full py-3.5 px-5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm transition shadow-sm">
+          Save Settings
+        </button>
+
+        <!-- Practice / Demo Data & Backup Guide Section -->
+        <div class="pt-4 border-t border-sand space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Practice & Drive Backup Tools</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="loadSampleWeekData()" class="py-2.5 px-3 rounded-2xl bg-slatecalm-50 hover:bg-slatecalm-100 border border-slatecalm-500/20 text-slatecalm-700 font-semibold text-xs transition">
+              Load Sample Week
+            </button>
+            <button type="button" onclick="clearAllAppData()" class="py-2.5 px-3 rounded-2xl bg-softcoral-50 hover:bg-softcoral-100 border border-softcoral-500/20 text-softcoral-700 font-semibold text-xs transition">
+              Clear All Data
+            </button>
+          </div>
+          <button type="button" onclick="closeSettingsModal(); openBackupGuideModal();" class="w-full py-2.5 px-3 rounded-2xl bg-cream hover:bg-sand border border-sand text-stone-700 font-semibold text-xs transition">
+            Open Backup Folder & Google Drive Auto-Sync Guide
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       BACKUP FOLDER & GOOGLE DRIVE AUTO-SYNC GUIDE MODAL
+       ===================================================================== -->
+  <div id="backup-guide-modal" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-6 max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl fade-in">
+      <div class="flex items-center justify-between border-b border-sand pb-3">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 text-[11px] font-semibold mb-1">Route A • Zero Cost</span>
+          <h2 class="font-display font-bold text-lg text-charcoal">Backup Folder & Drive Auto-Sync</h2>
+        </div>
+        <button onclick="closeBackupGuideModal()" class="p-2 rounded-2xl bg-cream hover:bg-sand text-stone-600 text-sm font-semibold">Close</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+        <strong>Ground & Log</strong> saves entries in <strong>IndexedDB</strong> (more durable than browser cache) and exports timestamped <code>.json</code> and <code>.csv</code> backup files so your data survives lost, wiped, or broken phones.
+      </p>
+
+      <ol class="space-y-2.5 text-xs sm:text-sm text-stone-700 list-decimal pl-5">
+        <li><strong>Create two matching folders:</strong> Create <code>Documents/GroundAndLog_Backups</code> on your phone and a <code>GroundAndLog_Backups</code> folder in your <strong>Google Drive</strong>.</li>
+        <li><strong>Save JSON backups into that folder:</strong> Tap <em>Save JSON Backup</em> in the Patterns tab and save the file into <code>Documents/GroundAndLog_Backups</code>.</li>
+        <li><strong>Turn on automatic folder sync (Android):</strong> Use a folder-sync app such as <strong>FolderSync</strong> or <strong>Autosync for Google Drive</strong> paired to that folder, set to <strong>Upload Only</strong> so Drive always keeps an archive copy even if local files are cleared.</li>
+        <li><strong>Test restore before uni:</strong> Use <em>Import JSON Backup</em> once on a practice entry to confirm full recovery works smoothly.</li>
+      </ol>
+
+      <div class="flex flex-wrap gap-2 pt-2">
+        <button onclick="downloadJSONBackup(); closeBackupGuideModal();" class="flex-1 py-3 px-4 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-xs transition">
+          Save JSON Backup Now
+        </button>
+        <button onclick="downloadCSVExport(); closeBackupGuideModal();" class="py-3 px-4 rounded-2xl bg-cream hover:bg-sand border border-sand text-stone-700 font-semibold text-xs transition">
+          Export CSV
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE, INDEXEDDB STORAGE & AUTOMATIC LOCALSTORAGE MIGRATION
+    // =========================================================================
+    const STORAGE_KEYS = {
+      LOGS: 'ground_and_log_entries_v2',
+      PARK: 'ground_and_log_park_items_v2',
+      SETTINGS: 'ground_and_log_settings_v2',
+      COACH: 'ground_and_log_coach_turns_v1'
+    };
+
+    const DB_CONFIG = {
+      NAME: 'GroundAndLogDB',
+      VERSION: 1,
+      STORE: 'app_store'
+    };
+
+    // In-memory cache synced with IndexedDB so UI rendering remains instant
+    let memoryCache = {
+      logs: [],
+      parkItems: [],
+      settings: {},
+      coachTurns: []
+    };
+
+    // Active triage, folder & log tag state
+    let currentTrigger = 'Task Pile-Up';
+    let currentFolderFilter = 'All';
+    let selectedLogTag = 'Overwhelmed';
+    const selectedContextTags = new Set();
+
+    // 90s Body Reset Timer state (timestamp-based delta calculation)
+    const RESET_90_DURATION_SEC = 90;
+    let reset90Interval = null;
+    let reset90RemainingSec = RESET_90_DURATION_SEC;
+    let reset90TargetEndMs = null;
+    let reset90Running = false;
+
+    // 120s Micro-Action Timer state (counts strictly in seconds: 120s -> 0s)
+    const TIMER_120_DURATION_SEC = 120;
+    let timer120Interval = null;
+    let timer120RemainingSec = TIMER_120_DURATION_SEC;
+    let timer120TargetEndMs = null;
+    let timer120Running = false;
+
+    // AI Check-In Coach state
+    let chatHistory = [];
+    let guidedStepIndex = 0;
+
+    const FALLBACK_GUIDED_FLOW = [
+      {
+        reply: "I hear you. Let's take the pressure right off—you don't have to figure everything out right now. Have you had a sip of water or anything small to eat in the last couple of hours?",
+        chips: ["I'll grab water now", "Had food/water recently", "Too frozen to move yet"]
+      },
+      {
+        reply: "That makes total sense, especially while your brain is unmedicated for ADHD and adjusting to sertraline. Do you want to pick ONE tiny 120-second step together, or offload everything into your Park Pile?",
+        chips: ["Do a 120s micro-step", "Dump thoughts in Park Pile", "I feel really low / heavy"]
+      },
+      {
+        reply: "Let's shrink it right down: what is the very first physical micro-step—not finishing it, just opening the document, writing one messy sentence, or putting your shoes on?",
+        chips: ["Opening the page/file", "Writing 1 messy line", "Actually I need to rest"]
+      },
+      {
+        reply: "Starting at all when your brain feels loud is a genuine win. Do just 120 seconds, and then stop completely guilt-free.",
+        chips: ["Open 120s Timer", "Start a new check-in"]
+      }
+    ];
+
+    function openIndexedDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const request = indexedDB.open(DB_CONFIG.NAME, DB_CONFIG.VERSION);
+        request.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(DB_CONFIG.STORE)) {
+            db.createObjectStore(DB_CONFIG.STORE, { keyPath: 'key' });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function idbGet(key) {
+      try {
+        const db = await openIndexedDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_CONFIG.STORE, 'readonly');
+          const store = tx.objectStore(DB_CONFIG.STORE);
+          const req = store.get(key);
+          req.onsuccess = () => resolve(req.result ? req.result.value : null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    async function idbSet(key, value) {
+      // Mirror to localStorage as a secondary safety fallback
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // Ignore storage quota errors
+      }
+      try {
+        const db = await openIndexedDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_CONFIG.STORE, 'readwrite');
+          const store = tx.objectStore(DB_CONFIG.STORE);
+          const req = store.put({ key, value });
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        // Fallback already written to localStorage
+      }
+    }
+
+    async function hydrateFromDatabase() {
+      const readWithMigration = async (key, fallbackVal) => {
+        const idbVal = await idbGet(key);
+        if (idbVal !== null && idbVal !== undefined) {
+          return idbVal;
+        }
+        try {
+          const rawLs = localStorage.getItem(key);
+          if (rawLs) {
+            const parsed = JSON.parse(rawLs);
+            await idbSet(key, parsed);
+            return parsed;
+          }
+        } catch {
+          // Ignore malformed legacy storage
+        }
+        return fallbackVal;
+      };
+
+      memoryCache.logs = await readWithMigration(STORAGE_KEYS.LOGS, []);
+      memoryCache.parkItems = await readWithMigration(STORAGE_KEYS.PARK, []);
+      memoryCache.settings = await readWithMigration(STORAGE_KEYS.SETTINGS, {});
+      memoryCache.coachTurns = await readWithMigration(STORAGE_KEYS.COACH, []);
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', async () => {
+      await hydrateFromDatabase();
+      loadSettingsIntoUI();
+      renderParkItems();
+      renderPatternsAndHistory();
+      initCoachChat();
+      syncTimersWithClock();
+      const firstTagBtn = document.querySelector('.log-tag-btn');
+      if (firstTagBtn) selectLogTag(firstTagBtn, 'Overwhelmed');
+    });
+
+    // Catch up timer displays immediately when tab/iframe regains visibility or focus
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        syncTimersWithClock();
+      }
+    });
+
+    window.addEventListener('focus', () => {
+      syncTimersWithClock();
+    });
+
+    // =========================================================================
+    // NAVIGATION & LOW-STIMULUS MODE
+    // =========================================================================
+    function applyLowStimulusVisuals(enabled) {
+      document.body.classList.toggle('low-stimulus', Boolean(enabled));
+      const btn = document.getElementById('btn-low-stimulus');
+      if (btn) {
+        btn.classList.toggle('bg-sage-100', Boolean(enabled));
+        btn.classList.toggle('text-sage-700', Boolean(enabled));
+      }
+    }
+
+    async function toggleLowStimulusMode() {
+      const existing = getAppSettings();
+      const nextVal = !Boolean(existing.lowStimulus);
+      const updated = { ...existing, lowStimulus: nextVal };
+      memoryCache.settings = updated;
+      await idbSet(STORAGE_KEYS.SETTINGS, updated);
+      applyLowStimulusVisuals(nextVal);
+      showToast(nextVal ? 'Calm View enabled.' : 'Standard view restored.');
+    }
+
+    function switchTab(tabName) {
+      const tabs = ['reset', 'park', 'coach', 'patterns'];
+      tabs.forEach(t => {
+        const section = document.getElementById(`view-${t}`);
+        const navBtn = document.getElementById(`nav-${t}`);
+        if (section) section.classList.toggle('hidden', t !== tabName);
+        if (navBtn) {
+          if (t === tabName) {
+            navBtn.classList.add('bg-sage-100', 'text-sage-700');
+            navBtn.classList.remove('text-stone-500');
+          } else {
+            navBtn.classList.remove('bg-sage-100', 'text-sage-700');
+            navBtn.classList.add('text-stone-500');
+          }
+        }
+      });
+
+      if (tabName === 'park') renderParkItems();
+      if (tabName === 'patterns') renderPatternsAndHistory();
+      if (tabName === 'coach') {
+        maybeOfferReturnCheckInPrompt();
+        checkScheduledReminderToast();
+      }
+    }
+
+    function getMedsDayNumber() {
+      const startDateStr = getAppSettings().sertralineStartDate;
+      if (!startDateStr) return null;
+      const start = new Date(`${startDateStr}T00:00:00`);
+      if (Number.isNaN(start.getTime())) return null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const diffDays = Math.floor((today.getTime() - start.getTime()) / (1000 * 60 * 60 * 24));
+      return diffDays >= 0 ? diffDays + 1 : 1;
+    }
+
+    // =========================================================================
+    // INTERACTIVE GROUNDING MAP (90s BODY RESET -> STATE -> 120s ACTION)
+    // =========================================================================
+    function goToTriageStep(stepNum) {
+      [1, 2, 3].forEach(num => {
+        const panel = document.getElementById(`triage-step-${num}`);
+        const pill = document.getElementById(`pill-step-${num}`);
+        if (panel) panel.classList.toggle('hidden', num !== stepNum);
+        if (pill) {
+          if (num === stepNum) {
+            pill.classList.add('bg-sage-600', 'text-white', 'shadow-sm');
+            pill.classList.remove('bg-sand/70', 'text-stone-600');
+          } else {
+            pill.classList.remove('bg-sage-600', 'text-white', 'shadow-sm');
+            pill.classList.add('bg-sand/70', 'text-stone-600');
+          }
+        }
+      });
+    }
+
+    function resetTriageFlow() {
+      reset90Timer();
+      reset120sTimer();
+      selectedContextTags.clear();
+      document.querySelectorAll('.ctx-tag').forEach(btn => {
+        btn.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+        btn.classList.add('bg-white', 'text-stone-700', 'border-sand');
+      });
+      document.querySelectorAll('.body-check').forEach(btn => {
+        btn.classList.remove('bg-sage-100', 'border-sage-500');
+        btn.classList.add('bg-cream', 'border-sand');
+      });
+      goToTriageStep(1);
+    }
+
+    function toggleBodyCheck(btn) {
+      const checked = btn.classList.toggle('bg-sage-100');
+      btn.classList.toggle('border-sage-500', checked);
+      btn.classList.toggle('bg-cream', !checked);
+      btn.classList.toggle('border-sand', !checked);
+    }
+
+    function selectStateBranch(stateName) {
+      currentTrigger = stateName;
+      goToTriageStep(3);
+
+      const actionCard = document.getElementById('branch-action-120s');
+      const heavyCard = document.getElementById('branch-heavy-low');
+      const badge = document.getElementById('branch-badge');
+      const headline = document.getElementById('branch-headline');
+      const subcopy = document.getElementById('branch-subcopy');
+
+      if (stateName === 'Heavy / Low') {
+        if (actionCard) actionCard.classList.add('hidden');
+        if (heavyCard) heavyCard.classList.remove('hidden');
+        return;
+      }
+
+      if (heavyCard) heavyCard.classList.add('hidden');
+      if (actionCard) actionCard.classList.remove('hidden');
+
+      if (stateName === 'First-Time Wall') {
+        if (badge) badge.textContent = 'First-Time Wall • 120s Messy Start';
+        if (headline) headline.textContent = 'Being clunky on day one is normal, not proof you can’t do it';
+        if (subcopy) subcopy.textContent = 'Give yourself permission to do a rough, imperfect 120-second attempt—then stop guilt-free.';
+      } else {
+        if (badge) badge.textContent = 'Task Pile-Up • 120s Single Focus';
+        if (headline) headline.textContent = 'Just 120 seconds on ONE tiny piece—then stop';
+        if (subcopy) subcopy.textContent = 'You do not have to clear the whole pile right now. Park the rest and stay with one small step for 120s.';
+      }
+    }
+
+    // =========================================================================
+    // MULTI-LINE PARK PILE & FOLDER JOB LIST (TODOIST READY)
+    // =========================================================================
+    function getParkItems() {
+      return Array.isArray(memoryCache.parkItems) ? memoryCache.parkItems : [];
+    }
+
+    async function saveParkItems(items) {
+      memoryCache.parkItems = items;
+      await idbSet(STORAGE_KEYS.PARK, items);
+      renderParkItems();
+    }
+
+    async function addMultiLineParkItems() {
+      const textarea = document.getElementById('park-multiline-input');
+      const folderSelect = document.getElementById('park-folder-select');
+      if (!textarea || !folderSelect) return;
+
+      const rawLines = textarea.value
+        .split(/\r?\n/)
+        .map(line => line.replace(/^[-*•\d.)\s]+/, '').trim())
+        .filter(Boolean);
+
+      if (rawLines.length === 0) {
+        showToast('Type or paste at least one line first.');
+        return;
+      }
+
+      const folder = folderSelect.value || 'Uni & Placement';
+      const newItems = rawLines.map((text, idx) => ({
+        id: Date.now() + idx,
+        text,
+        folder,
+        done: false,
+        createdAt: new Date().toISOString()
+      }));
+
+      await saveParkItems([...newItems, ...getParkItems()]);
+      textarea.value = '';
+      showToast(`Added ${newItems.length} ${newItems.length === 1 ? 'job' : 'jobs'} to ${folder}.`);
+    }
+
+    function setFolderFilter(folderName) {
+      currentFolderFilter = folderName;
+      document.querySelectorAll('.folder-tab').forEach(btn => {
+        const isActive = btn.textContent.trim() === (folderName === 'All' ? 'All Folders' : folderName);
+        btn.classList.toggle('bg-charcoal', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('bg-cream', !isActive);
+        btn.classList.toggle('text-stone-700', !isActive);
+        btn.classList.toggle('border', !isActive);
+        btn.classList.toggle('border-sand', !isActive);
+      });
+      renderParkItems();
+    }
+
+    async function toggleParkItemDone(itemId) {
+      const updated = getParkItems().map(item =>
+        item.id === itemId ? { ...item, done: !item.done } : item
+      );
+      await saveParkItems(updated);
+    }
+
+    async function deleteParkItem(itemId) {
+      const updated = getParkItems().filter(item => item.id !== itemId);
+      await saveParkItems(updated);
+    }
+
+    async function clearCompletedParkItems() {
+      const remaining = getParkItems().filter(item => !item.done);
+      await saveParkItems(remaining);
+      showToast('Cleared completed jobs.');
+    }
+
+    function sendParkJobTo120sTimer(taskText) {
+      const input = document.getElementById('active-120s-task');
+      if (input) input.value = taskText;
+      switchTab('reset');
+      selectStateBranch('Task Pile-Up');
+      reset120sTimer();
+      showToast('Loaded task into your 120s timer.');
+    }
+
+    function pullNextFromParkPile() {
+      const openItem = getParkItems().find(item => !item.done);
+      const input = document.getElementById('active-120s-task');
+      if (!openItem) {
+        showToast('No open items in your Park Pile yet.');
+        return;
+      }
+      if (input) input.value = openItem.text;
+      showToast(`Pulled "${openItem.text}"`);
+    }
+
+    function copyForTodoist() {
+      const items = getParkItems().filter(item => !item.done);
+      if (items.length === 0) {
+        showToast('No open jobs to copy for Todoist.');
+        return;
+      }
+      const lines = items.map(item => `${item.text} (${item.folder})`);
+      copyRawText(lines.join('\n'), `Copied ${lines.length} tasks for Todoist Quick Add.`);
+    }
+
+    function renderParkItems() {
+      const listEl = document.getElementById('park-items-list');
+      const subtitleEl = document.getElementById('park-count-subtitle');
+      const allItems = getParkItems();
+      const openCount = allItems.filter(i => !i.done).length;
+
+      if (subtitleEl) {
+        subtitleEl.textContent = `${openCount} open ${openCount === 1 ? 'job' : 'jobs'} parked`;
+      }
+
+      if (!listEl) return;
+      const visibleItems = currentFolderFilter === 'All'
+        ? allItems
+        : allItems.filter(i => i.folder === currentFolderFilter);
+
+      if (visibleItems.length === 0) {
+        listEl.innerHTML = `<div class="p-4 rounded-2xl bg-cream border border-sand text-center text-xs text-stone-500">No jobs in this folder yet. Paste lines above to park them safely.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = visibleItems.map(item => `
+        <div class="p-3.5 rounded-2xl bg-cream border border-sand flex items-center justify-between gap-2.5">
+          <button type="button" onclick="toggleParkItemDone(${item.id})" class="flex items-start gap-3 text-left flex-1 min-w-0">
+            <span class="mt-0.5 w-5 h-5 rounded-lg border ${item.done ? 'bg-sage-600 border-sage-600 text-white' : 'bg-white border-stone-300'} flex items-center justify-center text-xs font-bold shrink-0">
+              ${item.done ? '✓' : ''}
+            </span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-sm font-medium ${item.done ? 'line-through text-stone-400' : 'text-charcoal'} break-words">${escapeHtml(item.text)}</span>
+              <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-white border border-sand text-[10px] font-semibold text-stone-500">${escapeHtml(item.folder)}</span>
+            </span>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="sendParkJobTo120sTimer(${JSON.stringify(item.text).replace(/"/g, '&quot;')})" class="px-2.5 py-1.5 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-700 text-xs font-semibold transition">120s</button>
+            <button type="button" onclick="deleteParkItem(${item.id})" aria-label="Delete job" class="px-2 py-1.5 rounded-xl bg-white hover:bg-softcoral-50 text-stone-400 hover:text-softcoral-600 text-xs font-semibold border border-sand transition">×</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 90s BODY RESET TIMER & 120s MICRO-ACTION TIMER (SECONDS COUNTDOWN)
+    // =========================================================================
+    function update90TimerUI() {
+      const display = document.getElementById('reset-timer-display');
+      const cue = document.getElementById('reset-breath-cue');
+      const ring = document.getElementById('reset-ring');
+      const startBtn = document.getElementById('btn-start-reset-timer');
+
+      const clampedSec = Math.max(0, Math.ceil(reset90RemainingSec));
+      if (display) display.textContent = `${clampedSec}s`;
+
+      if (cue) {
+        if (reset90Running) {
+          const elapsed = RESET_90_DURATION_SEC - clampedSec;
+          const phase = elapsed % 8;
+          cue.textContent = phase < 4 ? 'Breathe in gently' : 'Slow breath out';
+        } else if (clampedSec === 0) {
+          cue.textContent = 'Reset complete';
+        } else {
+          cue.textContent = 'Body reset';
+        }
+      }
+
+      if (ring) {
+        ring.classList.toggle('breathe-active', Boolean(reset90Running));
+      }
+
+      if (startBtn) {
+        startBtn.textContent = reset90Running ? 'Pause 90s' : (clampedSec === 0 ? 'Restart 90s' : 'Start 90s Timer');
+      }
+    }
+
+    function stop90IntervalOnly() {
+      if (reset90Interval !== null) {
+        clearInterval(reset90Interval);
+        reset90Interval = null;
+      }
+    }
+
+    function toggleResetTimer() {
+      syncTimersWithClock();
+      if (reset90Running) {
+        reset90Running = false;
+        reset90RemainingSec = Math.max(0, Math.ceil((reset90TargetEndMs - Date.now()) / 1000));
+        reset90TargetEndMs = null;
+        stop90IntervalOnly();
+        update90TimerUI();
+        return;
+      }
+
+      if (reset90RemainingSec <= 0) {
+        reset90RemainingSec = RESET_90_DURATION_SEC;
+      }
+      reset90Running = true;
+      reset90TargetEndMs = Date.now() + reset90RemainingSec * 1000;
+      stop90IntervalOnly();
+      update90TimerUI();
+
+      reset90Interval = setInterval(() => {
+        sync90TimerTick();
+      }, 200);
+    }
+
+    function sync90TimerTick() {
+      if (!reset90Running || !reset90TargetEndMs) {
+        update90TimerUI();
+        return;
+      }
+      const remSec = Math.max(0, Math.ceil((reset90TargetEndMs - Date.now()) / 1000));
+      reset90RemainingSec = remSec;
+      update90TimerUI();
+
+      if (remSec <= 0) {
+        reset90Running = false;
+        reset90TargetEndMs = null;
+        reset90RemainingSec = 0;
+        stop90IntervalOnly();
+        update90TimerUI();
+        playGentleCompletionCue();
+        showToast('90s body reset finished.');
+      }
+    }
+
+    function reset90Timer() {
+      reset90Running = false;
+      reset90TargetEndMs = null;
+      reset90RemainingSec = RESET_90_DURATION_SEC;
+      stop90IntervalOnly();
+      update90TimerUI();
+    }
+
+    function update120TimerUI() {
+      const display = document.getElementById('timer-120s-display');
+      const status = document.getElementById('timer-120s-status');
+      const bar = document.getElementById('timer-120s-bar');
+      const toggleBtn = document.getElementById('btn-toggle-120s');
+
+      const clampedSec = Math.max(0, Math.ceil(timer120RemainingSec));
+      if (display) display.textContent = `${clampedSec}s`;
+
+      const pct = Math.max(0, Math.min(100, (clampedSec / TIMER_120_DURATION_SEC) * 100));
+      if (bar) bar.style.width = `${pct}%`;
+
+      if (status) {
+        if (timer120Running) {
+          status.textContent = `Counting down in seconds... ${clampedSec}s left.`;
+        } else if (clampedSec === 0) {
+          status.textContent = '120s complete! Stop guilt-free below, or run another 120s.';
+        } else if (clampedSec < TIMER_120_DURATION_SEC) {
+          status.textContent = `Paused at ${clampedSec}s. Resume whenever you are ready.`;
+        } else {
+          status.textContent = 'Finite & safe. Stop the second it hits 0s if you want.';
+        }
+      }
+
+      if (toggleBtn) {
+        toggleBtn.textContent = timer120Running ? 'Running 120s' : (clampedSec === 0 ? 'Restart 120s' : 'Start 120s');
+      }
+    }
+
+    function stop120IntervalOnly() {
+      if (timer120Interval !== null) {
+        clearInterval(timer120Interval);
+        timer120Interval = null;
+      }
+    }
+
+    function toggle120sTimer() {
+      syncTimersWithClock();
+      if (timer120Running) {
+        return;
+      }
+      if (timer120RemainingSec <= 0) {
+        timer120RemainingSec = TIMER_120_DURATION_SEC;
+      }
+      timer120Running = true;
+      timer120TargetEndMs = Date.now() + timer120RemainingSec * 1000;
+      stop120IntervalOnly();
+      update120TimerUI();
+
+      timer120Interval = setInterval(() => {
+        sync120TimerTick();
+      }, 200);
+    }
+
+    function pause120sTimer() {
+      sync120TimerTick();
+      if (!timer120Running) return;
+      timer120Running = false;
+      timer120RemainingSec = Math.max(0, Math.ceil((timer120TargetEndMs - Date.now()) / 1000));
+      timer120TargetEndMs = null;
+      stop120IntervalOnly();
+      update120TimerUI();
+      showToast('120s timer paused.');
+    }
+
+    function sync120TimerTick() {
+      if (!timer120Running || !timer120TargetEndMs) {
+        update120TimerUI();
+        return;
+      }
+      const remSec = Math.max(0, Math.ceil((timer120TargetEndMs - Date.now()) / 1000));
+      timer120RemainingSec = remSec;
+      update120TimerUI();
+
+      if (remSec <= 0) {
+        timer120Running = false;
+        timer120TargetEndMs = null;
+        timer120RemainingSec = 0;
+        stop120IntervalOnly();
+        update120TimerUI();
+        playGentleCompletionCue();
+        showToast('120s finished — stop guilt-free or log how it felt.');
+      }
+    }
+
+    function reset120sTimer() {
+      timer120Running = false;
+      timer120TargetEndMs = null;
+      timer120RemainingSec = TIMER_120_DURATION_SEC;
+      stop120IntervalOnly();
+      update120TimerUI();
+    }
+
+    function syncTimersWithClock() {
+      sync90TimerTick();
+      sync120TimerTick();
+    }
+
+    function playGentleCompletionCue() {
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate([80, 60, 80]);
+        }
+      } catch {
+        // Ignore unsupported vibration API
+      }
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(528, ctx.currentTime);
+          gain.gain.setValueAtTime(0.03, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.36);
+          setTimeout(() => {
+            try { ctx.close(); } catch {}
+          }, 500);
+        }
+      } catch {
+        // Ignore autoplay/sandbox restrictions on audio
+      }
+    }
+
+    function toggleContextTag(btn, tagName) {
+      if (selectedContextTags.has(tagName)) {
+        selectedContextTags.delete(tagName);
+        btn.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+        btn.classList.add('bg-white', 'text-stone-700', 'border-sand');
+      } else {
+        selectedContextTags.add(tagName);
+        btn.classList.remove('bg-white', 'text-stone-700', 'border-sand');
+        btn.classList.add('bg-sage-600', 'text-white', 'border-sage-600');
+      }
+    }
+
+    function saveTriageSessionLog(shouldFinish) {
+      const beforeVal = Number(document.getElementById('pre-overwhelm-slider').value);
+      const afterVal = Number(document.getElementById('post-overwhelm-slider').value);
+      const taskNote = document.getElementById('active-120s-task').value.trim();
+
+      appendLogEntry({
+        eventType: '120s Reset',
+        trigger: currentTrigger,
+        overwhelmBefore: beforeVal,
+        overwhelmAfter: afterVal,
+        energy: null,
+        tags: Array.from(selectedContextTags),
+        note: taskNote ? `Task: ${taskNote}` : 'Completed 120s grounding step'
+      });
+
+      showToast('Session logged to Patterns!');
+      if (shouldFinish) {
+        reset120sTimer();
+        offerPost120sGentleCheckIn(taskNote, beforeVal, afterVal);
+      }
+    }
+
+    function runAnother120s() {
+      saveTriageSessionLog(false);
+      reset120sTimer();
+      toggle120sTimer();
+    }
+
+    function offerPost120sGentleCheckIn(taskNote, beforeVal, afterVal) {
+      if (!isGentleCheckInsEnabled()) return;
+      const shiftDelta = beforeVal - afterVal;
+      const shiftPhrase = shiftDelta > 0
+        ? `overwhelm dropped from ${beforeVal}/5 to ${afterVal}/5`
+        : `overwhelm is at ${afterVal}/5`;
+      const taskPhrase = taskNote ? ` on "${taskNote}"` : '';
+      const promptMsg = `120s reset logged (${shiftPhrase}${taskPhrase}). Zero pressure either way—how does your head feel right now?`;
+
+      appendCoachBubble(promptMsg, 'ai');
+      recordCoachTurn('model', promptMsg);
+      updateQuickChips([
+        "Feeling a bit steadier",
+        "Still stuck — shrink next 120s",
+        "Done for now — rest"
+      ]);
+    }
+
+    function handleCoachFormSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('coach-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      sendCoachMessage(text);
+    }
+
+    async function sendCoachMessage(userText) {
+      appendCoachBubble(userText, 'user');
+      chatHistory.push({ role: 'user', text: userText });
+
+      const safetyTriggered = detectDistressKeywords(userText);
+      const typingId = appendTypingIndicator();
+      const settings = getAppSettings();
+
+      try {
+        let replyText = '';
+        let suggestedChips = [];
+
+        if (safetyTriggered) {
+          replyText =
+            "I'm really glad you said that out loud instead of holding it alone. When everything feels dark or unsafe—especially while sertraline is settling in—please don't try to sit through it by yourself. Reach out to Dad right now, message University Wellbeing, or call/text NHS 111 (Option 2) or Samaritans on 116 123.";
+          suggestedChips = ["Open Safety Net", "Copy message for Dad"];
+          openSafetyModal();
+        } else if (settings.geminiApiKey) {
+          const aiResponse = await callGeminiCoachAPI(settings.geminiApiKey, chatHistory);
+          replyText = aiResponse.reply;
+          suggestedChips = aiResponse.chips;
+        } else {
+          const step = FALLBACK_GUIDED_FLOW[Math.min(guidedStepIndex, FALLBACK_GUIDED_FLOW.length - 1)];
+          guidedStepIndex++;
+          replyText = step.reply;
+          suggestedChips = step.chips;
+        }
+
+        removeTypingIndicator(typingId);
+        appendCoachBubble(replyText, 'ai');
+        chatHistory.push({ role: 'model', text: replyText });
+        if (suggestedChips.length > 0) {
+          updateQuickChips(suggestedChips);
+        }
+      } catch (err) {
+        removeTypingIndicator(typingId);
+        appendCoachBubble(
+          "My connection hiccuped for a second, so let's keep it super simple: take one sip of water, try one 120-second step, or tap 'Safety Net' if things feel heavy.",
+          'ai'
+        );
+      }
+    }
+
+    function detectDistressKeywords(text) {
+      const lower = text.toLowerCase();
+      const triggers = [
+        'suicide', 'kill myself', 'end it', 'self harm', 'self-harm',
+        'hurt myself', 'unsafe', 'don\'t want to be here', 'dont want to be here',
+        'hopeless', 'give up on life', 'cant go on', 'can\'t go on'
+      ];
+      return triggers.some(word => lower.includes(word));
+    }
+
+    async function callGeminiCoachAPI(apiKey, history) {
+      const systemPrompt = `You are a calm, warm, low-friction grounding coach inside an app called 'Ground & Log' for an 18-year-old university student (studying primary education to become a teacher) who has unmedicated ADHD and recently started sertraline.
+Rules:
+- Keep responses SHORT (2 to 4 sentences max). Never write walls of text or lecture.
+- Ask at most ONE gentle, concrete grounding question at a time (e.g., checking water/food, shrinking a task to a 120-second messy start, or normalizing that being bad at something on day one is part of learning).
+- Validate ADHD overwhelm, first-try perfectionism frustration, and early sertraline tiredness/jitters without toxic positivity.
+- CRITICAL SAFETY RULE: If the user expresses hopelessness, dark thoughts, self-harm, or feeling unsafe, respond with immediate warmth and urge reaching out to Dad, University Wellbeing, NHS 111 (Option 2), or Samaritans (116 123).
+- Return valid JSON only with keys: "reply" (string) and "chips" (array of 2 or 3 very short 2-5 word quick-reply button options for the user).`;
+
+      const contents = history.slice(-8).map(m => ({
+        role: m.role === 'user' ? 'user' : 'model',
+        parts: [{ text: m.text }]
+      }));
+
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents,
+            generationConfig: {
+              temperature: 0.6,
+              responseMimeType: 'application/json'
+            }
+          })
+        }
+      );
+
+      if (!response.ok) throw new Error('Gemini API error');
+
+      const data = await response.json();
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      const parsed = JSON.parse(rawText);
+      return {
+        reply: parsed.reply || "I'm right here with you. What feels like the smallest, kindest next step right now?",
+        chips: Array.isArray(parsed.chips) ? parsed.chips.slice(0, 3) : ["Do a 120s micro-step", "Dump thoughts in Park Pile"]
+      };
+    }
+
+    function appendCoachBubble(text, sender) {
+      const container = document.getElementById('coach-messages');
+      if (!container) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = sender === 'user' ? 'flex justify-end fade-in' : 'flex justify-start fade-in';
+
+      const bubble = document.createElement('div');
+      bubble.className = sender === 'user'
+        ? 'max-w-[85%] px-4 py-3 rounded-2xl rounded-br-sm bg-sage-600 text-white text-sm leading-relaxed'
+        : 'max-w-[90%] px-4 py-3.5 rounded-2xl rounded-bl-sm bg-cream border border-sand text-charcoal text-sm leading-relaxed';
+
+      bubble.textContent = text;
+      wrapper.appendChild(bubble);
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function appendTypingIndicator() {
+      const container = document.getElementById('coach-messages');
+      if (!container) return null;
+      const id = 'typing-' + Date.now();
+      const wrapper = document.createElement('div');
+      wrapper.id = id;
+      wrapper.className = 'flex justify-start';
+      wrapper.innerHTML = `<div class="px-4 py-3 rounded-2xl bg-cream border border-sand text-xs text-stone-500">Thinking gently...</div>`;
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+      return id;
+    }
+
+    function removeTypingIndicator(id) {
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    }
+
+    function updateQuickChips(chips) {
+      const container = document.getElementById('quick-reply-chips');
+      if (!container) return;
+      container.innerHTML = '';
+      chips.forEach(chipText => {
+        const btn = document.createElement('button');
+        btn.className = 'shrink-0 px-3.5 py-2 rounded-2xl bg-white hover:bg-sage-50 border border-sand text-xs font-medium text-stone-700 transition shadow-sm';
+        btn.textContent = chipText;
+        btn.onclick = () => {
+          if (chipText === 'Open Safety Net') {
+            openSafetyModal();
+          } else if (chipText === 'Copy message for Dad') {
+            copyTextFromId('tpl-msg-3');
+          } else if (chipText === 'Open 120s Timer' || chipText === 'Do a 120s micro-step') {
+            switchTab('reset');
+            selectStateBranch('Task Pile-Up');
+          } else if (chipText === 'Dump thoughts in Park Pile') {
+            switchTab('park');
+          } else if (chipText === 'Start a new check-in') {
+            resetCoachChat();
+          } else {
+            sendCoachMessage(chipText);
+          }
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // VIEW 3: GEMINI-BACKED SUPPORTIVE CHECK-IN COACH (MEMORY & GENTLE CHECK-INS)
+    // =========================================================================
+    function isCoachMemoryEnabled() {
+      const s = getAppSettings();
+      return s.coachMemory !== false;
+    }
+
+    function isGentleCheckInsEnabled() {
+      const s = getAppSettings();
+      return s.gentleCheckIns !== false;
+    }
+
+    function getCoachTurns() {
+      return Array.isArray(memoryCache.coachTurns) ? memoryCache.coachTurns : [];
+    }
+
+    function saveCoachTurns(turns) {
+      const trimmed = turns.slice(-30);
+      memoryCache.coachTurns = trimmed;
+      idbSet(STORAGE_KEYS.COACH, trimmed);
+    }
+
+    function recordCoachTurn(role, text) {
+      if (!isCoachMemoryEnabled()) return;
+      const updated = [
+        ...getCoachTurns(),
+        {
+          id: Date.now() + Math.random(),
+          role,
+          text,
+          timestamp: new Date().toISOString()
+        }
+      ];
+      saveCoachTurns(updated);
+    }
+
+    function buildCompactContextSnapshot() {
+      const logs = getFeelingLogs();
+      const park = getParkItems().filter(i => !i.done);
+      const medsDay = getMedsDayNumber();
+
+      const parts = [];
+      if (medsDay) {
+        parts.push(`Sertraline Day ${medsDay}`);
+      }
+
+      if (logs.length > 0) {
+        const latest = logs[0];
+        const latestOverwhelm = latest.overwhelmAfter ?? latest.overwhelmBefore;
+        if (typeof latestOverwhelm === 'number') {
+          parts.push(`Latest overwhelm: ${latestOverwhelm}/5 (${latest.trigger || 'Check-In'})`);
+        }
+
+        const triggerCounts = {};
+        logs.slice(0, 12).forEach(l => {
+          if (l.trigger) triggerCounts[l.trigger] = (triggerCounts[l.trigger] || 0) + 1;
+        });
+        const topTrigger = Object.entries(triggerCounts).sort((a, b) => b[1] - a[1])[0];
+        if (topTrigger) {
+          parts.push(`Top recent trigger: ${topTrigger[0]}`);
+        }
+      }
+
+      if (park.length > 0) {
+        const topTasks = park.slice(0, 3).map(t => `${t.text} [${t.folder}]`).join('; ');
+        parts.push(`Open/parked tasks (up to 3): ${topTasks}`);
+      }
+
+      return parts.join(' | ');
+    }
+
+    function initCoachChat() {
+      chatHistory = [];
+      guidedStepIndex = 0;
+      const container = document.getElementById('coach-messages');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const savedTurns = isCoachMemoryEnabled() ? getCoachTurns() : [];
+      if (savedTurns.length > 0) {
+        savedTurns.slice(-10).forEach(turn => {
+          appendCoachBubble(turn.text, turn.role === 'user' ? 'user' : 'ai');
+          chatHistory.push({
+            role: turn.role === 'user' ? 'user' : 'model',
+            text: turn.text
+          });
+        });
+      } else {
+        appendCoachBubble(
+          "Hey. Take a slow breath—there's no rush here. What is one thing weighing on you right now, or how is your head feeling today?",
+          'ai'
+        );
+      }
+    }
+
+    function maybeOfferReturnCheckInPrompt() {
+      if (!isGentleCheckInsEnabled()) return;
+      const container = document.getElementById('coach-messages');
+      if (!container || container.dataset.returnPromptShown === 'true') return;
+
+      const openTasks = getParkItems().filter(i => !i.done);
+      const logs = getFeelingLogs();
+      const medsDay = getMedsDayNumber();
+
+      let question = '';
+      let chips = [];
+
+      if (openTasks.length > 0) {
+        const sampleTask = openTasks[0].text;
+        question = `Welcome back—no pressure at all on "${sampleTask}". Want a gentle check-in on how that feels or how your energy is right now?`;
+        chips = ["Try 120s on this task", "Park it for later", "Just checking my mood"];
+      } else if (logs.length > 0 || medsDay) {
+        const dayPrefix = medsDay ? `Sertraline Day ${medsDay} • ` : '';
+        question = `${dayPrefix}Glad you're here. How is your head or energy feeling right now compared to your last log?`;
+        chips = ["A bit steadier", "Wobbly / tired", "Stuck on a task"];
+      }
+
+      if (question) {
+        container.dataset.returnPromptShown = 'true';
+        appendCoachBubble(question, 'ai');
+        recordCoachTurn('model', question);
+        updateQuickChips(chips);
+      }
+    }
+
+    function checkScheduledReminderToast() {
+      if (!isGentleCheckInsEnabled()) return;
+      const reminderTime = getAppSettings().checkinReminderTime;
+      if (!reminderTime) return;
+      const now = new Date();
+      const hhmm = now.toTimeString().slice(0, 5);
+      if (hhmm === reminderTime) {
+        showToast('Gentle check-in time — no rush, tap AI Coach or Patterns whenever ready.');
+      }
+    }
+
+    async function clearCoachContextThread() {
+      chatHistory = [];
+      guidedStepIndex = 0;
+      memoryCache.coachTurns = [];
+      await idbSet(STORAGE_KEYS.COACH, []);
+      const container = document.getElementById('coach-messages');
+      container.dataset.returnPromptShown = 'false';
+      initCoachChat();
+      updateQuickChips([
+        "Frozen by uni work",
+        "Frustrated I'm bad at something",
+        "Tired / meds adjusting",
+        "Just want to vent"
+      ]);
+      closeSettingsModal();
+      showToast('Started a fresh AI Coach thread (your feeling logs stay intact).');
+    }
+
+    function resetCoachChat() {
+      clearCoachContextThread();
+    }
+
+    function handleCoachFormSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById('coach-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      sendCoachMessage(text);
+    }
+
+    async function sendCoachMessage(userText) {
+      appendCoachBubble(userText, 'user');
+      recordCoachTurn('user', userText);
+      chatHistory.push({ role: 'user', text: userText });
+
+      const safetyTriggered = detectDistressKeywords(userText);
+      const typingId = appendTypingIndicator();
+      const settings = getAppSettings();
+      const memoryActive = isCoachMemoryEnabled();
+
+      try {
+        let replyText = '';
+        let suggestedChips = [];
+
+        if (safetyTriggered) {
+          replyText =
+            "I'm really glad you said that out loud instead of holding it alone. When everything feels dark or unsafe—especially while sertraline is settling in—please don't try to sit through it by yourself. Reach out to Dad right now, message University Wellbeing, or call/text NHS 111 (Option 2) or Samaritans on 116 123.";
+          suggestedChips = ["Open Safety Net", "Copy message for Dad"];
+          openSafetyModal();
+        } else if (settings.geminiApiKey) {
+          const turnsForApi = memoryActive ? chatHistory.slice(-8) : [{ role: 'user', text: userText }];
+          const snapshotForApi = memoryActive ? buildCompactContextSnapshot() : '';
+          const aiResponse = await callGeminiCoachAPI(settings.geminiApiKey, turnsForApi, snapshotForApi);
+          replyText = aiResponse.reply;
+          suggestedChips = aiResponse.chips;
+        } else {
+          const step = FALLBACK_GUIDED_FLOW[Math.min(guidedStepIndex, FALLBACK_GUIDED_FLOW.length - 1)];
+          guidedStepIndex++;
+          replyText = step.reply;
+          suggestedChips = step.chips;
+        }
+
+        removeTypingIndicator(typingId);
+        appendCoachBubble(replyText, 'ai');
+        recordCoachTurn('model', replyText);
+        chatHistory.push({ role: 'model', text: replyText });
+        if (suggestedChips.length > 0) {
+          updateQuickChips(suggestedChips);
+        }
+      } catch (err) {
+        removeTypingIndicator(typingId);
+        appendCoachBubble(
+          "My connection hiccuped for a second, so let's keep it super simple: take one sip of water, try one 120-second step, or tap 'Safety Net' if things feel heavy.",
+          'ai'
+        );
+      }
+    }
+
+    function detectDistressKeywords(text) {
+      const lower = text.toLowerCase();
+      const triggers = [
+        'suicide', 'kill myself', 'end it', 'self harm', 'self-harm',
+        'hurt myself', 'unsafe', 'don\'t want to be here', 'dont want to be here',
+        'hopeless', 'give up on life', 'cant go on', 'can\'t go on'
+      ];
+      return triggers.some(word => lower.includes(word));
+    }
+
+    async function callGeminiCoachAPI(apiKey, history, contextSnapshot = '') {
+      const contextBlock = contextSnapshot
+        ? `\nCurrent user context snapshot (use gently without nagging or judging):\n${contextSnapshot}\n`
+        : '\nMemory mode is off: treat this as a single calm turn with no prior context assumed.\n';
+
+      const systemPrompt = `You are a calm, warm, low-friction grounding coach inside an app called 'Ground & Log' for an 18-year-old university student (studying primary education to become a teacher) who has unmedicated ADHD and recently started sertraline.
+${contextBlock}
+Rules:
+- Keep responses SHORT (2 to 4 sentences max). Never write walls of text or lecture.
+- Ask at most ONE gentle, concrete grounding question at a time (e.g., checking water/food, checking how a task or feeling is going without guilt, shrinking a task to a 120-second messy start, or normalizing that being bad at something on day one is part of learning).
+- Never pressure or guilt-trip about unfinished tasks; treat unfinished tasks as low battery, unclear first step, or bad timing.
+- Validate ADHD overwhelm, first-try perfectionism frustration, and early sertraline tiredness/jitters without toxic positivity.
+- CRITICAL SAFETY RULE: If the user expresses hopelessness, dark thoughts, self-harm, or feeling unsafe, respond with immediate warmth and urge reaching out to Dad, University Wellbeing, NHS 111 (Option 2), or Samaritans (116 123).
+- Return valid JSON only with keys: "reply" (string) and "chips" (array of 2 or 3 very short 2-5 word quick-reply button options).`;
+
+      const contents = history.map(m => ({
+        role: m.role === 'user' ? 'user' : 'model',
+        parts: [{ text: m.text }]
+      }));
+
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents,
+            generationConfig: {
+              temperature: 0.6,
+              responseMimeType: 'application/json'
+            }
+          })
+        }
+      );
+
+      if (!response.ok) throw new Error('Gemini API error');
+
+      const data = await response.json();
+      const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      const parsed = JSON.parse(rawText);
+      return {
+        reply: parsed.reply || "I'm right here with you. What feels like the smallest, kindest next step right now?",
+        chips: Array.isArray(parsed.chips) ? parsed.chips.slice(0, 3) : ["Do a 120s micro-step", "Dump thoughts in Park Pile"]
+      };
+    }
+
+    function getTimeOfDayBucket(dateObj) {
+      const hour = dateObj.getHours();
+      if (hour >= 5 && hour < 12) return 'Morning';
+      if (hour >= 12 && hour < 17) return 'Afternoon';
+      if (hour >= 17 && hour < 22) return 'Evening';
+      return 'Night';
+    }
+
+    function selectLogTag(btn, tagName) {
+      selectedLogTag = tagName;
+      document.querySelectorAll('.log-tag-btn').forEach(el => {
+        el.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+        el.classList.add('bg-cream', 'text-stone-700', 'border-sand');
+      });
+      btn.classList.remove('bg-cream', 'text-stone-700', 'border-sand');
+      btn.classList.add('bg-sage-600', 'text-white', 'border-sage-600');
+    }
+
+    function appendLogEntry({ eventType, trigger, overwhelmBefore, overwhelmAfter, energy, tags, note }) {
+      const now = new Date();
+      const entry = {
+        id: Date.now(),
+        timestamp: now.toISOString(),
+        dayOfWeek: now.toLocaleDateString('en-GB', { weekday: 'short' }),
+        timeBucket: getTimeOfDayBucket(now),
+        medsDay: getMedsDayNumber(),
+        eventType: eventType || 'Check-In',
+        trigger: trigger || selectedLogTag,
+        overwhelmBefore: overwhelmBefore ?? null,
+        overwhelmAfter: overwhelmAfter ?? null,
+        energy: energy ?? null,
+        tags: tags || [],
+        note: note || ''
+      };
+
+      const existing = getFeelingLogs();
+      const updated = [entry, ...existing].slice(0, 300);
+      memoryCache.logs = updated;
+      idbSet(STORAGE_KEYS.LOGS, updated);
+      renderPatternsAndHistory();
+    }
+
+    function saveManualFeelingLog() {
+      const energy = Number(document.getElementById('log-energy').value);
+      const overwhelm = Number(document.getElementById('log-overwhelm').value);
+      const note = document.getElementById('log-note').value.trim();
+
+      appendLogEntry({
+        eventType: 'Check-In',
+        trigger: selectedLogTag,
+        overwhelmBefore: overwhelm,
+        overwhelmAfter: null,
+        energy,
+        tags: [],
+        note
+      });
+
+      document.getElementById('log-note').value = '';
+      showToast('Check-in saved to IndexedDB & Patterns.');
+    }
+
+    function getFeelingLogs() {
+      return Array.isArray(memoryCache.logs) ? memoryCache.logs : [];
+    }
+
+    function renderPatternsAndHistory() {
+      const logs = getFeelingLogs();
+      const totalBadge = document.getElementById('total-entries-badge');
+      if (totalBadge) totalBadge.textContent = `${logs.length} ${logs.length === 1 ? 'entry' : 'entries'}`;
+
+      // 1. Average 120s Reset Shift
+      const resetShiftEl = document.getElementById('stat-reset-shift');
+      const resetSessions = logs.filter(l => typeof l.overwhelmBefore === 'number' && typeof l.overwhelmAfter === 'number');
+      if (resetShiftEl) {
+        if (resetSessions.length > 0) {
+          const avgDrop = resetSessions.reduce((acc, l) => acc + (l.overwhelmBefore - l.overwhelmAfter), 0) / resetSessions.length;
+          const sign = avgDrop > 0 ? '-' : (avgDrop < 0 ? '+' : '');
+          resetShiftEl.textContent = `${sign}${Math.abs(avgDrop).toFixed(1)}`;
+        } else {
+          resetShiftEl.textContent = '—';
+        }
+      }
+
+      // 2. Top Trigger
+      const topTriggerEl = document.getElementById('stat-top-trigger');
+      const topTimeEl = document.getElementById('stat-peak-time');
+      if (logs.length > 0) {
+        const triggerCounts = {};
+        logs.forEach(l => {
+          if (l.trigger) triggerCounts[l.trigger] = (triggerCounts[l.trigger] || 0) + 1;
+        });
+        const topTrigger = Object.entries(triggerCounts).sort((a, b) => b[1] - a[1])[0];
+        if (topTriggerEl) topTriggerEl.textContent = topTrigger ? topTrigger[0] : '—';
+
+        // 3. Peak Time Window
+        const timeCounts = {};
+        logs.forEach(l => {
+          if (l.timeBucket) timeCounts[l.timeBucket] = (timeCounts[l.timeBucket] || 0) + 1;
+        });
+        const topTime = Object.entries(timeCounts).sort((a, b) => b[1] - a[1])[0];
+        if (topTimeEl) topTimeEl.textContent = topTime ? topTime[0] : '—';
+      } else {
+        if (topTriggerEl) topTriggerEl.textContent = '—';
+        if (topTimeEl) topTimeEl.textContent = '—';
+      }
+
+      // 4. 14-Entry Overwhelm Bar Chart
+      const chartContainer = document.getElementById('pattern-bars-chart');
+      if (!chartContainer) return;
+      const recent14 = logs.slice(0, 14).reverse();
+      if (recent14.length === 0) {
+        chartContainer.innerHTML = `<div class="w-full text-center text-xs text-stone-400 self-center">Log check-ins or 120s resets to see your trend bars here.</div>`;
+      } else {
+        chartContainer.innerHTML = recent14.map(item => {
+          const score = item.overwhelmAfter ?? item.overwhelmBefore ?? 3;
+          const heightPct = Math.max(18, (score / 5) * 100);
+          const barColor = score >= 4 ? 'bg-warmamber-500' : (score === 3 ? 'bg-slatecalm-500' : 'bg-sage-600');
+          const dayShort = item.dayOfWeek || '';
+          return `
+            <div class="flex-1 flex flex-col items-center justify-end h-full gap-1" title="${escapeHtml(item.trigger)}: ${score}/5">
+              <span class="text-[10px] font-bold text-stone-500">${score}</span>
+              <div class="w-full max-w-[20px] rounded-t-lg ${barColor} transition-all" style="height: ${heightPct}%"></div>
+              <span class="text-[9px] text-stone-400 truncate max-w-full">${dayShort}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 5. Top Context Tags Summary
+      const tagsContainer = document.getElementById('pattern-tags-summary');
+      if (!tagsContainer) return;
+      const tagCounts = {};
+      logs.forEach(l => {
+        (l.tags || []).forEach(t => {
+          tagCounts[t] = (tagCounts[t] || 0) + 1;
+        });
+      });
+      const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
+      if (sortedTags.length === 0) {
+        tagsContainer.innerHTML = `<span class="text-xs text-stone-400">Context tags (like Poor sleep or Meds side effect) will appear here as you log them.</span>`;
+      } else {
+        tagsContainer.innerHTML = sortedTags.map(([tag, count]) => `
+          <span class="px-2.5 py-1 rounded-xl bg-cream border border-sand text-xs font-medium text-stone-700">
+            ${escapeHtml(tag)} <strong class="text-sage-700">×${count}</strong>
+          </span>
+        `).join('');
+      }
+
+      // 6. Recent Timeline Feed
+      const historyContainer = document.getElementById('log-history-list');
+      if (!historyContainer) return;
+      if (logs.length === 0) {
+        historyContainer.innerHTML = `<div class="p-4 rounded-2xl bg-cream border border-sand text-center text-xs text-stone-500">No entries logged yet.</div>`;
+        return;
+      }
+
+      historyContainer.innerHTML = logs.slice(0, 12).map(item => {
+        const d = new Date(item.timestamp);
+        const timeStr = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) +
+          ' • ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+        const shiftText = (typeof item.overwhelmBefore === 'number' && typeof item.overwhelmAfter === 'number')
+          ? `Overwhelm: <strong>${item.overwhelmBefore}/5 → ${item.overwhelmAfter}/5</strong>`
+          : (typeof item.overwhelmBefore === 'number' ? `Overwhelm: <strong>${item.overwhelmBefore}/5</strong>` : '');
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-cream border border-sand space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold">${escapeHtml(item.trigger)}</span>
+                ${item.medsDay ? `<span class="px-2 py-0.5 rounded-full bg-slatecalm-100 text-slatecalm-700 text-[10px] font-bold">Meds Day ${item.medsDay}</span>` : ''}
+              </div>
+              <span class="text-[11px] text-stone-400 shrink-0">${timeStr}</span>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs text-stone-600">
+              ${shiftText ? `<span>${shiftText}</span>` : ''}
+              ${typeof item.energy === 'number' ? `<span>Energy: <strong>${item.energy}/5</strong></span>` : ''}
+            </div>
+            ${item.tags && item.tags.length > 0 ? `
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                ${item.tags.map(t => `<span class="px-2 py-0.5 rounded-md bg-white border border-sand text-[10px] text-stone-600">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            ` : ''}
+            ${item.note ? `<p class="text-xs text-stone-700 pt-0.5">"${escapeHtml(item.note)}"</p>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // CSV, PLAIN-ENGLISH SUMMARY & JSON BACKUP / RESTORE
+    // =========================================================================
+    function downloadCSVExport() {
+      const logs = getFeelingLogs();
+      if (logs.length === 0) {
+        showToast('Log at least one entry before exporting CSV.');
+        return;
+      }
+
+      const headers = [
+        'date', 'time', 'day_of_week', 'time_window', 'meds_day',
+        'event_type', 'trigger', 'overwhelm_before', 'overwhelm_after',
+        'energy', 'tags', 'note'
+      ];
+
+      const rows = logs.map(l => {
+        const d = new Date(l.timestamp);
+        const dateStr = d.toISOString().split('T')[0];
+        const timeStr = d.toTimeString().slice(0, 5);
+        return [
+          dateStr,
+          timeStr,
+          l.dayOfWeek || '',
+          l.timeBucket || '',
+          l.medsDay || '',
+          l.eventType || '',
+          l.trigger || '',
+          l.overwhelmBefore ?? '',
+          l.overwhelmAfter ?? '',
+          l.energy ?? '',
+          (l.tags || []).join('; '),
+          (l.note || '').replace(/"/g, '""')
+        ].map(val => `"${val}"`).join(',');
+      });
+
+      const csvContent = [headers.join(','), ...rows].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `ground-and-log-${new Date().toISOString().split('T')[0]}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('CSV exported for Excel / GP review.');
+    }
+
+    function copySummaryForSupport() {
+      const logs = getFeelingLogs().slice(0, 14);
+      if (logs.length === 0) {
+        showToast('Log at least one check-in first to copy a summary.');
+        return;
+      }
+
+      const lines = logs.map(l => {
+        const d = new Date(l.timestamp).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        const medsStr = l.medsDay ? ` [Sertraline Day ${l.medsDay}]` : '';
+        const scoreStr = (typeof l.overwhelmBefore === 'number' && typeof l.overwhelmAfter === 'number')
+          ? `Overwhelm ${l.overwhelmBefore}/5 -> ${l.overwhelmAfter}/5`
+          : (typeof l.overwhelmBefore === 'number' ? `Overwhelm ${l.overwhelmBefore}/5` : '');
+        const tagStr = (l.tags && l.tags.length) ? ` (${l.tags.join(', ')})` : '';
+        return `- ${d}${medsStr}: ${l.trigger} | ${scoreStr}${tagStr}${l.note ? ' — ' + l.note : ''}`;
+      });
+
+      const summary = `Ground & Log Summary (Last ${logs.length} entries):\n${lines.join('\n')}`;
+      copyRawText(summary, 'Summary copied to share with Dad or GP.');
+    }
+
+    function downloadJSONBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        logs: getFeelingLogs(),
+        parkItems: getParkItems(),
+        settings: {
+          sertralineStartDate: getAppSettings().sertralineStartDate || '',
+          dadPhone: getAppSettings().dadPhone || '',
+          uniInfo: getAppSettings().uniInfo || ''
+        }
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `ground-and-log-backup-${new Date().toISOString().split('T')[0]}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('Backup file downloaded.');
+    }
+
+    function restoreJSONBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.logs)) {
+            memoryCache.logs = parsed.logs;
+            await idbSet(STORAGE_KEYS.LOGS, parsed.logs);
+          }
+          if (Array.isArray(parsed.parkItems)) {
+            memoryCache.parkItems = parsed.parkItems;
+            await idbSet(STORAGE_KEYS.PARK, parsed.parkItems);
+          }
+          if (parsed.settings) {
+            const current = getAppSettings();
+            const merged = { ...current, ...parsed.settings };
+            memoryCache.settings = merged;
+            await idbSet(STORAGE_KEYS.SETTINGS, merged);
+          }
+          loadSettingsIntoUI();
+          renderParkItems();
+          renderPatternsAndHistory();
+          showToast('JSON backup restored into IndexedDB!');
+        } catch {
+          showToast('Could not read that backup file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Practice Sample Week & Safe Clear Controls
+    async function loadSampleWeekData() {
+      const now = Date.now();
+      const dayMs = 24 * 60 * 60 * 1000;
+      const sampleLogs = [
+        {
+          id: now - 5 * dayMs,
+          timestamp: new Date(now - 5 * dayMs).toISOString(),
+          dayOfWeek: new Date(now - 5 * dayMs).toLocaleDateString('en-GB', { weekday: 'short' }),
+          timeBucket: 'Evening',
+          medsDay: 1,
+          eventType: '120s Reset',
+          trigger: 'Task Pile-Up',
+          overwhelmBefore: 5,
+          overwhelmAfter: 3,
+          energy: 2,
+          tags: ['Poor sleep', 'Uni work/placement'],
+          note: 'Sample entry: unpacked & parked seminar notes'
+        },
+        {
+          id: now - 3 * dayMs,
+          timestamp: new Date(now - 3 * dayMs).toISOString(),
+          dayOfWeek: new Date(now - 3 * dayMs).toLocaleDateString('en-GB', { weekday: 'short' }),
+          timeBucket: 'Afternoon',
+          medsDay: 3,
+          eventType: '120s Reset',
+          trigger: 'First-Time Wall',
+          overwhelmBefore: 4,
+          overwhelmAfter: 2,
+          energy: 3,
+          tags: ['First-time skill', 'Meds side effect'],
+          note: 'Sample entry: felt clunky on first try, did 120s messy start'
+        },
+        {
+          id: now - 1 * dayMs,
+          timestamp: new Date(now - 1 * dayMs).toISOString(),
+          dayOfWeek: new Date(now - 1 * dayMs).toLocaleDateString('en-GB', { weekday: 'short' }),
+          timeBucket: 'Morning',
+          medsDay: 5,
+          eventType: 'Check-In',
+          trigger: 'Calm',
+          overwhelmBefore: 2,
+          overwhelmAfter: null,
+          energy: 4,
+          tags: [],
+          note: 'Sample entry: steadier morning after good sleep'
+        }
+      ];
+
+      const samplePark = [
+        { id: now + 1, text: 'Skim Week 1 teaching placement checklist', folder: 'Uni & Placement', done: false, createdAt: new Date().toISOString() },
+        { id: now + 2, text: 'Drink cold water & open notebook', folder: 'Quick 120s Wins', done: false, createdAt: new Date().toISOString() },
+        { id: now + 3, text: 'Check sertraline refill date', folder: 'Life & Admin', done: false, createdAt: new Date().toISOString() }
+      ];
+
+      memoryCache.logs = sampleLogs;
+      memoryCache.parkItems = samplePark;
+      await idbSet(STORAGE_KEYS.LOGS, sampleLogs);
+      await idbSet(STORAGE_KEYS.PARK, samplePark);
+
+      renderParkItems();
+      renderPatternsAndHistory();
+      closeSettingsModal();
+      showToast('Loaded sample week for practice.');
+    }
+
+    async function clearAllAppData() {
+      memoryCache.logs = [];
+      memoryCache.parkItems = [];
+      await idbSet(STORAGE_KEYS.LOGS, []);
+      await idbSet(STORAGE_KEYS.PARK, []);
+      renderParkItems();
+      renderPatternsAndHistory();
+      closeSettingsModal();
+      showToast('Cleared logs & park pile for a fresh start.');
+    }
+
+    // =========================================================================
+    // SAFETY NET, BACKUP GUIDE & SETTINGS MODALS
+    // =========================================================================
+    function openSafetyModal() {
+      document.getElementById('safety-modal').classList.remove('hidden');
+    }
+
+    function closeSafetyModal() {
+      document.getElementById('safety-modal').classList.add('hidden');
+    }
+
+    function openBackupGuideModal() {
+      document.getElementById('backup-guide-modal').classList.remove('hidden');
+    }
+
+    function closeBackupGuideModal() {
+      document.getElementById('backup-guide-modal').classList.add('hidden');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function getAppSettings() {
+      return memoryCache.settings && typeof memoryCache.settings === 'object'
+        ? memoryCache.settings
+        : {};
+    }
+
+    async function saveAppSettings() {
+      const existing = getAppSettings();
+      const settings = {
+        ...existing,
+        sertralineStartDate: document.getElementById('cfg-sertraline-date').value,
+        dadPhone: document.getElementById('cfg-dad-phone').value.trim(),
+        uniInfo: document.getElementById('cfg-uni-info').value.trim(),
+        geminiApiKey: document.getElementById('cfg-gemini-key').value.trim(),
+        coachMemory: document.getElementById('cfg-coach-memory').checked,
+        gentleCheckIns: document.getElementById('cfg-gentle-checkins').checked,
+        checkinReminderTime: document.getElementById('cfg-checkin-time').value
+      };
+      memoryCache.settings = settings;
+      await idbSet(STORAGE_KEYS.SETTINGS, settings);
+      loadSettingsIntoUI();
+      renderPatternsAndHistory();
+      initCoachChat();
+      closeSettingsModal();
+      showToast('Settings saved to IndexedDB.');
+    }
+
+    function loadSettingsIntoUI() {
+      const s = getAppSettings();
+      applyLowStimulusVisuals(Boolean(s.lowStimulus));
+      document.getElementById('cfg-coach-memory').checked = s.coachMemory !== false;
+      document.getElementById('cfg-gentle-checkins').checked = s.gentleCheckIns !== false;
+      document.getElementById('cfg-checkin-time').value = s.checkinReminderTime || '';
+      if (s.sertralineStartDate) {
+        document.getElementById('cfg-sertraline-date').value = s.sertralineStartDate;
+      }
+      const medsDay = getMedsDayNumber();
+      const headerBadge = document.getElementById('header-meds-badge');
+      const logPill = document.getElementById('log-meds-day-pill');
+      if (medsDay) {
+        if (headerBadge) {
+          headerBadge.textContent = `Sertraline Day ${medsDay}`;
+          headerBadge.classList.remove('hidden');
+        }
+        if (logPill) logPill.textContent = `Sertraline Day ${medsDay}`;
+      } else {
+        if (headerBadge) headerBadge.classList.add('hidden');
+        if (logPill) logPill.textContent = 'Set Meds Date in Setup';
+      }
+
+      if (s.dadPhone) document.getElementById('cfg-dad-phone').value = s.dadPhone;
+      if (s.uniInfo) {
+        document.getElementById('cfg-uni-info').value = s.uniInfo;
+        document.getElementById('uni-wellbeing-display').textContent = s.uniInfo;
+      }
+      if (s.geminiApiKey) {
+        document.getElementById('cfg-gemini-key').value = s.geminiApiKey;
+        document.getElementById('gemini-key-banner').classList.add('hidden');
+      } else {
+        document.getElementById('gemini-key-banner').classList.remove('hidden');
+      }
+    }
+
+    function sendSmsTemplate(elementId) {
+      const text = document.getElementById(elementId).textContent.trim();
+      const phone = (getAppSettings().dadPhone || '').replace(/\s+/g, '');
+      window.location.href = `sms:${phone}?body=${encodeURIComponent(text)}`;
+    }
+
+    // =========================================================================
+    // CLIPBOARD & TOAST HELPERS (NO ALERT() USED)
+    // =========================================================================
+    function copyTextFromId(elementId) {
+      const text = document.getElementById(elementId).textContent.trim();
+      copyRawText(text, 'Message copied — ready to paste & send.');
+    }
+
+    function copyRawText(text, toastMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(toastMsg || 'Copied to clipboard');
+      } catch {
+        showToast('Could not copy automatically — please select and copy.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 3400);
+    }
+
+    function hideToast() {
+      document.getElementById('toast').classList.add('hidden');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
