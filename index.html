@@ -112,10 +112,9 @@
   <!-- MAIN VIEWS -->
   <main class="flex-1 px-4 pt-3 space-y-4">
     <!-- Gentle Non-Blocking Toast Banner -->
-    <div id="gentle-toast" role="status" aria-live="polite"
-      class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm px-4 py-3 rounded-2xl bg-[#2C2621] text-white text-xs font-semibold shadow-lg flex items-center justify-between gap-2 transition-opacity">
+    <div id="gentle-toast" class="hidden fixed top-16 left-4 right-4 z-50 max-w-md mx-auto bg-[#2C2621] text-white px-4 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-3 text-xs">
       <span id="gentle-toast-text" class="leading-snug"></span>
-      <button type="button" onclick="hideGentleToast()" class="text-[#E7C6A5] font-bold px-1.5 py-0.5 shrink-0">✕</button>
+      <button type="button" onclick="hideGentleToast()" class="px-2 py-1 rounded-lg bg-white/15 font-bold shrink-0">OK</button>
     </div>
 
     <!-- ==================== TAB 0: WELCOME / HOME ==================== -->
@@ -151,7 +150,7 @@
 
         <!-- Direct Navigation Cards -->
         <div class="space-y-2.5 pt-1">
-          <button type="button" onclick="switchTab('reset')"
+          <button type="button" onclick="openAppPage('reset')"
             class="w-full text-left p-4 rounded-2xl bg-[#FBF4EC] hover:bg-[#F7EAD9] border border-[#EBD6BE] flex items-center justify-between gap-3 transition">
             <div>
               <div class="font-extrabold text-sm text-[#9A4716]">⏱ 120s Calm Reset</div>
@@ -160,7 +159,16 @@
             <span class="text-sm font-bold text-[#9A4716] shrink-0">Open →</span>
           </button>
 
-          <button type="button" onclick="switchTab('pile')"
+          <button type="button" onclick="openAppPage('timecalc')"
+            class="w-full text-left p-4 rounded-2xl bg-[#F6F1FA] hover:bg-[#EDE4F5] border border-[#DECFEA] flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="font-extrabold text-sm text-[#5B3B78]">⏰ Reverse Time &amp; Bonus Calculator</div>
+              <p class="text-xs text-[#594B66] mt-0.5">Work backwards from arrival time with a live 30m bonus buffer</p>
+            </div>
+            <span class="text-sm font-bold text-[#5B3B78] shrink-0">Open →</span>
+          </button>
+
+          <button type="button" onclick="openAppPage('pile')"
             class="w-full text-left p-4 rounded-2xl bg-[#F4F7FA] hover:bg-[#E9F0F6] border border-[#D8E2EC] flex items-center justify-between gap-3 transition">
             <div>
               <div class="font-extrabold text-sm text-[#355373]">📁 Park Pile &amp; Brain Dump</div>
@@ -169,7 +177,7 @@
             <span class="text-sm font-bold text-[#355373] shrink-0">Open →</span>
           </button>
 
-          <button type="button" onclick="switchTab('journal')"
+          <button type="button" onclick="openAppPage('journal')"
             class="w-full text-left p-4 rounded-2xl bg-[#F2F7F4] hover:bg-[#E6F0EB] border border-[#CFE0D7] flex items-center justify-between gap-3 transition">
             <div>
               <div class="font-extrabold text-sm text-[#366356]">📅 Journal &amp; Calendar</div>
@@ -178,7 +186,7 @@
             <span class="text-sm font-bold text-[#366356] shrink-0">Open →</span>
           </button>
 
-          <button type="button" onclick="switchTab('coach')"
+          <button type="button" onclick="openAppPage('coach')"
             class="w-full text-left p-4 rounded-2xl bg-[#FAF6F0] hover:bg-[#F2EAE0] border border-[#E4D7C6] flex items-center justify-between gap-3 transition">
             <div>
               <div class="font-extrabold text-sm text-[#2C2621]">💬 Gentle AI Coach</div>
@@ -187,13 +195,90 @@
             <span class="text-sm font-bold text-[#2C2621] shrink-0">Open →</span>
           </button>
 
-          <button type="button" onclick="switchTab('patterns')"
+          <button type="button" onclick="openAppPage('patterns')"
             class="w-full text-left p-4 rounded-2xl bg-[#FAF6F0] hover:bg-[#F2EAE0] border border-[#E4D7C6] flex items-center justify-between gap-3 transition">
             <div>
               <div class="font-extrabold text-sm text-[#2C2621]">📊 Patterns &amp; Backups</div>
               <p class="text-xs text-[#5C534C] mt-0.5">See gentle weekly patterns, tag stats &amp; export backups</p>
             </div>
             <span class="text-sm font-bold text-[#2C2621] shrink-0">Open →</span>
+          </button>
+
+          <button type="button" onclick="openAppPage('scheduler')"
+            class="w-full text-left p-4 rounded-2xl bg-[#F4F5FA] hover:bg-[#E8EBF5] border border-[#D4DAE9] flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="font-extrabold text-sm text-[#3E4C6E]">🧭 Time Blindness &amp; Checkpoints</div>
+              <p id="home-scheduler-subtext" class="text-xs text-[#505B75] mt-0.5">Work backwards from a leave-by or deadline time with a gentle buffer</p>
+            </div>
+            <span class="text-sm font-bold text-[#3E4C6E] shrink-0">Open →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DEDICATED PAGE: TIME BLINDNESS SCHEDULER ==================== -->
+    <section id="view-scheduler" class="hidden space-y-4">
+      <div id="time-blindness-card" class="essential-card bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-[#E9EDF8] text-[#3E4C6E] text-[11px] font-bold">
+            ⏰ Time Blindness &amp; Transition Scheduler
+          </span>
+          <span id="tb-live-clock" class="text-xs font-extrabold text-[#5C534C]">--:--</span>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-extrabold tracking-tight text-[#2C2621]">Work backwards without rushing</h2>
+          <p class="text-xs text-[#6E655F] mt-0.5">Set when you need to leave or start, and we'll map your real "stop everything &amp; get ready" time.</p>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="block font-bold text-[#3D352E] mb-1">Event / Appointment / Deadline</label>
+            <input id="tb-event-name" type="text" placeholder="e.g. Uni lecture, GP appointment, Train..."
+              oninput="recalculateTimeBlindnessSchedule()"
+              class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2]" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-[#3D352E] mb-1">Target / Arrival Time</label>
+              <input id="tb-target-time" type="time" onchange="recalculateTimeBlindnessSchedule()"
+                class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-semibold" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#3D352E] mb-1">Travel / Setup (mins)</label>
+              <input id="tb-travel-mins" type="number" min="0" max="240" value="20" oninput="recalculateTimeBlindnessSchedule()"
+                class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-semibold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-bold text-[#3D352E] mb-1">Getting Ready (mins)</label>
+              <input id="tb-prep-mins" type="number" min="0" max="180" value="25" oninput="recalculateTimeBlindnessSchedule()"
+                class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-semibold" />
+            </div>
+            <div>
+              <label class="block font-bold text-[#3D352E] mb-1">Transition Buffer (mins)</label>
+              <input id="tb-buffer-mins" type="number" min="0" max="120" value="15" oninput="recalculateTimeBlindnessSchedule()"
+                class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-semibold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Timeline Breakdown -->
+        <div id="tb-schedule-output" class="rounded-2xl bg-[#F4F6FB] border border-[#D8E0F0] p-4 space-y-2.5 text-xs">
+          <p class="text-[#505B75]">Pick a target time above to see your backwards countdown checkpoints.</p>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="saveTimeBlindnessPlan()"
+            class="flex-1 py-2.5 rounded-xl bg-[#3E4C6E] text-white text-xs font-bold active:scale-[0.99] transition">
+            Save Plan
+          </button>
+          <button type="button" onclick="sendSchedulerPrepTo120s()"
+            class="px-3.5 py-2.5 rounded-xl bg-[#FBEAD8] text-[#9C4A1A] text-xs font-bold shrink-0">
+            Start Prep (120s) →
           </button>
         </div>
       </div>
@@ -594,6 +679,116 @@
       </div>
     </section>
 
+    <!-- ==================== TAB: REVERSE TIME & BONUS CALCULATOR ==================== -->
+    <section id="view-timecalc" class="hidden space-y-4">
+      <div class="essential-card bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-[#EFE6F7] text-[#5B3B78] text-[11px] font-bold">
+              Time-Blindness Helper
+            </span>
+            <h2 class="text-xl font-extrabold tracking-tight mt-2">Work Backwards + Bonus Time</h2>
+            <p class="text-xs text-[#6E655F] mt-0.5">
+              Set when you need to arrive, add your jobs, and protect a bonus buffer so overruns don't make you late.
+            </p>
+          </div>
+        </div>
+
+        <!-- Target Arrival Time & Starting Bonus Buffer -->
+        <div class="grid grid-cols-2 gap-2.5 bg-[#FAF6F0] p-3.5 rounded-2xl border border-[#EAE0D3]">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6E655F] mb-1">
+              Arrive / Leave By
+            </label>
+            <input id="tc-target-time" type="time" onchange="updateTimeCalcSettings()"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-[#DFD2C2] text-sm font-extrabold text-[#2C2621]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6E655F] mb-1">
+              Bonus Time (mins)
+            </label>
+            <input id="tc-bonus-mins" type="number" min="0" max="180" step="5" value="30" onchange="updateTimeCalcSettings()"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-[#DFD2C2] text-sm font-extrabold text-[#5B3B78]" />
+          </div>
+        </div>
+
+        <!-- Summary Banner: Start Getting Ready At + Live Bonus Remaining -->
+        <div class="rounded-3xl bg-[#F6F1FA] border border-[#DECFEA] p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#5B3B78]">Start Getting Ready At</p>
+              <p id="tc-start-ready-time" class="text-3xl font-extrabold text-[#2C2621] tracking-tight mt-0.5">--:--</p>
+              <p id="tc-hard-deadline-sub" class="text-[11px] text-[#594B66] mt-0.5">Hard zero-buffer start: --:--</p>
+            </div>
+            <div class="text-right">
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#5B3B78]">Bonus Buffer Left</p>
+              <p id="tc-bonus-remaining" class="text-2xl font-extrabold text-[#366356] mt-0.5">30m</p>
+              <p id="tc-total-jobs-sub" class="text-[11px] text-[#594B66] mt-0.5">Jobs total: 0m</p>
+            </div>
+          </div>
+
+          <div class="w-full h-2.5 rounded-full bg-[#E5D7F0] overflow-hidden">
+            <div id="tc-bonus-bar" class="h-full bg-[#5E8C7F] transition-all duration-300" style="width: 100%"></div>
+          </div>
+
+          <p id="tc-status-message" class="text-xs font-medium text-[#3D3147] leading-relaxed">
+            Add your prep and travel jobs below to see when to start.
+          </p>
+        </div>
+
+        <!-- Add a Job / Step -->
+        <div class="space-y-2">
+          <div class="flex gap-2">
+            <input id="tc-new-job-name" type="text" placeholder="Job (e.g. Shower, Take bins out, Walk to bus)"
+              onkeydown="if(event.key==='Enter') addTimeCalcStep()"
+              class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] text-xs" />
+            <input id="tc-new-job-mins" type="number" min="1" max="240" value="10" title="Minutes"
+              onkeydown="if(event.key==='Enter') addTimeCalcStep()"
+              class="w-16 px-2.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] text-xs font-bold text-center shrink-0" />
+            <button type="button" onclick="addTimeCalcStep()"
+              class="px-3.5 py-2.5 rounded-xl bg-[#5B3B78] text-white text-xs font-bold shrink-0 active:scale-95 transition">
+              + Add
+            </button>
+          </div>
+
+          <!-- One-tap quick presets -->
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="quickAddTimeCalcStep('Shower & get dressed', 20)"
+              class="px-2.5 py-1 rounded-full bg-[#FAF6F0] border border-[#DFD2C2] text-[11px] font-semibold text-[#4A413A]">
+              + Shower 20m
+            </button>
+            <button type="button" onclick="quickAddTimeCalcStep('Take bins out', 5)"
+              class="px-2.5 py-1 rounded-full bg-[#FAF6F0] border border-[#DFD2C2] text-[11px] font-semibold text-[#4A413A]">
+              + Bins 5m
+            </button>
+            <button type="button" onclick="quickAddTimeCalcStep('Walk to bus stop', 5)"
+              class="px-2.5 py-1 rounded-full bg-[#FAF6F0] border border-[#DFD2C2] text-[11px] font-semibold text-[#4A413A]">
+              + Walk stop 5m
+            </button>
+            <button type="button" onclick="quickAddTimeCalcStep('Bus / commute', 20)"
+              class="px-2.5 py-1 rounded-full bg-[#FAF6F0] border border-[#DFD2C2] text-[11px] font-semibold text-[#4A413A]">
+              + Bus 20m
+            </button>
+            <button type="button" onclick="quickAddTimeCalcStep('Pack bag, keys & water', 5)"
+              class="px-2.5 py-1 rounded-full bg-[#FAF6F0] border border-[#DFD2C2] text-[11px] font-semibold text-[#4A413A]">
+              + Bag/Keys 5m
+            </button>
+          </div>
+        </div>
+
+        <!-- Step-by-step Reverse Schedule List -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#6E655F]">Your Prep &amp; Travel Chain</h3>
+            <button type="button" onclick="resetTimeCalcProgress()" class="text-[11px] font-bold text-[#5B3B78] underline">
+              Reset run &amp; bonus
+            </button>
+          </div>
+          <div id="tc-steps-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 2: PARK PILE ==================== -->
     <section id="view-pile" class="hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
@@ -842,36 +1037,76 @@
 
   </main>
 
+  <!-- ==================== FLOATING BONUS / PROCRASTINATION TIMER ==================== -->
+  <div id="bonus-timer-dock" class="fixed bottom-16 left-0 right-0 z-30 max-w-md mx-auto px-3 pointer-events-none">
+    <div class="pointer-events-auto bg-white/95 backdrop-blur-md border border-[#E5D5C3] rounded-2xl px-3.5 py-2 shadow-md flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-base shrink-0">🛋️</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-extrabold text-[#2C2621] truncate">Bonus Break</span>
+            <span id="bonus-timer-display" class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#FBEAD8] text-[#B4531A]">15:00</span>
+          </div>
+          <p id="bonus-timer-subtext" class="text-[10px] text-[#6E655F] truncate">Guilt-free pause • 5m warning on</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="adjustBonusMinutes(-5)" title="Remove 5 mins"
+          class="w-7 h-7 rounded-xl bg-[#F3ECE3] text-[#4A413A] text-xs font-extrabold active:scale-95 transition">
+          -5
+        </button>
+        <button type="button" onclick="adjustBonusMinutes(5)" title="Add 5 mins"
+          class="w-7 h-7 rounded-xl bg-[#F3ECE3] text-[#4A413A] text-xs font-extrabold active:scale-95 transition">
+          +5
+        </button>
+        <button type="button" onclick="toggleBonusCountdown()" id="btn-bonus-toggle"
+          class="px-3 py-1.5 rounded-xl bg-[#D97736] text-white text-xs font-bold active:scale-95 transition">
+          Start
+        </button>
+        <button type="button" onclick="resetBonusCountdown()" id="btn-bonus-reset" title="Reset bonus timer"
+          class="hidden w-7 h-7 rounded-xl bg-[#EFE6DA] text-[#5C534C] text-xs font-bold active:scale-95 transition">
+          ↻
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Bottom Navigation Bar -->
-  <nav class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-[#EADFD2] px-1.5 py-1.5 grid grid-cols-6 gap-1">
+  <nav class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-[#EADFD2] px-1 py-1.5 grid grid-cols-7 gap-0.5">
     <button type="button" onclick="switchTab('home')" id="nav-home"
-      class="flex flex-col items-center justify-center py-1.5 rounded-2xl bg-[#FBEAD8] text-[#B4531A] font-bold text-[10px]">
-      <span class="text-base leading-none mb-0.5">🏠</span>
+      class="flex flex-col items-center justify-center py-1.5 rounded-2xl bg-[#FBEAD8] text-[#B4531A] font-bold text-[9px]">
+      <span class="text-sm leading-none mb-0.5">🏠</span>
       <span>Home</span>
     </button>
     <button type="button" onclick="switchTab('reset')" id="nav-reset"
-      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[10px]">
-      <span class="text-base leading-none mb-0.5">⏱</span>
-      <span>120s Reset</span>
+      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[9px]">
+      <span class="text-sm leading-none mb-0.5">⏱</span>
+      <span>120s</span>
+    </button>
+    <button type="button" onclick="switchTab('timecalc')" id="nav-timecalc"
+      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[9px]">
+      <span class="text-sm leading-none mb-0.5">⏰</span>
+      <span>Time Calc</span>
     </button>
     <button type="button" onclick="switchTab('pile')" id="nav-pile"
-      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[10px]">
-      <span class="text-base leading-none mb-0.5">📁</span>
+      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[9px]">
+      <span class="text-sm leading-none mb-0.5">📁</span>
       <span>Park Pile</span>
     </button>
     <button type="button" onclick="switchTab('journal')" id="nav-journal"
-      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[10px]">
-      <span class="text-base leading-none mb-0.5">📅</span>
+      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[9px]">
+      <span class="text-sm leading-none mb-0.5">📅</span>
       <span>Journal</span>
     </button>
     <button type="button" onclick="switchTab('coach')" id="nav-coach"
-      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[10px]">
-      <span class="text-base leading-none mb-0.5">💬</span>
-      <span>AI Coach</span>
+      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[9px]">
+      <span class="text-sm leading-none mb-0.5">💬</span>
+      <span>Coach</span>
     </button>
     <button type="button" onclick="switchTab('patterns')" id="nav-patterns"
-      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[10px]">
-      <span class="text-base leading-none mb-0.5">📊</span>
+      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[9px]">
+      <span class="text-sm leading-none mb-0.5">📊</span>
       <span>Patterns</span>
     </button>
   </nav>
@@ -971,12 +1206,52 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: TIME BLINDNESS START NUDGE ==================== -->
+  <div id="modal-reminder-alert" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 border-2 border-[#6B3F7D] shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <span class="px-3 py-1 rounded-full bg-[#F3E8F8] text-[#6B3F7D] text-[11px] font-extrabold">
+          ⏰ Gentle Transition Nudge
+        </span>
+        <span id="alert-reminder-time-badge" class="text-xs font-bold text-[#6E655F]"></span>
+      </div>
+
+      <div>
+        <h3 id="alert-reminder-title" class="text-xl font-extrabold text-[#2C2621] leading-snug">Time to start</h3>
+        <p id="alert-reminder-subtitle" class="text-xs text-[#5C534C] mt-1 leading-relaxed">
+          No need to finish the whole thing—just take one tiny 120-second starter step.
+        </p>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <button type="button" onclick="startReminderIn120s()"
+          class="w-full py-3.5 rounded-2xl bg-[#D97736] text-white text-xs font-extrabold shadow-sm active:scale-[0.99] transition">
+          Start 120s Micro-Step Now →
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="snoozeActiveReminder(10)"
+            class="py-2.5 rounded-xl bg-[#F3E8F8] text-[#6B3F7D] text-xs font-bold">
+            Snooze 10 mins
+          </button>
+          <button type="button" onclick="dismissActiveReminder()"
+            class="py-2.5 rounded-xl bg-[#EFE6DA] text-[#4A413A] text-xs font-bold">
+            Done / Dismiss
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEYS = {
       FOLDERS: 'gl_park_pile_folders_v1',
       LOGS: 'gl_feeling_logs_v1',
       TAGS: 'gl_custom_tags_v1',
-      SETTINGS: 'gl_user_settings_v1'
+      SETTINGS: 'gl_user_settings_v1',
+      SCHEDULER: 'gl_time_blindness_v1',
+      REMINDERS: 'gl_start_reminders_v1',
+      TIMECALC: 'gl_reverse_timecalc_v1'
     };
 
     const DEFAULT_TAGS = ['Life', 'School', 'Home', 'Work', 'Health'];
@@ -1014,6 +1289,8 @@
       folders: [],
       logs: [],
       customTags: [],
+      reminders: [],
+      activeAlertReminderId: null,
       settings: {
         userName: '',
         apiKey: '',
@@ -1033,7 +1310,24 @@
       activeSavedEntryId: null,
       coachChatHistory: [],
       lastApiError: '',
-      apiConnected: false
+      apiConnected: false,
+      timeCalc: {
+        targetTime: '09:00',
+        initialBonusMins: 30,
+        steps: [
+          { id: 'tc_1', name: 'Shower & get dressed', plannedMins: 20, actualMins: 20, done: false },
+          { id: 'tc_2', name: 'Take bins out', plannedMins: 5, actualMins: 5, done: false },
+          { id: 'tc_3', name: 'Walk to bus stop', plannedMins: 5, actualMins: 5, done: false },
+          { id: 'tc_4', name: 'Bus journey', plannedMins: 20, actualMins: 20, done: false }
+        ]
+      },
+      scheduler: {
+        eventName: '',
+        targetTime: '',
+        travelMins: 20,
+        prepMins: 25,
+        bufferMins: 15
+      }
     };
 
     let gentleToastTimeout = null;
@@ -1155,6 +1449,9 @@
       const storedLogs = (await dbGet(STORAGE_KEYS.LOGS)) || readLocalFallback(STORAGE_KEYS.LOGS, []);
       const storedTags = (await dbGet(STORAGE_KEYS.TAGS)) || readLocalFallback(STORAGE_KEYS.TAGS, []);
       const storedSettings = (await dbGet(STORAGE_KEYS.SETTINGS)) || readLocalFallback(STORAGE_KEYS.SETTINGS, {});
+      const storedScheduler = (await dbGet(STORAGE_KEYS.SCHEDULER)) || readLocalFallback(STORAGE_KEYS.SCHEDULER, null);
+      const storedReminders = (await dbGet(STORAGE_KEYS.REMINDERS)) || readLocalFallback(STORAGE_KEYS.REMINDERS, []);
+      const storedTimeCalc = (await dbGet(STORAGE_KEYS.TIMECALC)) || readLocalFallback(STORAGE_KEYS.TIMECALC, null);
 
       appState.folders = Array.isArray(storedFolders) && storedFolders.length
         ? storedFolders
@@ -1165,10 +1462,17 @@
 
       appState.logs = Array.isArray(storedLogs) ? storedLogs : [];
       appState.customTags = Array.isArray(storedTags) ? storedTags : [];
+      appState.reminders = Array.isArray(storedReminders) ? storedReminders : [];
       appState.settings = Object.assign(
         { userName: '', apiKey: '', emergencyContact: '', supportContact: '', medStartDate: '' },
         storedSettings || {}
       );
+      if (storedScheduler && typeof storedScheduler === 'object') {
+        appState.scheduler = Object.assign(appState.scheduler, storedScheduler);
+      }
+      if (storedTimeCalc && typeof storedTimeCalc === 'object' && Array.isArray(storedTimeCalc.steps)) {
+        appState.timeCalc = Object.assign(appState.timeCalc, storedTimeCalc);
+      }
 
       await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
     }
@@ -1262,32 +1566,351 @@
       renderAllTagBars();
     }
 
+    function openAppPage(tabName) {
+      if (tabName === 'reset') {
+        backToTriageStep1();
+      }
+      switchTab(tabName);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function switchTab(tabName) {
-      const views = ['home', 'reset', 'pile', 'journal', 'coach', 'patterns'];
+      const views = ['home', 'scheduler', 'reset', 'timecalc', 'pile', 'journal', 'coach', 'patterns'];
       views.forEach((v) => {
         const sec = document.getElementById(`view-${v}`);
         const nav = document.getElementById(`nav-${v}`);
-        if (sec) sec.classList.toggle('hidden', v !== tabName);
+        if (sec) {
+          if (v === tabName) {
+            sec.classList.remove('hidden');
+            sec.style.display = 'block';
+          } else {
+            sec.classList.add('hidden');
+            sec.style.display = 'none';
+          }
+        }
         if (nav) {
           if (v === tabName) {
-            nav.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl bg-[#FBEAD8] text-[#B4531A] font-bold text-[10px]';
+            nav.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl bg-[#FBEAD8] text-[#B4531A] font-bold text-[9px]';
           } else {
-            nav.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[10px]';
+            nav.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[9px]';
           }
         }
       });
 
       if (tabName === 'home') renderHomeView();
+      if (tabName === 'scheduler') updateSchedulerClockAndOutput();
+      if (tabName === 'reset') {
+        const anyStepVisible = ['triage-step-1', 'triage-step-2', 'branch-action-120s', 'branch-tough-attempt', 'branch-heavy-low']
+          .some((id) => !document.getElementById(id)?.classList.contains('hidden'));
+        if (!anyStepVisible) backToTriageStep1();
+      }
+      if (tabName === 'timecalc') renderTimeCalcView();
       if (tabName === 'pile') renderParkPileView();
       if (tabName === 'journal') renderJournalCalendarView();
       if (tabName === 'coach') updateApiNoticeBanners();
       if (tabName === 'patterns') renderPatternsView();
     }
 
+    function toggleLowDemandMode() {
+      document.body.classList.toggle('low-demand-mode');
+      const btn = document.getElementById('btn-low-demand');
+      btn?.classList.toggle('bg-[#D97736]');
+      btn?.classList.toggle('text-white');
+    }
+
+    // ==================== REVERSE TIME & BONUS BUFFER CALCULATOR ====================
+    let activeTimeCalcTimerId = null;
+    let activeTimeCalcElapsedSecs = 0;
+    let activeTimeCalcInterval = null;
+
+    function parseTimeToMinutes(hhmm) {
+      const [h, m] = String(hhmm || '09:00').split(':').map(Number);
+      if (Number.isNaN(h) || Number.isNaN(m)) return 9 * 60;
+      return h * 60 + m;
+    }
+
+    function formatMinutesToClock(totalMins) {
+      let wrapped = ((Math.round(totalMins) % 1440) + 1440) % 1440;
+      const h = String(Math.floor(wrapped / 60)).padStart(2, '0');
+      const m = String(wrapped % 60).padStart(2, '0');
+      return `${h}:${m}`;
+    }
+
+    async function saveTimeCalcState() {
+      await dbSet(STORAGE_KEYS.TIMECALC, appState.timeCalc);
+    }
+
+    async function updateTimeCalcSettings() {
+      const targetEl = document.getElementById('tc-target-time');
+      const bonusEl = document.getElementById('tc-bonus-mins');
+      if (targetEl && targetEl.value) {
+        appState.timeCalc.targetTime = targetEl.value;
+      }
+      if (bonusEl) {
+        const val = Math.max(0, Math.min(240, Number(bonusEl.value) || 0));
+        appState.timeCalc.initialBonusMins = val;
+      }
+      await saveTimeCalcState();
+      renderTimeCalcView();
+    }
+
+    async function addTimeCalcStep() {
+      const nameInp = document.getElementById('tc-new-job-name');
+      const minsInp = document.getElementById('tc-new-job-mins');
+      const name = (nameInp?.value || '').trim();
+      const mins = Math.max(1, Math.min(240, Number(minsInp?.value) || 10));
+      if (!name) return;
+
+      appState.timeCalc.steps.push({
+        id: 'tc_' + Date.now(),
+        name,
+        plannedMins: mins,
+        actualMins: mins,
+        done: false
+      });
+      nameInp.value = '';
+      minsInp.value = '10';
+      await saveTimeCalcState();
+      renderTimeCalcView();
+    }
+
+    async function quickAddTimeCalcStep(name, mins) {
+      appState.timeCalc.steps.push({
+        id: 'tc_' + Date.now() + '_' + Math.floor(Math.random() * 99),
+        name,
+        plannedMins: mins,
+        actualMins: mins,
+        done: false
+      });
+      await saveTimeCalcState();
+      renderTimeCalcView();
+    }
+
+    async function adjustTimeCalcStepActual(stepId, deltaMins) {
+      const step = appState.timeCalc.steps.find((s) => s.id === stepId);
+      if (!step) return;
+      step.actualMins = Math.max(1, step.actualMins + deltaMins);
+      await saveTimeCalcState();
+      renderTimeCalcView();
+    }
+
+    async function toggleTimeCalcStepDone(stepId) {
+      const step = appState.timeCalc.steps.find((s) => s.id === stepId);
+      if (!step) return;
+      step.done = !step.done;
+      if (step.done && activeTimeCalcTimerId === stepId) {
+        stopActiveTimeCalcTimer();
+      }
+      await saveTimeCalcState();
+      renderTimeCalcView();
+    }
+
+    async function moveTimeCalcStep(index, dir) {
+      const newIdx = index + dir;
+      if (newIdx < 0 || newIdx >= appState.timeCalc.steps.length) return;
+      const arr = appState.timeCalc.steps;
+      [arr[index], arr[newIdx]] = [arr[newIdx], arr[index]];
+      await saveTimeCalcState();
+      renderTimeCalcView();
+    }
+
+    async function removeTimeCalcStep(stepId) {
+      if (activeTimeCalcTimerId === stepId) stopActiveTimeCalcTimer();
+      appState.timeCalc.steps = appState.timeCalc.steps.filter((s) => s.id !== stepId);
+      await saveTimeCalcState();
+      renderTimeCalcView();
+    }
+
+    async function resetTimeCalcProgress() {
+      stopActiveTimeCalcTimer();
+      appState.timeCalc.steps.forEach((s) => {
+        s.actualMins = s.plannedMins;
+        s.done = false;
+      });
+      await saveTimeCalcState();
+      renderTimeCalcView();
+      showGentleToast(`Reset! Your ${appState.timeCalc.initialBonusMins}m bonus buffer is fresh.`);
+    }
+
+    function stopActiveTimeCalcTimer() {
+      if (activeTimeCalcInterval) {
+        clearInterval(activeTimeCalcInterval);
+        activeTimeCalcInterval = null;
+      }
+      activeTimeCalcTimerId = null;
+      activeTimeCalcElapsedSecs = 0;
+    }
+
+    function toggleLiveStepTimer(stepId) {
+      if (activeTimeCalcTimerId === stepId) {
+        stopActiveTimeCalcTimer();
+        renderTimeCalcView();
+        return;
+      }
+
+      stopActiveTimeCalcTimer();
+      const step = appState.timeCalc.steps.find((s) => s.id === stepId);
+      if (!step) return;
+
+      activeTimeCalcTimerId = stepId;
+      activeTimeCalcElapsedSecs = 0;
+      renderTimeCalcView();
+
+      activeTimeCalcInterval = setInterval(async () => {
+        activeTimeCalcElapsedSecs++;
+        const elapsedMins = Math.ceil(activeTimeCalcElapsedSecs / 60);
+        // Once live timer passes the planned time, every extra minute automatically eats into Bonus Time
+        if (elapsedMins > step.plannedMins && step.actualMins < elapsedMins) {
+          step.actualMins = elapsedMins;
+          await saveTimeCalcState();
+          renderTimeCalcView();
+        } else {
+          const badge = document.getElementById(`tc-live-clock-${stepId}`);
+          if (badge) {
+            const m = Math.floor(activeTimeCalcElapsedSecs / 60);
+            const s = String(activeTimeCalcElapsedSecs % 60).padStart(2, '0');
+            badge.textContent = `${m}:${s}`;
+          }
+        }
+      }, 1000);
+    }
+
+    function renderTimeCalcView() {
+      const tc = appState.timeCalc;
+      const targetEl = document.getElementById('tc-target-time');
+      const bonusEl = document.getElementById('tc-bonus-mins');
+      if (targetEl) targetEl.value = tc.targetTime;
+      if (bonusEl) bonusEl.value = tc.initialBonusMins;
+
+      const targetMins = parseTimeToMinutes(tc.targetTime);
+      const plannedTotal = tc.steps.reduce((acc, s) => acc + s.plannedMins, 0);
+      const overrunTotal = tc.steps.reduce((acc, s) => acc + (s.actualMins - s.plannedMins), 0);
+      const bonusRemaining = tc.initialBonusMins - overrunTotal;
+
+      // Start time WITH the initial bonus buffer
+      const bufferStartMins = targetMins - plannedTotal - tc.initialBonusMins;
+      // Hard start time WITH ZERO buffer left
+      const hardStartMins = targetMins - plannedTotal;
+
+      document.getElementById('tc-start-ready-time').textContent = formatMinutesToClock(bufferStartMins);
+      document.getElementById('tc-hard-deadline-sub').textContent = `Zero-buffer deadline: ${formatMinutesToClock(hardStartMins)}`;
+      document.getElementById('tc-total-jobs-sub').textContent = `Jobs total: ${plannedTotal}m`;
+
+      const bonusRemEl = document.getElementById('tc-bonus-remaining');
+      const bonusBarEl = document.getElementById('tc-bonus-bar');
+      const statusMsgEl = document.getElementById('tc-status-message');
+
+      if (bonusRemaining >= 0) {
+        bonusRemEl.textContent = `${bonusRemaining}m`;
+        bonusRemEl.className = bonusRemaining <= 10
+          ? 'text-2xl font-extrabold text-[#D97736] mt-0.5'
+          : 'text-2xl font-extrabold text-[#366356] mt-0.5';
+
+        const pct = tc.initialBonusMins > 0
+          ? Math.max(0, Math.min(100, Math.round((bonusRemaining / tc.initialBonusMins) * 100)))
+          : 0;
+        bonusBarEl.style.width = `${pct}%`;
+        bonusBarEl.className = bonusRemaining <= 10
+          ? 'h-full bg-[#D97736] transition-all duration-300'
+          : 'h-full bg-[#5E8C7F] transition-all duration-300';
+
+        const allDone = tc.steps.length > 0 && tc.steps.every((s) => s.done);
+        if (allDone) {
+          statusMsgEl.textContent = `🎉 Everything done! You have ${bonusRemaining} mins of guilt-free bonus time to relax or procrastinate before ${tc.targetTime}!`;
+        } else if (overrunTotal > 0) {
+          statusMsgEl.textContent = `Jobs ran ${overrunTotal}m over, so your bonus time absorbed it. You still have ${bonusRemaining}m of buffer before you're actually late!`;
+        } else {
+          statusMsgEl.textContent = `Start at ${formatMinutesToClock(bufferStartMins)} to protect all ${bonusRemaining}m of your bonus/procrastination buffer.`;
+        }
+      } else {
+        const lateBy = Math.abs(bonusRemaining);
+        bonusRemEl.textContent = `-${lateBy}m`;
+        bonusRemEl.className = 'text-2xl font-extrabold text-[#8E3535] mt-0.5';
+        bonusBarEl.style.width = '100%';
+        bonusBarEl.className = 'h-full bg-[#8E3535] transition-all duration-300';
+        statusMsgEl.textContent = `Bonus buffer used up — currently ${lateBy}m behind ${tc.targetTime}. See if any job can be trimmed by ${lateBy}m!`;
+      }
+
+      // Compute running timeline for each step starting from bufferStartMins
+      let cursorMins = bufferStartMins;
+      const listEl = document.getElementById('tc-steps-list');
+      if (!listEl) return;
+
+      if (!tc.steps.length) {
+        listEl.innerHTML = `<p class="text-xs text-[#7A6F67] italic py-2">No jobs yet — add your shower, bins, or travel steps above.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = tc.steps.map((step, idx) => {
+        const stepStartStr = formatMinutesToClock(cursorMins);
+        cursorMins += step.actualMins;
+        const stepEndStr = formatMinutesToClock(cursorMins);
+        const diff = step.actualMins - step.plannedMins;
+        const isTiming = activeTimeCalcTimerId === step.id;
+
+        let diffBadge = '';
+        if (diff > 0) {
+          diffBadge = `<span class="px-2 py-0.5 rounded-full bg-[#FBEAD8] text-[#B4531A] text-[10px] font-bold">+${diff}m from bonus</span>`;
+        } else if (diff < 0) {
+          diffBadge = `<span class="px-2 py-0.5 rounded-full bg-[#E5F0EC] text-[#366356] text-[10px] font-bold">+${Math.abs(diff)}m saved!</span>`;
+        }
+
+        const elapsedM = Math.floor(activeTimeCalcElapsedSecs / 60);
+        const elapsedS = String(activeTimeCalcElapsedSecs % 60).padStart(2, '0');
+
+        return `
+          <div class="p-3.5 rounded-2xl border transition ${step.done ? 'bg-[#F4F9F6] border-[#CFE0D7] opacity-80' : 'bg-[#FAF6F0] border-[#E6DACB]'} space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2.5 cursor-pointer min-w-0 flex-1">
+                <input type="checkbox" ${step.done ? 'checked' : ''} onchange="toggleTimeCalcStepDone('${escapeJsAttr(step.id)}')"
+                  class="w-4 h-4 mt-0.5 accent-[#5E8C7F] rounded shrink-0" />
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold ${step.done ? 'line-through text-[#6E655F]' : 'text-[#2C2621]'} break-words">
+                    ${escapeHtml(step.name)}
+                  </div>
+                  <div class="text-[11px] text-[#6E655F] mt-0.5 flex flex-wrap items-center gap-1.5">
+                    <span class="font-bold text-[#5B3B78]">${stepStartStr} → ${stepEndStr}</span>
+                    <span>• Plan: ${step.plannedMins}m</span>
+                    ${diffBadge}
+                  </div>
+                </div>
+              </label>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="moveTimeCalcStep(${idx}, -1)" title="Move up"
+                  class="w-6 h-6 rounded-lg bg-white border border-[#DFD2C2] text-[10px] font-bold">↑</button>
+                <button type="button" onclick="moveTimeCalcStep(${idx}, 1)" title="Move down"
+                  class="w-6 h-6 rounded-lg bg-white border border-[#DFD2C2] text-[10px] font-bold">↓</button>
+                <button type="button" onclick="removeTimeCalcStep('${escapeJsAttr(step.id)}')" title="Remove"
+                  class="w-6 h-6 rounded-lg bg-white border border-[#DFD2C2] text-[10px] font-bold text-[#8E3535]">✕</button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#EAE0D3]">
+              <button type="button" onclick="toggleLiveStepTimer('${escapeJsAttr(step.id)}')"
+                class="px-2.5 py-1 rounded-xl text-[11px] font-bold ${isTiming ? 'bg-[#D97736] text-white' : 'bg-white border border-[#DFD2C2] text-[#3D352E]'}">
+                ${isTiming ? `⏱ Running (<span id="tc-live-clock-${step.id}">${elapsedM}:${elapsedS}</span>)` : '▶ Time this job'}
+              </button>
+
+              <div class="flex items-center gap-1 text-[11px]">
+                <button type="button" onclick="adjustTimeCalcStepActual('${escapeJsAttr(step.id)}', -1)"
+                  class="px-2 py-1 rounded-lg bg-white border border-[#DFD2C2] font-bold text-[#366356]">-1m</button>
+                <span class="px-1.5 font-extrabold text-[#2C2621]">${step.actualMins}m</span>
+                <button type="button" onclick="adjustTimeCalcStepActual('${escapeJsAttr(step.id)}', 1)"
+                  class="px-2 py-1 rounded-lg bg-white border border-[#DFD2C2] font-bold text-[#B4531A]">+1m</button>
+                <button type="button" onclick="adjustTimeCalcStepActual('${escapeJsAttr(step.id)}', 5)"
+                  class="px-2 py-1 rounded-lg bg-[#FBEAD8] border border-[#E8C5A2] font-bold text-[#9C4A1A]">+5m</button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
     function renderHomeView() {
       const name = (appState.settings.userName || '').trim();
       const titleEl = document.getElementById('home-greeting-title');
       const affEl = document.getElementById('home-affirmation-text');
+      const schedSubEl = document.getElementById('home-scheduler-subtext');
 
       if (titleEl) {
         titleEl.textContent = name ? `Hello, ${name}!` : 'Hello there!';
@@ -1296,6 +1919,345 @@
         const fn = AFFIRMATIONS[appState.affirmationIndex % AFFIRMATIONS.length];
         affEl.textContent = typeof fn === 'function' ? fn(name) : fn;
       }
+      if (schedSubEl) {
+        const pendingCount = (appState.reminders || []).filter((r) => !r.completed).length;
+        schedSubEl.textContent = pendingCount > 0
+          ? `${pendingCount} planned start reminder${pendingCount === 1 ? '' : 's'} active`
+          : 'Set morning or future-date start nudges so jobs don\'t slip past';
+      }
+    }
+
+    function openTimeBlindnessHelper() {
+      switchTab('reset');
+      renderScheduledReminders();
+      const card = document.getElementById('time-blindness-card');
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function initTimeBlindnessDefaults() {
+      const dateInp = document.getElementById('sched-date-input');
+      const timeInp = document.getElementById('sched-time-input');
+      if (dateInp && !dateInp.value) {
+        dateInp.value = toLocalDateKey(new Date());
+      }
+      if (timeInp && !timeInp.value) {
+        const nextHour = new Date(Date.now() + 60 * 60 * 1000);
+        const hh = String(nextHour.getHours()).padStart(2, '0');
+        const mm = String(nextHour.getMinutes()).padStart(2, '0');
+        timeInp.value = `${hh}:${mm}`;
+      }
+    }
+
+    function playGentleChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.18);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.18);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.18 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.18 + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.18);
+          osc.stop(ctx.currentTime + idx * 0.18 + 0.7);
+        });
+      } catch (e) {}
+    }
+
+    async function requestReminderNotificationPermission() {
+      if (!('Notification' in window)) {
+        showGentleToast('In-app reminders & chime are active! (Browser notifications unavailable here.)');
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        playGentleChime();
+        showGentleToast('Alerts & gentle chime are already enabled!');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        playGentleChime();
+        showGentleToast('Browser notifications enabled for your scheduled jobs!');
+      } else {
+        showGentleToast('In-app popups & chime will still alert you whenever this tab is open.');
+      }
+      updateNotificationButtonState();
+    }
+
+    function updateNotificationButtonState() {
+      const btn = document.getElementById('btn-enable-notifs');
+      if (!btn || !('Notification' in window)) return;
+      if (Notification.permission === 'granted') {
+        btn.textContent = '🔔 Alerts On';
+        btn.className = 'px-3 py-1.5 rounded-full bg-[#E5F0EC] border border-[#CFE0D7] text-[11px] font-bold text-[#366356] shrink-0';
+      }
+    }
+
+    async function addScheduledReminder() {
+      const taskInp = document.getElementById('sched-task-input');
+      const dateInp = document.getElementById('sched-date-input');
+      const timeInp = document.getElementById('sched-time-input');
+      const nudgeSel = document.getElementById('sched-nudge-select');
+
+      const title = (taskInp?.value || '').trim();
+      const dateStr = dateInp?.value || toLocalDateKey(new Date());
+      const timeStr = timeInp?.value || '';
+      const nudgeMins = Number(nudgeSel?.value || 0);
+
+      if (!title) {
+        showGentleToast('Type the job or activity you want to be reminded to start.');
+        return;
+      }
+      if (!dateStr || !timeStr) {
+        showGentleToast('Choose both a date and start time.');
+        return;
+      }
+
+      const startDt = new Date(`${dateStr}T${timeStr}:00`);
+      if (Number.isNaN(startDt.getTime())) {
+        showGentleToast('Please pick a valid date and time.');
+        return;
+      }
+
+      const triggerAtMs = startDt.getTime() - nudgeMins * 60 * 1000;
+
+      const reminder = {
+        id: 'rem_' + Date.now(),
+        title,
+        dateStr,
+        timeStr,
+        nudgeMins,
+        startAtMs: startDt.getTime(),
+        triggerAtMs,
+        notified: false,
+        completed: false
+      };
+
+      appState.reminders.push(reminder);
+      appState.reminders.sort((a, b) => a.startAtMs - b.startAtMs);
+      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
+
+      if (taskInp) taskInp.value = '';
+      renderScheduledReminders();
+      renderHomeView();
+
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().then(updateNotificationButtonState).catch(() => {});
+      }
+
+      showGentleToast(`Reminder set for ${formatScheduledDateTime(reminder)}!`);
+    }
+
+    function formatScheduledDateTime(rem) {
+      const todayKey = toLocalDateKey(new Date());
+      const tomorrowKey = toLocalDateKey(new Date(Date.now() + 24 * 60 * 60 * 1000));
+      let dayLabel = rem.dateStr;
+      if (rem.dateStr === todayKey) dayLabel = 'Today';
+      else if (rem.dateStr === tomorrowKey) dayLabel = 'Tomorrow';
+      else {
+        const dObj = new Date(`${rem.dateStr}T12:00:00`);
+        dayLabel = dObj.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      }
+      return `${dayLabel} at ${rem.timeStr}`;
+    }
+
+    function formatCountdownText(rem) {
+      const diffMs = rem.triggerAtMs - Date.now();
+      if (rem.completed) return 'Started / Done';
+      if (diffMs <= 0) return 'Due now';
+      const totalMins = Math.ceil(diffMs / 60000);
+      if (totalMins < 60) return `in ${totalMins}m`;
+      const hrs = Math.floor(totalMins / 60);
+      const mins = totalMins % 60;
+      if (hrs < 24) return mins > 0 ? `in ${hrs}h ${mins}m` : `in ${hrs}h`;
+      const days = Math.floor(hrs / 24);
+      return `in ${days}d ${hrs % 24}h`;
+    }
+
+    function renderScheduledReminders() {
+      const listEl = document.getElementById('sched-reminders-list');
+      const clockEl = document.getElementById('sched-live-clock');
+      if (clockEl) {
+        clockEl.textContent = 'Now: ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      }
+      if (!listEl) return;
+
+      const activeList = appState.reminders.filter((r) => !r.completed);
+      if (!activeList.length) {
+        listEl.innerHTML = `<p class="text-xs text-[#7A6F67] italic py-1">No scheduled jobs yet — add one above in the morning or for an upcoming day.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = activeList.map((rem) => {
+        const nudgeLabel = rem.nudgeMins > 0 ? ` • ${rem.nudgeMins}m heads-up` : '';
+        return `
+          <div class="p-3 rounded-2xl bg-[#F8F3FA] border border-[#E2D2EA] text-xs space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-extrabold text-[#2C2621] break-words">${escapeHtml(rem.title)}</div>
+                <div class="text-[11px] text-[#5A4963] mt-0.5">
+                  📅 ${escapeHtml(formatScheduledDateTime(rem))}${escapeHtml(nudgeLabel)}
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white border border-[#DEC9E8] text-[10px] font-extrabold text-[#6B3F7D] shrink-0">
+                ${escapeHtml(formatCountdownText(rem))}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+              <button type="button" onclick="launchReminderInto120s('${escapeJsAttr(rem.id)}')"
+                class="px-2.5 py-1 rounded-lg bg-[#D97736] text-white text-[10px] font-bold">
+                Start 120s →
+              </button>
+              <button type="button" onclick="downloadReminderICS('${escapeJsAttr(rem.id)}')"
+                class="px-2.5 py-1 rounded-lg bg-white border border-[#DEC9E8] text-[#5A4963] text-[10px] font-bold">
+                + Phone Calendar (.ics)
+              </button>
+              <button type="button" onclick="deleteScheduledReminder('${escapeJsAttr(rem.id)}')"
+                class="px-2.5 py-1 rounded-lg bg-[#EFE6DA] text-[#5C534C] text-[10px] font-bold ml-auto">
+                Remove
+              </button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function deleteScheduledReminder(remId) {
+      appState.reminders = appState.reminders.filter((r) => r.id !== remId);
+      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
+      renderScheduledReminders();
+      renderHomeView();
+    }
+
+    async function launchReminderInto120s(remId) {
+      const rem = appState.reminders.find((r) => r.id === remId);
+      if (!rem) return;
+      rem.completed = true;
+      rem.notified = true;
+      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
+      renderScheduledReminders();
+      renderHomeView();
+      sendPileTaskTo120s(rem.title);
+    }
+
+    function downloadReminderICS(remId) {
+      const rem = appState.reminders.find((r) => r.id === remId);
+      if (!rem) return;
+      const startDt = new Date(rem.startAtMs);
+      const endDt = new Date(rem.startAtMs + 15 * 60 * 1000);
+      const toICSDate = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+      const alarmTrigger = rem.nudgeMins > 0 ? `-PT${rem.nudgeMins}M` : '-PT0M';
+
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//GroundAndLog//TimeBlindnessHelper//EN',
+        'BEGIN:VEVENT',
+        `UID:${rem.id}@groundandlog.local`,
+        `DTSTAMP:${toICSDate(new Date())}`,
+        `DTSTART:${toICSDate(startDt)}`,
+        `DTEND:${toICSDate(endDt)}`,
+        `SUMMARY:Start: ${rem.title.replace(/[\r\n]/g, ' ')}`,
+        'DESCRIPTION:Gentle start nudge from Ground & Log (120s micro-step)',
+        'BEGIN:VALARM',
+        `TRIGGER:${alarmTrigger}`,
+        'ACTION:DISPLAY',
+        `DESCRIPTION:Time to start: ${rem.title.replace(/[\r\n]/g, ' ')}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      triggerFileDownload(blob, `start-${rem.dateStr}-${rem.timeStr.replace(':', '')}.ics`);
+      showGentleToast('Calendar event downloaded — tap it to add to your phone calendar/alarm!');
+    }
+
+    let reminderTickerInterval = null;
+    function startReminderEngine() {
+      if (reminderTickerInterval) clearInterval(reminderTickerInterval);
+      checkDueReminders();
+      reminderTickerInterval = setInterval(() => {
+        checkDueReminders();
+        renderScheduledReminders();
+      }, 5000);
+    }
+
+    async function checkDueReminders() {
+      if (appState.activeAlertReminderId) return;
+      const now = Date.now();
+      const due = appState.reminders.find((r) => !r.completed && !r.notified && r.triggerAtMs <= now);
+      if (!due) return;
+
+      due.notified = true;
+      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
+
+      appState.activeAlertReminderId = due.id;
+      playGentleChime();
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(`Ground & Log: Time to start`, {
+            body: `${due.title} (scheduled ${due.timeStr})`
+          });
+        } catch (e) {}
+      }
+
+      const titleEl = document.getElementById('alert-reminder-title');
+      const badgeEl = document.getElementById('alert-reminder-time-badge');
+      const subEl = document.getElementById('alert-reminder-subtitle');
+      if (titleEl) titleEl.textContent = due.title;
+      if (badgeEl) badgeEl.textContent = `Target: ${due.timeStr}`;
+      if (subEl) {
+        subEl.textContent = due.nudgeMins > 0
+          ? `Heads-up (${due.nudgeMins} mins before ${due.timeStr}). Wrap up your current tab and take a tiny 120s starter step.`
+          : `It's ${due.timeStr}. No need to finish everything—just take one tiny 120-second starter step.`;
+      }
+      document.getElementById('modal-reminder-alert')?.classList.remove('hidden');
+      renderScheduledReminders();
+      renderHomeView();
+    }
+
+    async function snoozeActiveReminder(mins) {
+      const rem = appState.reminders.find((r) => r.id === appState.activeAlertReminderId);
+      document.getElementById('modal-reminder-alert')?.classList.add('hidden');
+      appState.activeAlertReminderId = null;
+      if (!rem) return;
+
+      rem.triggerAtMs = Date.now() + mins * 60 * 1000;
+      rem.notified = false;
+      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
+      renderScheduledReminders();
+      showGentleToast(`Snoozed "${rem.title}" for ${mins} minutes.`);
+    }
+
+    async function dismissActiveReminder() {
+      const rem = appState.reminders.find((r) => r.id === appState.activeAlertReminderId);
+      document.getElementById('modal-reminder-alert')?.classList.add('hidden');
+      appState.activeAlertReminderId = null;
+      if (!rem) return;
+
+      rem.completed = true;
+      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
+      renderScheduledReminders();
+      renderHomeView();
+    }
+
+    async function startReminderIn120s() {
+      const remId = appState.activeAlertReminderId;
+      document.getElementById('modal-reminder-alert')?.classList.add('hidden');
+      appState.activeAlertReminderId = null;
+      if (remId) {
+        await launchReminderInto120s(remId);
+      }
     }
 
     function cycleAffirmation() {
@@ -1303,11 +2265,140 @@
       renderHomeView();
     }
 
-    function toggleLowDemandMode() {
-      document.body.classList.toggle('low-demand-mode');
-      const btn = document.getElementById('btn-low-demand');
-      btn.classList.toggle('bg-[#D97736]');
-      btn.classList.toggle('text-white');
+    function openSchedulerSection() {
+      openAppPage('scheduler');
+    }
+
+    function formatMinutesAsClock(totalMins) {
+      const normalized = ((totalMins % 1440) + 1440) % 1440;
+      const hh = String(Math.floor(normalized / 60)).padStart(2, '0');
+      const mm = String(normalized % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function formatCountdownDiff(diffMins) {
+      if (diffMins < 0) return `${Math.abs(diffMins)}m ago`;
+      if (diffMins === 0) return 'Right now';
+      const h = Math.floor(diffMins / 60);
+      const m = diffMins % 60;
+      return h > 0 ? `in ${h}h ${m}m` : `in ${m}m`;
+    }
+
+    function initTimeBlindnessScheduler() {
+      const nameEl = document.getElementById('tb-event-name');
+      const timeEl = document.getElementById('tb-target-time');
+      const travelEl = document.getElementById('tb-travel-mins');
+      const prepEl = document.getElementById('tb-prep-mins');
+      const bufferEl = document.getElementById('tb-buffer-mins');
+      if (!timeEl) return;
+
+      if (nameEl) nameEl.value = appState.scheduler.eventName || '';
+      if (travelEl) travelEl.value = appState.scheduler.travelMins ?? 20;
+      if (prepEl) prepEl.value = appState.scheduler.prepMins ?? 25;
+      if (bufferEl) bufferEl.value = appState.scheduler.bufferMins ?? 15;
+
+      if (appState.scheduler.targetTime) {
+        timeEl.value = appState.scheduler.targetTime;
+      } else {
+        const soon = new Date(Date.now() + 90 * 60000);
+        const defaultHH = String(soon.getHours()).padStart(2, '0');
+        const defaultMM = String(Math.floor(soon.getMinutes() / 5) * 5).padStart(2, '0');
+        timeEl.value = `${defaultHH}:${defaultMM}`;
+      }
+
+      updateSchedulerClockAndOutput();
+      setInterval(updateSchedulerClockAndOutput, 15000);
+    }
+
+    function updateSchedulerClockAndOutput() {
+      const now = new Date();
+      const clockEl = document.getElementById('tb-live-clock');
+      if (clockEl) {
+        clockEl.textContent = `Now ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
+      recalculateTimeBlindnessSchedule();
+    }
+
+    function recalculateTimeBlindnessSchedule() {
+      const out = document.getElementById('tb-schedule-output');
+      const targetStr = document.getElementById('tb-target-time')?.value || '';
+      if (!out) return;
+      if (!targetStr) {
+        out.innerHTML = `<p class="text-[#505B75]">Pick a target time above to see your backwards countdown checkpoints.</p>`;
+        return;
+      }
+
+      const [hh, mm] = targetStr.split(':').map(Number);
+      const targetTotal = hh * 60 + mm;
+      const travel = Math.max(0, Number(document.getElementById('tb-travel-mins')?.value || 0));
+      const prep = Math.max(0, Number(document.getElementById('tb-prep-mins')?.value || 0));
+      const buffer = Math.max(0, Number(document.getElementById('tb-buffer-mins')?.value || 0));
+
+      const leaveTotal = targetTotal - travel;
+      const prepStartTotal = leaveTotal - prep;
+      const windDownTotal = prepStartTotal - buffer;
+
+      const now = new Date();
+      const nowTotal = now.getHours() * 60 + now.getMinutes();
+
+      const eventLabel = (document.getElementById('tb-event-name')?.value || '').trim() || 'Target / Arrive';
+
+      out.innerHTML = `
+        <div class="flex items-center justify-between py-1 border-b border-[#DCE3F2]">
+          <div>
+            <span class="font-extrabold text-[#3E4C6E]">1. Wind down &amp; save work</span>
+            <span class="block text-[11px] text-[#606C88]">${buffer}m gentle transition buffer</span>
+          </div>
+          <div class="text-right">
+            <span class="font-extrabold text-sm text-[#2C2621]">${formatMinutesAsClock(windDownTotal)}</span>
+            <span class="block text-[10px] font-bold text-[#606C88]">${formatCountdownDiff(windDownTotal - nowTotal)}</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between py-1 border-b border-[#DCE3F2]">
+          <div>
+            <span class="font-extrabold text-[#9A4716]">2. Start getting ready</span>
+            <span class="block text-[11px] text-[#606C88]">${prep}m shoes, bag, keys, water</span>
+          </div>
+          <div class="text-right">
+            <span class="font-extrabold text-sm text-[#9A4716]">${formatMinutesAsClock(prepStartTotal)}</span>
+            <span class="block text-[10px] font-bold text-[#9A4716]">${formatCountdownDiff(prepStartTotal - nowTotal)}</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between py-1 border-b border-[#DCE3F2]">
+          <div>
+            <span class="font-extrabold text-[#2C2621]">3. Out the door / Join</span>
+            <span class="block text-[11px] text-[#606C88]">${travel}m travel / setup time</span>
+          </div>
+          <div class="text-right">
+            <span class="font-extrabold text-sm text-[#2C2621]">${formatMinutesAsClock(leaveTotal)}</span>
+            <span class="block text-[10px] font-bold text-[#606C88]">${formatCountdownDiff(leaveTotal - nowTotal)}</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-extrabold text-[#366356]">4. ${escapeHtml(eventLabel)}</span>
+          <span class="font-extrabold text-sm text-[#366356]">${formatMinutesAsClock(targetTotal)}</span>
+        </div>
+      `;
+    }
+
+    async function saveTimeBlindnessPlan() {
+      appState.scheduler = {
+        eventName: document.getElementById('tb-event-name')?.value.trim() || '',
+        targetTime: document.getElementById('tb-target-time')?.value || '',
+        travelMins: Math.max(0, Number(document.getElementById('tb-travel-mins')?.value || 0)),
+        prepMins: Math.max(0, Number(document.getElementById('tb-prep-mins')?.value || 0)),
+        bufferMins: Math.max(0, Number(document.getElementById('tb-buffer-mins')?.value || 0))
+      };
+      await dbSet(STORAGE_KEYS.SCHEDULER, appState.scheduler);
+      showGentleToast('Transition schedule saved on your device!');
+    }
+
+    function sendSchedulerPrepTo120s() {
+      const eventName = (document.getElementById('tb-event-name')?.value || '').trim();
+      const stepLabel = eventName
+        ? `Gather bag, keys & shoes for ${eventName}`
+        : 'Gather bag, keys & shoes for leaving';
+      sendPileTaskTo120s(stepLabel);
     }
 
     function updateApiNoticeBanners() {
@@ -1360,6 +2451,159 @@
     let step1Seconds = 90;
     let step1Paused = true;
     let step1Interval = null;
+
+    // ==================== BONUS / PROCRASTINATION COUNTDOWN ====================
+    let bonusDefaultMinutes = 15;
+    let bonusRemainingSeconds = bonusDefaultMinutes * 60;
+    let bonusRunning = false;
+    let bonusInterval = null;
+    let bonusFiveMinWarned = false;
+
+    function playGentleChime(type = 'warning') {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = type === 'warning' ? [523.25, 659.25] : [659.25, 587.33, 523.25];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.22);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + idx * 0.22 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.22 + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.22);
+          osc.stop(ctx.currentTime + idx * 0.22 + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    function sendBonusNotification(title, body, chimeType) {
+      playGentleChime(chimeType);
+      showGentleToast(`${title}: ${body}`, 6500);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body });
+        } catch (e) {}
+      }
+    }
+
+    function updateBonusCountdownUI() {
+      const disp = document.getElementById('bonus-timer-display');
+      const sub = document.getElementById('bonus-timer-subtext');
+      const btn = document.getElementById('btn-bonus-toggle');
+      const resetBtn = document.getElementById('btn-bonus-reset');
+      if (!disp || !sub || !btn) return;
+
+      const mins = Math.floor(bonusRemainingSeconds / 60);
+      const secs = String(bonusRemainingSeconds % 60).padStart(2, '0');
+      disp.textContent = `${mins}:${secs}`;
+
+      if (bonusRunning) {
+        btn.textContent = 'Pause';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-[#2C2621] text-white text-xs font-bold active:scale-95 transition';
+        resetBtn?.classList.remove('hidden');
+        if (bonusRemainingSeconds <= 300 && bonusRemainingSeconds > 0) {
+          disp.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#FDE68A] text-[#92400E]';
+          sub.textContent = '5-min heads-up • Wrapping up soon';
+        } else {
+          disp.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#E5F0EC] text-[#366356]';
+          sub.textContent = 'Enjoy your guilt-free bonus time';
+        }
+      } else if (bonusRemainingSeconds === 0) {
+        btn.textContent = 'Restart';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-[#5E8C7F] text-white text-xs font-bold active:scale-95 transition';
+        disp.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#FBE5E5] text-[#8E3535]';
+        sub.textContent = 'Bonus time is up! Ready for 1 tiny step?';
+        resetBtn?.classList.remove('hidden');
+      } else {
+        btn.textContent = bonusRemainingSeconds < bonusDefaultMinutes * 60 ? 'Resume' : 'Start';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-[#D97736] text-white text-xs font-bold active:scale-95 transition';
+        disp.className = 'text-xs font-extrabold px-2 py-0.5 rounded-full bg-[#FBEAD8] text-[#B4531A]';
+        sub.textContent = 'Guilt-free pause • 5m warning on';
+        if (bonusRemainingSeconds === bonusDefaultMinutes * 60) {
+          resetBtn?.classList.add('hidden');
+        }
+      }
+    }
+
+    function adjustBonusMinutes(deltaMins) {
+      if (!bonusRunning && bonusRemainingSeconds === bonusDefaultMinutes * 60) {
+        bonusDefaultMinutes = Math.max(5, Math.min(120, bonusDefaultMinutes + deltaMins));
+        bonusRemainingSeconds = bonusDefaultMinutes * 60;
+      } else {
+        bonusRemainingSeconds = Math.max(60, Math.min(120 * 60, bonusRemainingSeconds + deltaMins * 60));
+      }
+      if (bonusRemainingSeconds > 300) {
+        bonusFiveMinWarned = false;
+      }
+      updateBonusCountdownUI();
+    }
+
+    function toggleBonusCountdown() {
+      if (bonusRemainingSeconds <= 0) {
+        resetBonusCountdown();
+      }
+
+      if ('Notification' in window && Notification.permission === 'default') {
+        try {
+          Notification.requestPermission().catch(() => {});
+        } catch (e) {}
+      }
+
+      bonusRunning = !bonusRunning;
+
+      if (bonusRunning) {
+        if (bonusRemainingSeconds <= 300) {
+          bonusFiveMinWarned = true;
+        }
+        if (bonusInterval) clearInterval(bonusInterval);
+        bonusInterval = setInterval(() => {
+          if (!bonusRunning) return;
+          if (bonusRemainingSeconds > 0) {
+            bonusRemainingSeconds--;
+            if (bonusRemainingSeconds === 300 && !bonusFiveMinWarned) {
+              bonusFiveMinWarned = true;
+              sendBonusNotification(
+                '5 Minutes Left',
+                'Gentle 5-minute warning on your bonus break time.',
+                'warning'
+              );
+            }
+            updateBonusCountdownUI();
+          } else {
+            bonusRunning = false;
+            clearInterval(bonusInterval);
+            bonusInterval = null;
+            updateBonusCountdownUI();
+            sendBonusNotification(
+              'Bonus Time Complete',
+              'Your bonus break is up! Ready to pick one tiny 120s step?',
+              'done'
+            );
+          }
+        }, 1000);
+      } else if (bonusInterval) {
+        clearInterval(bonusInterval);
+        bonusInterval = null;
+      }
+
+      updateBonusCountdownUI();
+    }
+
+    function resetBonusCountdown() {
+      bonusRunning = false;
+      if (bonusInterval) {
+        clearInterval(bonusInterval);
+        bonusInterval = null;
+      }
+      bonusRemainingSeconds = bonusDefaultMinutes * 60;
+      bonusFiveMinWarned = false;
+      updateBonusCountdownUI();
+    }
 
     function startStep1TimerLoop() {
       if (step1Interval) clearInterval(step1Interval);
@@ -2694,6 +3938,8 @@ Respond directly to the specific details they shared. Validate the difficulty wi
       await loadAllAppData();
       applySettingsToUI();
       renderHomeView();
+      initTimeBlindnessScheduler();
+      renderTimeCalcView();
       renderAllTagBars();
       populateFolderDropdowns();
       updateApiNoticeBanners();
