@@ -80,7 +80,7 @@
     </div>
 
     <div class="flex items-center gap-1.5 shrink-0">
-      <button onclick="toggleLowDemandMode()" id="btn-low-demand" title="Toggle Low-Demand View"
+      <button type="button" onclick="toggleLowDemandMode()" id="btn-low-demand" title="Toggle Low-Demand View"
         class="w-9 h-9 rounded-full bg-[#EFE6DA] text-[#4B423B] flex items-center justify-center border border-[#DFD2C2] active:scale-95 transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -88,7 +88,7 @@
         </svg>
       </button>
 
-      <button onclick="openSettingsModal()" title="Personalise & Setup"
+      <button type="button" onclick="openSettingsModal()" title="Personalise & Setup"
         class="w-9 h-9 rounded-full bg-[#EFE6DA] text-[#4B423B] flex items-center justify-center border border-[#DFD2C2] active:scale-95 transition">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
@@ -96,7 +96,7 @@
         </svg>
       </button>
 
-      <button onclick="openSafetyNetModal()"
+      <button type="button" onclick="openSafetyNetModal()"
         class="px-3 py-1.5 rounded-full bg-[#FBE5E5] text-[#8E3535] border border-[#ECC3C3] text-xs font-bold flex items-center gap-1 active:scale-95 transition">
         <span>♡</span>
         <span>Safety Net</span>
@@ -122,7 +122,7 @@
           <span class="px-3 py-1 rounded-full bg-[#FBEAD8] text-[#B45B1E] text-[11px] font-bold">
             Step 1 of 3 • No thinking required
           </span>
-          <button onclick="resetStep1Timer()" class="text-xs font-semibold text-[#6E655F] underline">Restart 90s</button>
+          <button type="button" onclick="resetStep1Timer()" class="text-xs font-semibold text-[#6E655F] underline">Restart 90s</button>
         </div>
 
         <div>
@@ -134,15 +134,15 @@
 
         <!-- Grounding mode pills -->
         <div class="flex flex-wrap gap-2">
-          <button onclick="setGroundingMode('halo')" id="mode-halo"
+          <button type="button" onclick="setGroundingMode('halo')" id="mode-halo"
             class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#B4531A] text-white transition">
             Breathe Halo
           </button>
-          <button onclick="setGroundingMode('54321')" id="mode-54321"
+          <button type="button" onclick="setGroundingMode('54321')" id="mode-54321"
             class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F3ECE3] text-[#4A413A] transition">
             5-4-3-2-1 Look
           </button>
-          <button onclick="setGroundingMode('shape')" id="mode-shape"
+          <button type="button" onclick="setGroundingMode('shape')" id="mode-shape"
             class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#F3ECE3] text-[#4A413A] transition">
             Calm Anchor
           </button>
@@ -156,11 +156,11 @@
             <span id="reset-breath-cue" class="text-xs font-semibold text-[#9C5221] mt-1">Breathe in slowly...</span>
           </div>
           <div class="mt-4 flex items-center gap-2">
-            <button onclick="toggleStep1Pause()" id="btn-step1-pause"
+            <button type="button" onclick="toggleStep1Pause()" id="btn-step1-pause"
               class="px-4 py-1.5 rounded-full bg-white border border-[#DFD2C2] text-xs font-bold text-[#4A413A]">
               Pause
             </button>
-            <button onclick="goToTriageStep2()"
+            <button type="button" onclick="goToTriageStep2()"
               class="px-4 py-1.5 rounded-full bg-[#F3E2D0] text-[#9C4A1A] text-xs font-bold">
               Skip to Step 2 →
             </button>
@@ -203,7 +203,7 @@
           </label>
         </div>
 
-        <button onclick="goToTriageStep2()"
+        <button type="button" onclick="goToTriageStep2()"
           class="w-full py-3.5 rounded-2xl bg-[#2C2621] text-white font-bold text-sm shadow-sm active:scale-[0.99] transition">
           I'm ready for Step 2 →
         </button>
@@ -215,7 +215,7 @@
           <span class="px-3 py-1 rounded-full bg-[#E5F0EC] text-[#3B695C] text-[11px] font-bold">
             Step 2 of 3 • Check-in
           </span>
-          <button onclick="backToTriageStep1()" class="text-xs font-semibold text-[#6E655F] underline">← Back to 90s</button>
+          <button type="button" onclick="backToTriageStep1()" class="text-xs font-semibold text-[#6E655F] underline">← Back to 90s</button>
         </div>
 
         <div>
@@ -230,7 +230,7 @@
           <div class="flex gap-2 pt-1">
             <input id="step2-new-tag-input" type="text" placeholder="New tag (e.g. Work, Travel)"
               class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-[#DFD3C3] text-xs focus:outline-none focus:border-[#D97736]" />
-            <button onclick="addCustomTagFromInput('step2-new-tag-input')"
+            <button type="button" onclick="addCustomTagFromInput('step2-new-tag-input')"
               class="px-3 py-2 rounded-xl bg-[#F3E2D0] text-[#9C4A1A] text-xs font-bold shrink-0">
               + Add tag
             </button>
@@ -239,7 +239,7 @@
 
         <!-- 3 Branch Options -->
         <div class="space-y-2.5">
-          <button onclick="chooseStateBranch('brain_overload')"
+          <button type="button" onclick="chooseStateBranch('brain_overload')"
             class="w-full text-left p-4 rounded-2xl bg-[#FBF4EC] hover:bg-[#F7EAD9] border border-[#EBD6BE] transition">
             <div class="flex items-center justify-between">
               <span class="font-extrabold text-sm text-[#9A4716]">1. Brain Overload / Too Many Tabs</span>
@@ -248,7 +248,7 @@
             <p class="text-xs text-[#5F544B] mt-1">Quick-dump everything out of your head, then do one tiny 120s starter step.</p>
           </button>
 
-          <button onclick="chooseStateBranch('tough_attempt')"
+          <button type="button" onclick="chooseStateBranch('tough_attempt')"
             class="w-full text-left p-4 rounded-2xl bg-[#F2F6FA] hover:bg-[#E7EFF7] border border-[#D2DFEC] transition">
             <div class="flex items-center justify-between">
               <span class="font-extrabold text-sm text-[#355373]">2. New or Tough Attempt</span>
@@ -257,7 +257,7 @@
             <p class="text-xs text-[#4C5C6E] mt-1">First time trying something, or a moment that felt awkward or overwhelming. Unload &amp; reflect with Gemini.</p>
           </button>
 
-          <button onclick="chooseStateBranch('heavy_low')"
+          <button type="button" onclick="chooseStateBranch('heavy_low')"
             class="w-full text-left p-4 rounded-2xl bg-[#F2F7F4] hover:bg-[#E6F0EB] border border-[#CFE0D7] transition">
             <div class="flex items-center justify-between">
               <span class="font-extrabold text-sm text-[#366356]">3. Heavy, Tired or Low Battery</span>
@@ -274,7 +274,7 @@
           <span class="px-3 py-1 rounded-full bg-[#FBEAD8] text-[#B45B1E] text-[11px] font-bold">
             Step 3 • 120s Micro-Action
           </span>
-          <button onclick="goToTriageStep2()" class="text-xs font-semibold text-[#6E655F] underline">← Change state</button>
+          <button type="button" onclick="goToTriageStep2()" class="text-xs font-semibold text-[#6E655F] underline">← Change state</button>
         </div>
 
         <p class="text-xs text-[#5C534C] leading-relaxed">
@@ -296,7 +296,7 @@
             class="w-full min-w-0 max-w-full truncate px-3 py-2.5 rounded-xl bg-white border border-[#CFDCE8] text-xs font-semibold text-[#2C2621]">
           </select>
 
-          <button onclick="dumpLinesFromReset()"
+          <button type="button" onclick="dumpLinesFromReset()"
             class="w-full py-2.5 rounded-xl bg-[#3B5570] text-white text-xs font-bold active:scale-[0.99] transition">
             Dump to Folder
           </button>
@@ -304,7 +304,7 @@
           <div class="flex gap-2">
             <input id="quick-dump-new-folder" type="text" placeholder="New folder name (e.g. Uni)"
               class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-[#CFDCE8] text-xs" />
-            <button onclick="createFolderFromQuickDump()"
+            <button type="button" onclick="createFolderFromQuickDump()"
               class="px-3 py-2 rounded-xl bg-[#F6E4D2] text-[#9C4A1A] text-xs font-bold shrink-0">
               + Add folder
             </button>
@@ -320,7 +320,6 @@
             <span id="action-timer-display" class="text-lg font-extrabold text-[#B4531A]">2:00</span>
           </div>
 
-          <!-- Folder + Task Dropdown + Random inside Focus Area -->
           <div class="space-y-2">
             <select id="step3-folder-select" onchange="updateStep3TaskDropdown()"
               class="w-full min-w-0 max-w-full truncate px-3 py-2 rounded-xl bg-white border border-[#E4CBB0] text-xs font-semibold text-[#3C332C]">
@@ -335,18 +334,18 @@
           <div class="flex gap-2">
             <input id="step3-focus-input" type="text" placeholder="Type 1 tiny step or tap Random..."
               class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white border border-[#E4CBB0] text-xs font-medium" />
-            <button onclick="pullRandomTaskFromFolder()"
+            <button type="button" onclick="pullRandomTaskFromFolder()"
               class="px-3.5 py-2.5 rounded-xl bg-[#D97736] text-white text-xs font-bold shrink-0 active:scale-95 transition">
               Random
             </button>
           </div>
 
           <div class="flex gap-2">
-            <button onclick="toggleAction120sTimer()" id="btn-start-120s"
+            <button type="button" onclick="toggleAction120sTimer()" id="btn-start-120s"
               class="flex-1 py-3 rounded-xl bg-[#2C2621] text-white text-xs font-bold">
               Start 120s Timer
             </button>
-            <button onclick="completeAction120s()"
+            <button type="button" onclick="completeAction120s()"
               class="px-4 py-3 rounded-xl bg-[#5E8C7F] text-white text-xs font-bold">
               Done / Log ✓
             </button>
@@ -360,7 +359,7 @@
           <span class="px-3 py-1 rounded-full bg-[#E8F0F8] text-[#355373] text-[11px] font-bold">
             Reflective Debrief • No Timer
           </span>
-          <button onclick="goToTriageStep2()" class="text-xs font-semibold text-[#6E655F] underline">← Change state</button>
+          <button type="button" onclick="goToTriageStep2()" class="text-xs font-semibold text-[#6E655F] underline">← Change state</button>
         </div>
 
         <div>
@@ -377,7 +376,7 @@
           <div class="flex gap-2 pt-1">
             <input id="journal-new-tag-input" type="text" placeholder="New tag (e.g. Placement, Social)"
               class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-white border border-[#DFD3C3] text-xs" />
-            <button onclick="addCustomTagFromInput('journal-new-tag-input')"
+            <button type="button" onclick="addCustomTagFromInput('journal-new-tag-input')"
               class="px-3 py-1.5 rounded-xl bg-[#F3E2D0] text-[#9C4A1A] text-xs font-bold shrink-0">
               + Add tag
             </button>
@@ -426,15 +425,15 @@
         </div>
 
         <div class="flex gap-2">
-          <button onclick="saveAttemptJournalEntry()"
+          <button type="button" onclick="saveAttemptJournalEntry()"
             class="flex-1 py-3 rounded-2xl bg-[#2C2621] text-white text-xs font-bold active:scale-[0.99] transition">
             Save Journal Entry
           </button>
-          <button onclick="triggerJournalGeminiReflection()"
+          <button type="button" onclick="triggerJournalGeminiReflection()"
             class="px-4 py-3 rounded-2xl bg-[#D97736] text-white text-xs font-bold active:scale-[0.99] transition">
             Reflect with Gemini ✨
           </button>
-          <button onclick="clearAttemptJournalForm()" title="Clear form for a new entry"
+          <button type="button" onclick="clearAttemptJournalForm()" title="Clear form for a new entry"
             class="px-3 py-3 rounded-2xl bg-[#EFE6DA] text-[#4A413A] text-xs font-bold">
             New
           </button>
@@ -449,7 +448,7 @@
 
           <div id="journal-api-banner" class="hidden rounded-xl bg-[#FBEAD8] border border-[#E8C5A2] p-2.5 text-[11px] text-[#7D3B12] flex items-center justify-between gap-2">
             <span id="journal-api-banner-text">Using offline reflection mode.</span>
-            <button onclick="openSettingsModal()" class="px-2.5 py-1 rounded-lg bg-[#D97736] text-white font-bold shrink-0">Setup</button>
+            <button type="button" onclick="openSettingsModal()" class="px-2.5 py-1 rounded-lg bg-[#D97736] text-white font-bold shrink-0">Setup</button>
           </div>
 
           <div id="journal-gemini-messages" class="space-y-2.5 max-h-72 overflow-y-auto pr-1 text-xs">
@@ -462,7 +461,7 @@
             <input id="journal-chat-input" type="text" placeholder="Type to reflect with Gemini on this entry..."
               onkeydown="if(event.key==='Enter') sendJournalChatMessage()"
               class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white border border-[#DFD2C2] text-xs" />
-            <button onclick="sendJournalChatMessage()"
+            <button type="button" onclick="sendJournalChatMessage()"
               class="px-4 py-2.5 rounded-xl bg-[#D97736] text-white text-xs font-bold shrink-0">
               Send
             </button>
@@ -476,7 +475,7 @@
           <span class="px-3 py-1 rounded-full bg-[#E5F0EC] text-[#3B695C] text-[11px] font-bold">
             Low-Battery Care • Zero Pressure
           </span>
-          <button onclick="goToTriageStep2()" class="text-xs font-semibold text-[#6E655F] underline">← Change state</button>
+          <button type="button" onclick="goToTriageStep2()" class="text-xs font-semibold text-[#6E655F] underline">← Change state</button>
         </div>
 
         <h2 class="text-lg font-extrabold tracking-tight">Bare-minimum care check-in</h2>
@@ -485,16 +484,16 @@
         </p>
 
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <button onclick="selectLowBatteryStep('Sip water or warm tea')" class="p-3 rounded-2xl bg-[#F4F9F6] border border-[#D4E4DC] text-left font-semibold text-[#2E5247]">
+          <button type="button" onclick="selectLowBatteryStep('Sip water or warm tea')" class="p-3 rounded-2xl bg-[#F4F9F6] border border-[#D4E4DC] text-left font-semibold text-[#2E5247]">
             💧 Sip water or tea
           </button>
-          <button onclick="selectLowBatteryStep('Eat a simple snack')" class="p-3 rounded-2xl bg-[#F4F9F6] border border-[#D4E4DC] text-left font-semibold text-[#2E5247]">
-             toast / simple snack
+          <button type="button" onclick="selectLowBatteryStep('Eat a simple snack')" class="p-3 rounded-2xl bg-[#F4F9F6] border border-[#D4E4DC] text-left font-semibold text-[#2E5247]">
+            🍞 Eat a simple snack
           </button>
-          <button onclick="selectLowBatteryStep('Wash face or put on comfy socks')" class="p-3 rounded-2xl bg-[#F4F9F6] border border-[#D4E4DC] text-left font-semibold text-[#2E5247]">
+          <button type="button" onclick="selectLowBatteryStep('Wash face or put on comfy socks')" class="p-3 rounded-2xl bg-[#F4F9F6] border border-[#D4E4DC] text-left font-semibold text-[#2E5247]">
             🧦 Comfy clothes / wash face
           </button>
-          <button onclick="selectLowBatteryStep('Lie down for 15 mins guilt-free')" class="p-3 rounded-2xl bg-[#F4F9F6] border border-[#D4E4DC] text-left font-semibold text-[#2E5247]">
+          <button type="button" onclick="selectLowBatteryStep('Lie down for 15 mins guilt-free')" class="p-3 rounded-2xl bg-[#F4F9F6] border border-[#D4E4DC] text-left font-semibold text-[#2E5247]">
             🛋️ 15 min guilt-free rest
           </button>
         </div>
@@ -502,7 +501,7 @@
         <input id="low-battery-note" type="text" placeholder="Selected step or gentle note..."
           class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E2D6C7] text-xs" />
 
-        <button onclick="saveLowBatteryLog()"
+        <button type="button" onclick="saveLowBatteryLog()"
           class="w-full py-3 rounded-2xl bg-[#5E8C7F] text-white text-xs font-bold">
           Log Low-Battery Check-In ✓
         </button>
@@ -519,17 +518,15 @@
           </p>
         </div>
 
-        <!-- Create Folder -->
         <div class="flex gap-2">
           <input id="pile-new-folder-name" type="text" placeholder="New folder (e.g. Admin, Uni, Home)"
             class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E2D6C7] text-xs" />
-          <button onclick="createPileFolder()"
+          <button type="button" onclick="createPileFolder()"
             class="px-4 py-2.5 rounded-xl bg-[#2C2621] text-white text-xs font-bold shrink-0">
             + Folder
           </button>
         </div>
 
-        <!-- Add Task to Folder -->
         <div class="p-3.5 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3] space-y-2.5">
           <p class="text-[11px] font-bold uppercase tracking-wider text-[#6E655F]">Park a new item</p>
           <select id="pile-target-folder"
@@ -539,14 +536,13 @@
             <input id="pile-new-task-input" type="text" placeholder="Task or thought to park..."
               onkeydown="if(event.key==='Enter') addTaskToPile()"
               class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-[#DFD2C2] text-xs" />
-            <button onclick="addTaskToPile()"
+            <button type="button" onclick="addTaskToPile()"
               class="px-4 py-2 rounded-xl bg-[#D97736] text-white text-xs font-bold shrink-0">
               Park
             </button>
           </div>
         </div>
 
-        <!-- Folder List -->
         <div id="pile-folders-container" class="space-y-3"></div>
       </div>
     </section>
@@ -559,42 +555,37 @@
             <h2 class="text-xl font-extrabold tracking-tight">Journal &amp; Calendar</h2>
             <p class="text-xs text-[#6E655F] mt-0.5">Saved locally in your browser (IndexedDB). Tap a date to read or reflect.</p>
           </div>
-          <button onclick="openNewJournalFromTab()"
+          <button type="button" onclick="openNewJournalFromTab()"
             class="px-3.5 py-2 rounded-full bg-[#D97736] text-white text-xs font-bold shrink-0">
             + Write Entry
           </button>
         </div>
 
-        <!-- Area Filter Pills -->
         <div id="journal-calendar-filters" class="flex flex-wrap gap-1.5"></div>
 
-        <!-- Month Navigation -->
         <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3]">
-          <button onclick="changeJournalMonth(-1)"
+          <button type="button" onclick="changeJournalMonth(-1)"
             class="px-3 py-1.5 rounded-xl bg-white border border-[#DFD2C2] text-xs font-bold text-[#4A413A]">
             ← Prev
           </button>
           <span id="journal-calendar-month-label" class="text-sm font-extrabold text-[#2C2621]">Month Year</span>
-          <button onclick="changeJournalMonth(1)"
+          <button type="button" onclick="changeJournalMonth(1)"
             class="px-3 py-1.5 rounded-xl bg-white border border-[#DFD2C2] text-xs font-bold text-[#4A413A]">
             Next →
           </button>
         </div>
 
-        <!-- Day Headers -->
         <div class="grid grid-cols-7 text-center text-[11px] font-bold text-[#7A6F67]">
           <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
         </div>
 
-        <!-- Calendar Grid -->
         <div id="journal-calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
       </div>
 
-      <!-- Selected Date Entries -->
       <div class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 id="journal-selected-date-title" class="text-sm font-extrabold text-[#2C2621]">Entries</h3>
-          <button onclick="openNewJournalFromTab()"
+          <button type="button" onclick="openNewJournalFromTab()"
             class="px-3 py-1.5 rounded-full bg-[#F6E4D2] text-[#9C4A1A] text-xs font-bold">
             + Write Entry
           </button>
@@ -602,14 +593,13 @@
         <div id="journal-date-entries-list" class="space-y-3"></div>
       </div>
 
-      <!-- Inline Saved Entry Gemini Reflection Drawer -->
       <div id="saved-entry-reflect-card" class="hidden bg-white rounded-3xl p-5 border-2 border-[#D97736] shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#B4531A]">Reflecting on Saved Entry</span>
             <h3 id="saved-entry-reflect-title" class="text-sm font-extrabold text-[#2C2621]">Entry</h3>
           </div>
-          <button onclick="closeSavedEntryReflection()" class="px-2.5 py-1 rounded-full bg-[#EFE6DA] text-xs font-bold">Close</button>
+          <button type="button" onclick="closeSavedEntryReflection()" class="px-2.5 py-1 rounded-full bg-[#EFE6DA] text-xs font-bold">Close</button>
         </div>
 
         <div id="saved-entry-reflect-messages" class="space-y-2 max-h-64 overflow-y-auto pr-1 text-xs"></div>
@@ -618,7 +608,7 @@
           <input id="saved-entry-chat-input" type="text" placeholder="Ask Gemini about this entry..."
             onkeydown="if(event.key==='Enter') sendSavedEntryChatMessage()"
             class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] text-xs" />
-          <button onclick="sendSavedEntryChatMessage()"
+          <button type="button" onclick="sendSavedEntryChatMessage()"
             class="px-4 py-2.5 rounded-xl bg-[#D97736] text-white text-xs font-bold shrink-0">
             Send
           </button>
@@ -636,38 +626,35 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <span id="coach-api-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#EFE6DA] text-[#5C534C]">Checking</span>
-            <button onclick="resetCoachChat()" class="px-2.5 py-1 rounded-xl bg-[#EFE6DA] text-xs font-bold text-[#4A413A]">
+            <button type="button" onclick="resetCoachChat()" class="px-2.5 py-1 rounded-xl bg-[#EFE6DA] text-xs font-bold text-[#4A413A]">
               New Chat
             </button>
           </div>
         </div>
 
-        <!-- API Diagnostic Banner -->
         <div id="coach-api-banner" class="hidden rounded-2xl bg-[#FBE5E5] border border-[#ECC3C3] p-3 text-xs text-[#8E3535] space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <span class="font-bold">Gemini API couldn't connect — using offline helper:</span>
-            <button onclick="openSettingsModal()" class="px-2.5 py-1 rounded-lg bg-[#8E3535] text-white text-[11px] font-bold shrink-0">Setup</button>
+            <button type="button" onclick="openSettingsModal()" class="px-2.5 py-1 rounded-lg bg-[#8E3535] text-white text-[11px] font-bold shrink-0">Setup</button>
           </div>
           <p id="coach-api-error-detail" class="text-[11px] leading-snug break-words"></p>
         </div>
 
-        <!-- Quick Starter Chips -->
         <div class="flex flex-wrap gap-1.5">
-          <button onclick="sendCoachQuickPrompt('Help me pick 1 tiny step from my Park Pile')"
+          <button type="button" onclick="sendCoachQuickPrompt('Help me pick 1 tiny step from my Park Pile')"
             class="px-3 py-1.5 rounded-full bg-[#FAF6F0] border border-[#E2D6C7] text-xs font-semibold text-[#4A413A]">
             Help me pick 1 step
           </button>
-          <button onclick="sendCoachQuickPrompt('Help me gently reframe a mistake I made today')"
+          <button type="button" onclick="sendCoachQuickPrompt('Help me gently reframe a mistake I made today')"
             class="px-3 py-1.5 rounded-full bg-[#FAF6F0] border border-[#E2D6C7] text-xs font-semibold text-[#4A413A]">
             Reframe a mistake
           </button>
-          <button onclick="sendCoachQuickPrompt('I have very low energy. Give me a bare minimum option.')"
+          <button type="button" onclick="sendCoachQuickPrompt('I have very low energy. Give me a bare minimum option.')"
             class="px-3 py-1.5 rounded-full bg-[#FAF6F0] border border-[#E2D6C7] text-xs font-semibold text-[#4A413A]">
             Low-energy bare minimum
           </button>
         </div>
 
-        <!-- Chat Thread -->
         <div id="coach-chat-messages" class="rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3] p-3.5 space-y-3 max-h-80 overflow-y-auto text-xs">
           <div class="p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#3D352E] leading-relaxed">
             Hi! Tell me one thing feeling heavy or tangled right now, and we will shrink it into a gentle 120-second starter step.
@@ -678,7 +665,7 @@
           <input id="coach-chat-input" type="text" placeholder="Tell me what feels stuck right now..."
             onkeydown="if(event.key==='Enter') sendCoachMessage()"
             class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] text-xs" />
-          <button onclick="sendCoachMessage()"
+          <button type="button" onclick="sendCoachMessage()"
             class="px-4 py-2.5 rounded-xl bg-[#D97736] text-white text-xs font-bold shrink-0">
             Send
           </button>
@@ -694,57 +681,51 @@
             <h2 class="text-xl font-extrabold tracking-tight">Patterns &amp; Logs</h2>
             <p class="text-xs text-[#6E655F] mt-0.5">Spot gentle patterns across tags, times, and states.</p>
           </div>
-          <button onclick="generateWeeklyGeminiReview()"
+          <button type="button" onclick="generateWeeklyGeminiReview()"
             class="px-3.5 py-2 rounded-full bg-[#D97736] text-white text-xs font-bold shrink-0">
             Analyse Week ✨
           </button>
         </div>
 
-        <!-- Weekly AI Summary Output -->
         <div id="weekly-review-box" class="hidden rounded-2xl bg-[#FBF4EC] border border-[#EBD6BE] p-4 text-xs text-[#3D352E] leading-relaxed space-y-2"></div>
 
-        <!-- Summary Stats -->
         <div id="patterns-stats-grid" class="grid grid-cols-3 gap-2 text-center"></div>
 
-        <!-- Tag Breakdown -->
         <div class="space-y-2">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#6E655F]">Most Logged Context Tags</h3>
           <div id="patterns-tag-bars" class="space-y-2"></div>
         </div>
 
-        <!-- Quick Manual Log -->
         <div class="p-3.5 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3] space-y-2.5">
           <p class="text-[11px] font-bold uppercase tracking-wider text-[#6E655F]">Quick Mood / State Note</p>
           <div id="patterns-quick-tags" class="flex flex-wrap gap-1.5"></div>
           <div class="flex gap-2">
             <input id="manual-log-note" type="text" placeholder="Quick note (e.g. Tired after lectures, felt calmer after walk)"
               class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-[#DFD2C2] text-xs" />
-            <button onclick="saveManualFeelingLog()"
+            <button type="button" onclick="saveManualFeelingLog()"
               class="px-3.5 py-2 rounded-xl bg-[#2C2621] text-white text-xs font-bold shrink-0">
               Log
             </button>
           </div>
         </div>
 
-        <!-- Recent Entries -->
         <div class="space-y-2">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#6E655F]">Recent History</h3>
           <div id="patterns-history-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
         </div>
       </div>
 
-      <!-- Export & Backup Card -->
       <div class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-3">
         <h3 class="text-sm font-extrabold">Export &amp; Local Backups</h3>
         <p class="text-xs text-[#6E655F]">All data lives locally in your browser. Export anytime to keep a copy or share with support.</p>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <button onclick="downloadCSVExport()" class="py-2.5 px-3 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-bold">
+          <button type="button" onclick="downloadCSVExport()" class="py-2.5 px-3 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-bold">
             Export CSV
           </button>
-          <button onclick="copySummaryForSupport()" class="py-2.5 px-3 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-bold">
+          <button type="button" onclick="copySummaryForSupport()" class="py-2.5 px-3 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-bold">
             Copy Summary
           </button>
-          <button onclick="downloadJSONBackup()" class="py-2.5 px-3 rounded-xl bg-[#F3ECE2] border border-[#DFD2C2] font-bold">
+          <button type="button" onclick="downloadJSONBackup()" class="py-2.5 px-3 rounded-xl bg-[#F3ECE2] border border-[#DFD2C2] font-bold">
             Backup JSON
           </button>
           <label class="py-2.5 px-3 rounded-xl bg-[#F3ECE2] border border-[#DFD2C2] font-bold text-center cursor-pointer">
@@ -759,27 +740,27 @@
 
   <!-- Bottom Navigation Bar -->
   <nav class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-[#EADFD2] px-2 py-1.5 grid grid-cols-5 gap-1">
-    <button onclick="switchTab('reset')" id="nav-reset"
+    <button type="button" onclick="switchTab('reset')" id="nav-reset"
       class="flex flex-col items-center justify-center py-1.5 rounded-2xl bg-[#FBEAD8] text-[#B4531A] font-bold text-[10px]">
       <span class="text-base leading-none mb-0.5">⏱</span>
       <span>120s Reset</span>
     </button>
-    <button onclick="switchTab('pile')" id="nav-pile"
+    <button type="button" onclick="switchTab('pile')" id="nav-pile"
       class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[10px]">
       <span class="text-base leading-none mb-0.5">📁</span>
       <span>Park Pile</span>
     </button>
-    <button onclick="switchTab('journal')" id="nav-journal"
+    <button type="button" onclick="switchTab('journal')" id="nav-journal"
       class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[10px]">
       <span class="text-base leading-none mb-0.5">📅</span>
       <span>Journal</span>
     </button>
-    <button onclick="switchTab('coach')" id="nav-coach"
+    <button type="button" onclick="switchTab('coach')" id="nav-coach"
       class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[10px]">
       <span class="text-base leading-none mb-0.5">💬</span>
       <span>AI Coach</span>
     </button>
-    <button onclick="switchTab('patterns')" id="nav-patterns"
+    <button type="button" onclick="switchTab('patterns')" id="nav-patterns"
       class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[10px]">
       <span class="text-base leading-none mb-0.5">📊</span>
       <span>Patterns</span>
@@ -791,7 +772,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-xl">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold">Personalise &amp; Setup</h3>
-        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-[#F3ECE3] text-sm font-bold">✕</button>
+        <button type="button" onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-[#F3ECE3] text-sm font-bold">✕</button>
       </div>
 
       <div class="space-y-3 text-xs">
@@ -800,7 +781,7 @@
           <div class="flex gap-2">
             <input id="cfg-api-key" type="password" placeholder="AIza..."
               class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2]" />
-            <button onclick="testGeminiApiKey()" id="btn-test-key"
+            <button type="button" onclick="testGeminiApiKey()" id="btn-test-key"
               class="px-3 py-2.5 rounded-xl bg-[#E8F0F8] text-[#2F5377] font-bold shrink-0">
               Test Key
             </button>
@@ -828,10 +809,10 @@
       </div>
 
       <div class="flex gap-2 pt-1">
-        <button onclick="saveSettingsModal()" class="flex-1 py-3 rounded-2xl bg-[#D97736] text-white text-xs font-bold">
+        <button type="button" onclick="saveSettingsModal()" class="flex-1 py-3 rounded-2xl bg-[#D97736] text-white text-xs font-bold">
           Save Settings
         </button>
-        <button onclick="closeSettingsModal()" class="px-4 py-3 rounded-2xl bg-[#EFE6DA] text-xs font-bold">
+        <button type="button" onclick="closeSettingsModal()" class="px-4 py-3 rounded-2xl bg-[#EFE6DA] text-xs font-bold">
           Cancel
         </button>
       </div>
@@ -843,7 +824,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-xl">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold text-[#8E3535]">♡ Safety Net &amp; Support</h3>
-        <button onclick="closeSafetyNetModal()" class="w-8 h-8 rounded-full bg-[#F3ECE3] text-sm font-bold">✕</button>
+        <button type="button" onclick="closeSafetyNetModal()" class="w-8 h-8 rounded-full bg-[#F3ECE3] text-sm font-bold">✕</button>
       </div>
 
       <p class="text-xs text-[#5C534C] leading-relaxed">
@@ -869,14 +850,13 @@
         </div>
       </div>
 
-      <button onclick="closeSafetyNetModal()" class="w-full py-3 rounded-2xl bg-[#2C2621] text-white text-xs font-bold">
+      <button type="button" onclick="closeSafetyNetModal()" class="w-full py-3 rounded-2xl bg-[#2C2621] text-white text-xs font-bold">
         Close
       </button>
     </div>
   </div>
 
   <script>
-    // ==================== STATE & STORAGE KEYS ====================
     const STORAGE_KEYS = {
       FOLDERS: 'gl_park_pile_folders_v1',
       LOGS: 'gl_feeling_logs_v1',
@@ -885,6 +865,14 @@
     };
 
     const DEFAULT_TAGS = ['Life', 'School', 'Home', 'Work', 'Health'];
+
+    function toLocalDateKey(dateObj) {
+      const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
 
     let appState = {
       folders: [],
@@ -910,7 +898,6 @@
       apiConnected: false
     };
 
-    // ==================== INDEXEDDB + LOCALSTORAGE SYNC ====================
     const DB_NAME = 'GroundAndLogDB';
     const DB_STORE = 'kvStore';
 
@@ -986,15 +973,6 @@
       await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
     }
 
-    // ==================== DATE & TAG HELPERS ====================
-    function toLocalDateKey(dateObj) {
-      const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
     function formatDisplayTime(isoStr) {
       const d = new Date(isoStr);
       return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) +
@@ -1025,36 +1003,33 @@
     function renderAllTagBars() {
       const tags = getAllTags();
 
-      // Step 2 Tag Pills
       const step2Box = document.getElementById('step2-tag-pills');
       if (step2Box) {
         step2Box.innerHTML = tags.map((tag) => {
           const active = appState.selectedContextTag === tag;
-          return `<button onclick="selectContextTag('${escapeHtml(tag)}')"
+          return `<button type="button" onclick="selectContextTag('${escapeJsAttr(tag)}')"
             class="px-3 py-1 rounded-full text-xs font-bold transition ${active ? 'bg-[#D97736] text-white' : 'bg-white border border-[#DFD2C2] text-[#4A413A]'}">
             ${escapeHtml(tag)}
           </button>`;
         }).join('');
       }
 
-      // Journal Tag Pills
       const journalBox = document.getElementById('journal-tag-pills');
       if (journalBox) {
         journalBox.innerHTML = tags.map((tag) => {
           const active = appState.journalSelectedTag === tag;
-          return `<button onclick="selectJournalTag('${escapeHtml(tag)}')"
+          return `<button type="button" onclick="selectJournalTag('${escapeJsAttr(tag)}')"
             class="px-3 py-1 rounded-full text-xs font-bold transition ${active ? 'bg-[#355373] text-white' : 'bg-white border border-[#DFD2C2] text-[#4A413A]'}">
             ${escapeHtml(tag)}
           </button>`;
         }).join('');
       }
 
-      // Patterns Quick Tags
       const patBox = document.getElementById('patterns-quick-tags');
       if (patBox) {
         patBox.innerHTML = tags.map((tag) => {
           const active = appState.selectedContextTag === tag;
-          return `<button onclick="selectContextTag('${escapeHtml(tag)}')"
+          return `<button type="button" onclick="selectContextTag('${escapeJsAttr(tag)}')"
             class="px-2.5 py-1 rounded-full text-[11px] font-bold ${active ? 'bg-[#2C2621] text-white' : 'bg-white border border-[#DFD2C2] text-[#4A413A]'}">
             ${escapeHtml(tag)}
           </button>`;
@@ -1072,7 +1047,6 @@
       renderAllTagBars();
     }
 
-    // ==================== NAVIGATION & LOW-DEMAND MODE ====================
     function switchTab(tabName) {
       const views = ['reset', 'pile', 'journal', 'coach', 'patterns'];
       views.forEach((v) => {
@@ -1101,7 +1075,6 @@
       btn.classList.toggle('text-white');
     }
 
-    // ==================== STEP 1: 90s GROUNDING TIMER ====================
     let step1Seconds = 90;
     let step1Paused = false;
     let step1Interval = null;
@@ -1194,7 +1167,6 @@
       }
     }
 
-    // ==================== STEP 3A: QUICK DUMP + 120s ACTION ====================
     let action120Seconds = 120;
     let action120Interval = null;
 
@@ -1337,7 +1309,6 @@
       alert('Logged! Even 120 seconds breaks the inertia.');
     }
 
-    // ==================== STEP 3B: NEW OR TOUGH ATTEMPT JOURNAL ====================
     function updateJournalFeelingLabel() {
       const val = Number(document.getElementById('journal-feeling-slider')?.value || 5);
       const label = document.getElementById('journal-feeling-label');
@@ -1510,7 +1481,6 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       if (statusEl) statusEl.textContent = appState.apiConnected ? 'Gemini Live' : 'Offline Helper';
     }
 
-    // ==================== STEP 3C: LOW BATTERY ====================
     function selectLowBatteryStep(text) {
       document.getElementById('low-battery-note').value = text;
     }
@@ -1541,7 +1511,6 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       return entry;
     }
 
-    // ==================== TAB 2: PARK PILE ====================
     async function createPileFolder() {
       const inp = document.getElementById('pile-new-folder-name');
       const name = (inp?.value || '').trim();
@@ -1605,11 +1574,11 @@ Idea for next time: ${draft.improve || 'not specified'}`;
               <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-[#E6DACB] text-xs">
                 <span class="flex-1 min-w-0 break-words">${escapeHtml(t)}</span>
                 <div class="flex items-center gap-1 shrink-0">
-                  <button onclick="sendPileTaskTo120s('${escapeJsAttr(t)}')"
+                  <button type="button" onclick="sendPileTaskTo120s('${escapeJsAttr(t)}')"
                     class="px-2.5 py-1 rounded-lg bg-[#FBEAD8] text-[#B4531A] font-bold text-[11px]">
                     120s
                   </button>
-                  <button onclick="removePileTask('${folder.id}', ${idx})"
+                  <button type="button" onclick="removePileTask('${folder.id}', ${idx})"
                     class="px-2 py-1 rounded-lg bg-[#EFE6DA] text-[#5C534C] font-bold text-[11px]">
                     ✓
                   </button>
@@ -1621,14 +1590,13 @@ Idea for next time: ${draft.improve || 'not specified'}`;
           <div class="rounded-2xl bg-[#FAF6F0] border border-[#E6DACB] p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-extrabold text-[#2C2621]">📁 ${escapeHtml(folder.name)} (${folder.tasks.length})</h3>
-              <button onclick="deletePileFolder('${folder.id}')" class="text-[11px] text-[#8E3535] underline">Remove folder</button>
+              <button type="button" onclick="deletePileFolder('${folder.id}')" class="text-[11px] text-[#8E3535] underline">Remove folder</button>
             </div>
             <div class="space-y-1.5">${itemsHtml}</div>
           </div>`;
       }).join('');
     }
 
-    // ==================== TAB 3: JOURNAL & CALENDAR ====================
     function changeJournalMonth(delta) {
       appState.journalViewMonth += delta;
       if (appState.journalViewMonth < 0) {
@@ -1669,7 +1637,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       if (filtersEl) {
         filtersEl.innerHTML = allFilterTags.map((tag) => {
           const active = appState.journalCalendarFilter === tag;
-          return `<button onclick="setJournalAreaFilter('${escapeHtml(tag)}')"
+          return `<button type="button" onclick="setJournalAreaFilter('${escapeJsAttr(tag)}')"
             class="px-3 py-1 rounded-full text-xs font-bold ${active ? 'bg-[#2C2621] text-white' : 'bg-[#FAF6F0] border border-[#DFD2C2] text-[#4A413A]'}">
             ${escapeHtml(tag)}
           </button>`;
@@ -1686,7 +1654,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       );
       const datesWithEntries = new Set(filteredLogs.map((l) => l.dateKey || toLocalDateKey(l.timestamp)));
 
-      const firstDayOffset = (monthDate.getDay() + 6) % 7; // Monday = 0
+      const firstDayOffset = (monthDate.getDay() + 6) % 7;
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
       let cellsHtml = '';
@@ -1709,7 +1677,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
         }
 
         cellsHtml += `
-          <button onclick="selectJournalDate('${key}')" class="${cls}">
+          <button type="button" onclick="selectJournalDate('${key}')" class="${cls}">
             <span>${d}</span>
             ${hasEntry ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-[#D97736]'} mt-0.5"></span>` : ''}
           </button>`;
@@ -1737,7 +1705,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
           <p class="text-xs text-[#3D352E] leading-relaxed whitespace-pre-line">${escapeHtml(entry.summary)}</p>
           ${entry.nextTime ? `<p class="text-xs font-bold text-[#B4531A]">Next time: ${escapeHtml(entry.nextTime)}</p>` : ''}
           <div class="pt-1">
-            <button onclick="openSavedEntryReflection('${entry.id}')"
+            <button type="button" onclick="openSavedEntryReflection('${entry.id}')"
               class="px-3 py-1.5 rounded-xl bg-[#D97736] text-white text-xs font-bold">
               Reflect with Gemini ✨
             </button>
@@ -1821,7 +1789,6 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       renderSavedEntryMessages(entry);
     }
 
-    // ==================== TAB 4: CONTEXT-AWARE AI COACH ====================
     function resetCoachChat() {
       appState.coachChatHistory = [];
       const box = document.getElementById('coach-chat-messages');
@@ -1876,7 +1843,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
         const firstStep = extractFirstMicroStep(m.text);
         return `<div class="mr-4 p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#2C2621] leading-relaxed space-y-2">
           <div class="whitespace-pre-line">${escapeHtml(m.text)}</div>
-          ${firstStep ? `<button onclick="sendPileTaskTo120s('${escapeJsAttr(firstStep)}')"
+          ${firstStep ? `<button type="button" onclick="sendPileTaskTo120s('${escapeJsAttr(firstStep)}')"
             class="px-3 py-1.5 rounded-xl bg-[#FBEAD8] text-[#9C4A1A] text-[11px] font-bold">
             Load "${escapeHtml(firstStep.slice(0, 32))}${firstStep.length > 32 ? '...' : ''}" into 120s Timer →
           </button>` : ''}
@@ -1892,7 +1859,6 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       return match ? match[1].trim() : '';
     }
 
-    // ==================== GEMINI API ENGINE (AUTO-DISCOVERY + FALLBACK) ====================
     function buildCoachSystemPrompt() {
       const folderSummary = appState.folders
         .map((f) => `${f.name}: ${f.tasks.slice(0, 5).join(', ') || 'empty'}`)
@@ -1955,7 +1921,6 @@ Respond directly to the specific details they shared. Validate the difficulty wi
 
       let models = ['gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
 
-      // Automatically discover active Flash models available to this API key
       try {
         const listResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
         if (listResp.ok) {
@@ -2079,7 +2044,6 @@ Respond directly to the specific details they shared. Validate the difficulty wi
       return `You've already got a clear, practical takeaway from "${taskName}" without beating yourself up. Ready to save it or take a calm breather?`;
     }
 
-    // ==================== TAB 5: PATTERNS & WEEKLY REVIEW ====================
     function renderPatternsView() {
       renderAllTagBars();
       const statsGrid = document.getElementById('patterns-stats-grid');
@@ -2171,7 +2135,6 @@ Respond directly to the specific details they shared. Validate the difficulty wi
       box.textContent = reply;
     }
 
-    // ==================== EXPORTS & JSON BACKUP ====================
     function downloadCSVExport() {
       const rows = [['Date', 'Type', 'Tag', 'Summary', 'NextTime']];
       appState.logs.forEach((l) => {
@@ -2240,7 +2203,6 @@ Respond directly to the specific details they shared. Validate the difficulty wi
       URL.revokeObjectURL(url);
     }
 
-    // ==================== MODALS & SETTINGS ====================
     function openSettingsModal() {
       document.getElementById('cfg-api-key').value = appState.settings.apiKey || '';
       document.getElementById('cfg-emergency-contact').value = appState.settings.emergencyContact || '';
@@ -2324,7 +2286,6 @@ Respond directly to the specific details they shared. Validate the difficulty wi
       document.getElementById('modal-safetynet').classList.add('hidden');
     }
 
-    // ==================== ESCAPE HELPERS ====================
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -2335,10 +2296,12 @@ Respond directly to the specific details they shared. Validate the difficulty wi
     }
 
     function escapeJsAttr(str) {
-      return String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, ' ');
+      return String(str ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\r?\n/g, ' ');
     }
 
-    // ==================== BOOTSTRAP ====================
     (async function initApp() {
       await loadAllAppData();
       applySettingsToUI();
