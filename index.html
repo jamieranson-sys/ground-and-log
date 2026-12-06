@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -69,7 +68,7 @@
 
   <!-- Top Header -->
   <header class="sticky top-0 z-30 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#EADFD2] px-4 py-3 flex items-center justify-between gap-2">
-    <div class="flex items-center gap-2.5 min-w-0">
+    <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 min-w-0 text-left">
       <div class="w-9 h-9 rounded-2xl bg-[#F6E4D2] border border-[#E7C6A5] flex items-center justify-center shrink-0 text-lg">
         🐱
       </div>
@@ -77,7 +76,7 @@
         <h1 class="text-base font-extrabold leading-tight tracking-tight truncate">Ground &amp; Log</h1>
         <p class="text-[11px] text-[#6E655F] truncate">Calm reset, park pile &amp; gentle coach</p>
       </div>
-    </div>
+    </button>
 
     <div class="flex items-center gap-1.5 shrink-0">
       <button type="button" onclick="toggleLowDemandMode()" id="btn-low-demand" title="Toggle Low-Demand View"
@@ -112,9 +111,96 @@
 
   <!-- MAIN VIEWS -->
   <main class="flex-1 px-4 pt-3 space-y-4">
+    <!-- Gentle Non-Blocking Toast Banner -->
+    <div id="gentle-toast" role="status" aria-live="polite"
+      class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm px-4 py-3 rounded-2xl bg-[#2C2621] text-white text-xs font-semibold shadow-lg flex items-center justify-between gap-2 transition-opacity">
+      <span id="gentle-toast-text" class="leading-snug"></span>
+      <button type="button" onclick="hideGentleToast()" class="text-[#E7C6A5] font-bold px-1.5 py-0.5 shrink-0">✕</button>
+    </div>
+
+    <!-- ==================== TAB 0: WELCOME / HOME ==================== -->
+    <section id="view-home" class="space-y-4">
+      <div class="essential-card bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-3 py-1 rounded-full bg-[#F6E4D2] text-[#9C4A1A] text-[11px] font-bold">
+            Welcome Space
+          </span>
+          <button type="button" onclick="openSettingsModal()" class="text-xs font-semibold text-[#6E655F] underline">
+            Edit name / setup
+          </button>
+        </div>
+
+        <div>
+          <h2 id="home-greeting-title" class="text-2xl font-extrabold tracking-tight text-[#2C2621]">Hello there!</h2>
+          <p class="text-xs text-[#6E655F] mt-1">Take things at your own pace today. Where would you like to start?</p>
+        </div>
+
+        <!-- Personalised Positive Affirmation Card -->
+        <div class="rounded-3xl bg-[#FBF4EC] border border-[#EFE0CE] p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#9A4716]">Gentle Reminder</span>
+            <button type="button" onclick="cycleAffirmation()"
+              class="px-2.5 py-1 rounded-full bg-white border border-[#E6D3BE] text-[11px] font-bold text-[#8E4315]">
+              New affirmation ↻
+            </button>
+          </div>
+          <p id="home-affirmation-text" class="text-sm font-semibold text-[#2C2621] leading-relaxed">
+            You do not have to finish everything today—taking one small, kind step is already enough.
+          </p>
+        </div>
+
+        <!-- Direct Navigation Cards -->
+        <div class="space-y-2.5 pt-1">
+          <button type="button" onclick="switchTab('reset')"
+            class="w-full text-left p-4 rounded-2xl bg-[#FBF4EC] hover:bg-[#F7EAD9] border border-[#EBD6BE] flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="font-extrabold text-sm text-[#9A4716]">⏱ 120s Calm Reset</div>
+              <p class="text-xs text-[#5F544B] mt-0.5">Optional 90s breathing pause, state check-in &amp; 120s micro-step</p>
+            </div>
+            <span class="text-sm font-bold text-[#9A4716] shrink-0">Open →</span>
+          </button>
+
+          <button type="button" onclick="switchTab('pile')"
+            class="w-full text-left p-4 rounded-2xl bg-[#F4F7FA] hover:bg-[#E9F0F6] border border-[#D8E2EC] flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="font-extrabold text-sm text-[#355373]">📁 Park Pile &amp; Brain Dump</div>
+              <p class="text-xs text-[#4C5C6E] mt-0.5">Store noisy tasks in folders out of sight without deadline pressure</p>
+            </div>
+            <span class="text-sm font-bold text-[#355373] shrink-0">Open →</span>
+          </button>
+
+          <button type="button" onclick="switchTab('journal')"
+            class="w-full text-left p-4 rounded-2xl bg-[#F2F7F4] hover:bg-[#E6F0EB] border border-[#CFE0D7] flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="font-extrabold text-sm text-[#366356]">📅 Journal &amp; Calendar</div>
+              <p class="text-xs text-[#4B5E58] mt-0.5">Unload new or tough attempts, spot wins &amp; reflect with Gemini</p>
+            </div>
+            <span class="text-sm font-bold text-[#366356] shrink-0">Open →</span>
+          </button>
+
+          <button type="button" onclick="switchTab('coach')"
+            class="w-full text-left p-4 rounded-2xl bg-[#FAF6F0] hover:bg-[#F2EAE0] border border-[#E4D7C6] flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="font-extrabold text-sm text-[#2C2621]">💬 Gentle AI Coach</div>
+              <p class="text-xs text-[#5C534C] mt-0.5">Shrink a stuck task into tiny 120-second starter moves</p>
+            </div>
+            <span class="text-sm font-bold text-[#2C2621] shrink-0">Open →</span>
+          </button>
+
+          <button type="button" onclick="switchTab('patterns')"
+            class="w-full text-left p-4 rounded-2xl bg-[#FAF6F0] hover:bg-[#F2EAE0] border border-[#E4D7C6] flex items-center justify-between gap-3 transition">
+            <div>
+              <div class="font-extrabold text-sm text-[#2C2621]">📊 Patterns &amp; Backups</div>
+              <p class="text-xs text-[#5C534C] mt-0.5">See gentle weekly patterns, tag stats &amp; export backups</p>
+            </div>
+            <span class="text-sm font-bold text-[#2C2621] shrink-0">Open →</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
     <!-- ==================== TAB 1: 120s RESET ==================== -->
-    <section id="view-reset" class="space-y-4">
+    <section id="view-reset" class="hidden space-y-4">
 
       <!-- STEP 1: PAUSE & BREAK THE FREEZE -->
       <div id="triage-step-1" class="essential-card bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
@@ -128,7 +214,7 @@
         <div>
           <h2 class="text-xl font-extrabold tracking-tight">Pause &amp; break the freeze</h2>
           <p class="text-sm text-[#5C534C] mt-1 leading-relaxed">
-            Follow the expanding ring around a 90-second timer instead of staring at numbers.
+            Tap <strong>Start 90s</strong> if you'd like a gentle breathing pause, or skip straight to Step 2.
           </p>
         </div>
 
@@ -153,12 +239,12 @@
           <div id="reset-ring"
             class="breath-halo w-44 h-44 rounded-full border-[3px] border-dashed border-[#D97736] bg-[#F6E4D2]/60 flex flex-col items-center justify-center p-4">
             <span id="reset-timer-display" class="text-3xl font-extrabold text-[#2C2621] tracking-tight">1:30</span>
-            <span id="reset-breath-cue" class="text-xs font-semibold text-[#9C5221] mt-1">Breathe in slowly...</span>
+            <span id="reset-breath-cue" class="text-xs font-semibold text-[#9C5221] mt-1">Tap Start 90s when ready</span>
           </div>
           <div class="mt-4 flex items-center gap-2">
             <button type="button" onclick="toggleStep1Pause()" id="btn-step1-pause"
-              class="px-4 py-1.5 rounded-full bg-white border border-[#DFD2C2] text-xs font-bold text-[#4A413A]">
-              Pause
+              class="px-4 py-1.5 rounded-full bg-[#D97736] text-white text-xs font-bold">
+              Start 90s
             </button>
             <button type="button" onclick="goToTriageStep2()"
               class="px-4 py-1.5 rounded-full bg-[#F3E2D0] text-[#9C4A1A] text-xs font-bold">
@@ -571,7 +657,7 @@
         <div class="flex items-start justify-between gap-2">
           <div>
             <h2 class="text-xl font-extrabold tracking-tight">Journal &amp; Calendar</h2>
-            <p class="text-xs text-[#6E655F] mt-0.5">Saved locally in your browser (IndexedDB). Tap a date to read or reflect.</p>
+            <p class="text-xs text-[#6E655F] mt-0.5">Saved locally in your browser. Tap a date to read or reflect.</p>
           </div>
           <button type="button" onclick="openNewJournalFromTab()"
             class="px-3.5 py-2 rounded-full bg-[#D97736] text-white text-xs font-bold shrink-0">
@@ -757,9 +843,14 @@
   </main>
 
   <!-- Bottom Navigation Bar -->
-  <nav class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-[#EADFD2] px-2 py-1.5 grid grid-cols-5 gap-1">
-    <button type="button" onclick="switchTab('reset')" id="nav-reset"
+  <nav class="fixed bottom-0 left-0 right-0 z-30 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-[#EADFD2] px-1.5 py-1.5 grid grid-cols-6 gap-1">
+    <button type="button" onclick="switchTab('home')" id="nav-home"
       class="flex flex-col items-center justify-center py-1.5 rounded-2xl bg-[#FBEAD8] text-[#B4531A] font-bold text-[10px]">
+      <span class="text-base leading-none mb-0.5">🏠</span>
+      <span>Home</span>
+    </button>
+    <button type="button" onclick="switchTab('reset')" id="nav-reset"
+      class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[10px]">
       <span class="text-base leading-none mb-0.5">⏱</span>
       <span>120s Reset</span>
     </button>
@@ -794,6 +885,12 @@
       </div>
 
       <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-[#3D352E] mb-1">Your Name (for welcome greeting &amp; affirmations)</label>
+          <input id="cfg-user-name" type="text" placeholder="e.g. Sophie, Alex, Sam..."
+            class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2]" />
+        </div>
+
         <div>
           <label class="block font-bold text-[#3D352E] mb-1">Gemini API Key (stored locally in browser)</label>
           <div class="flex gap-2">
@@ -884,6 +981,27 @@
 
     const DEFAULT_TAGS = ['Life', 'School', 'Home', 'Work', 'Health'];
 
+    const AFFIRMATIONS = [
+      (name) => name
+        ? `${name}, you do not have to finish everything today—taking one small, kind step is already enough.`
+        : 'You do not have to finish everything today—taking one small, kind step is already enough.',
+      (name) => name
+        ? `Clunky first attempts are proof you are trying, ${name}—not proof you are failing.`
+        : 'Clunky first attempts are proof you are trying, not proof you are failing.',
+      (name) => name
+        ? `${name}, your nervous system deserves gentleness, especially on busy or heavy days.`
+        : 'Your nervous system deserves gentleness, especially on busy or heavy days.',
+      (name) => name
+        ? `Shrinking a task down to 120 seconds is a smart strategy, ${name}, never a shortcut.`
+        : 'Shrinking a task down to 120 seconds is a smart strategy, never a shortcut.',
+      (name) => name
+        ? `${name}, resting when your battery is low is part of taking care of yourself.`
+        : 'Resting when your battery is low is part of taking care of yourself.',
+      (name) => name
+        ? `You are allowed to go at your own pace, ${name}, and ask for support whenever you need it.`
+        : 'You are allowed to go at your own pace and ask for support whenever you need it.'
+    ];
+
     function toLocalDateKey(dateObj) {
       const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
       const y = d.getFullYear();
@@ -897,11 +1015,13 @@
       logs: [],
       customTags: [],
       settings: {
+        userName: '',
         apiKey: '',
         emergencyContact: '',
         supportContact: '',
         medStartDate: ''
       },
+      affirmationIndex: Math.floor(Math.random() * AFFIRMATIONS.length),
       selectedContextTag: 'Life',
       journalSelectedTag: 'Life',
       journalCalendarFilter: 'All',
@@ -916,21 +1036,75 @@
       apiConnected: false
     };
 
+    let gentleToastTimeout = null;
+    function showGentleToast(message, durationMs = 3600) {
+      const toast = document.getElementById('gentle-toast');
+      const textEl = document.getElementById('gentle-toast-text');
+      if (!toast || !textEl) return;
+      textEl.textContent = message;
+      toast.classList.remove('hidden');
+      if (gentleToastTimeout) clearTimeout(gentleToastTimeout);
+      gentleToastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, durationMs);
+    }
+
+    function hideGentleToast() {
+      const toast = document.getElementById('gentle-toast');
+      if (toast) toast.classList.add('hidden');
+      if (gentleToastTimeout) clearTimeout(gentleToastTimeout);
+    }
+
     const DB_NAME = 'GroundAndLogDB';
     const DB_STORE = 'kvStore';
 
     function openAppDB() {
       return new Promise((resolve) => {
         if (!window.indexedDB) return resolve(null);
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = () => {
-          const db = req.result;
-          if (!db.objectStoreNames.contains(DB_STORE)) {
-            db.createObjectStore(DB_STORE);
+        let settled = false;
+        const fallbackTimer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            resolve(null);
           }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => resolve(null);
+        }, 400);
+
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) {
+              db.createObjectStore(DB_STORE);
+            }
+          };
+          req.onsuccess = () => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(fallbackTimer);
+              resolve(req.result);
+            }
+          };
+          req.onerror = () => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(fallbackTimer);
+              resolve(null);
+            }
+          };
+          req.onblocked = () => {
+            if (!settled) {
+              settled = true;
+              clearTimeout(fallbackTimer);
+              resolve(null);
+            }
+          };
+        } catch (e) {
+          if (!settled) {
+            settled = true;
+            clearTimeout(fallbackTimer);
+            resolve(null);
+          }
+        }
       });
     }
 
@@ -938,10 +1112,14 @@
       const db = await openAppDB();
       if (!db) return null;
       return new Promise((resolve) => {
-        const tx = db.transaction(DB_STORE, 'readonly');
-        const req = tx.objectStore(DB_STORE).get(key);
-        req.onsuccess = () => resolve(req.result ?? null);
-        req.onerror = () => resolve(null);
+        try {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const req = tx.objectStore(DB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result ?? null);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
       });
     }
 
@@ -952,10 +1130,14 @@
       const db = await openAppDB();
       if (!db) return;
       return new Promise((resolve) => {
-        const tx = db.transaction(DB_STORE, 'readwrite');
-        tx.objectStore(DB_STORE).put(val, key);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => resolve();
+        try {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put(val, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => resolve();
+        } catch (e) {
+          resolve();
+        }
       });
     }
 
@@ -984,11 +1166,26 @@
       appState.logs = Array.isArray(storedLogs) ? storedLogs : [];
       appState.customTags = Array.isArray(storedTags) ? storedTags : [];
       appState.settings = Object.assign(
-        { apiKey: '', emergencyContact: '', supportContact: '', medStartDate: '' },
+        { userName: '', apiKey: '', emergencyContact: '', supportContact: '', medStartDate: '' },
         storedSettings || {}
       );
 
       await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
+    }
+
+    async function appendLog(entry) {
+      const item = {
+        id: 'log_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        dateKey: toLocalDateKey(new Date()),
+        type: entry.type || 'Check-In',
+        tag: entry.tag || 'Life',
+        summary: entry.summary || '',
+        nextTime: entry.nextTime || ''
+      };
+      appState.logs.unshift(item);
+      await dbSet(STORAGE_KEYS.LOGS, appState.logs);
+      return item;
     }
 
     function formatDisplayTime(isoStr) {
@@ -1066,7 +1263,7 @@
     }
 
     function switchTab(tabName) {
-      const views = ['reset', 'pile', 'journal', 'coach', 'patterns'];
+      const views = ['home', 'reset', 'pile', 'journal', 'coach', 'patterns'];
       views.forEach((v) => {
         const sec = document.getElementById(`view-${v}`);
         const nav = document.getElementById(`nav-${v}`);
@@ -1080,10 +1277,30 @@
         }
       });
 
+      if (tabName === 'home') renderHomeView();
       if (tabName === 'pile') renderParkPileView();
       if (tabName === 'journal') renderJournalCalendarView();
       if (tabName === 'coach') updateApiNoticeBanners();
       if (tabName === 'patterns') renderPatternsView();
+    }
+
+    function renderHomeView() {
+      const name = (appState.settings.userName || '').trim();
+      const titleEl = document.getElementById('home-greeting-title');
+      const affEl = document.getElementById('home-affirmation-text');
+
+      if (titleEl) {
+        titleEl.textContent = name ? `Hello, ${name}!` : 'Hello there!';
+      }
+      if (affEl) {
+        const fn = AFFIRMATIONS[appState.affirmationIndex % AFFIRMATIONS.length];
+        affEl.textContent = typeof fn === 'function' ? fn(name) : fn;
+      }
+    }
+
+    function cycleAffirmation() {
+      appState.affirmationIndex = (appState.affirmationIndex + 1) % AFFIRMATIONS.length;
+      renderHomeView();
     }
 
     function toggleLowDemandMode() {
@@ -1093,8 +1310,55 @@
       btn.classList.toggle('text-white');
     }
 
+    function updateApiNoticeBanners() {
+      const hasKey = Boolean((appState.settings.apiKey || '').trim());
+      const badge = document.getElementById('coach-api-badge');
+      const coachBanner = document.getElementById('coach-api-banner');
+      const coachErrDetail = document.getElementById('coach-api-error-detail');
+      const journalBanner = document.getElementById('journal-api-banner');
+      const journalBannerText = document.getElementById('journal-api-banner-text');
+
+      if (!hasKey) {
+        if (badge) {
+          badge.textContent = 'Offline Mode';
+          badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FBEAD8] text-[#9C4A1A]';
+        }
+        if (coachBanner && coachErrDetail) {
+          coachBanner.classList.remove('hidden');
+          coachErrDetail.textContent = 'No Gemini API key saved yet. Tap Setup to paste your AIza... key.';
+        }
+        if (journalBanner && journalBannerText) {
+          journalBanner.classList.remove('hidden');
+          journalBannerText.textContent = 'Using offline reflection mode (add a Gemini API key in Setup for full AI replies).';
+        }
+        return;
+      }
+
+      if (appState.lastApiError) {
+        if (badge) {
+          badge.textContent = 'API Issue';
+          badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FBE5E5] text-[#8E3535]';
+        }
+        if (coachBanner && coachErrDetail) {
+          coachBanner.classList.remove('hidden');
+          coachErrDetail.textContent = appState.lastApiError;
+        }
+        if (journalBanner && journalBannerText) {
+          journalBanner.classList.remove('hidden');
+          journalBannerText.textContent = `Offline mode (${appState.lastApiError})`;
+        }
+      } else {
+        if (badge) {
+          badge.textContent = appState.apiConnected ? 'Gemini Live' : 'Key Ready';
+          badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#E5F0EC] text-[#366356]';
+        }
+        coachBanner?.classList.add('hidden');
+        journalBanner?.classList.add('hidden');
+      }
+    }
+
     let step1Seconds = 90;
-    let step1Paused = false;
+    let step1Paused = true;
     let step1Interval = null;
 
     function startStep1TimerLoop() {
@@ -1125,20 +1389,49 @@
         } else {
           disp.textContent = '0:00';
           if (cue) cue.textContent = '90s complete • Ready when you are';
+          step1Paused = true;
+          const btn = document.getElementById('btn-step1-pause');
+          if (btn) {
+            btn.textContent = 'Restart 90s';
+            btn.className = 'px-4 py-1.5 rounded-full bg-white border border-[#DFD2C2] text-xs font-bold text-[#4A413A]';
+          }
         }
       }, 1000);
     }
 
     function resetStep1Timer() {
       step1Seconds = 90;
-      step1Paused = false;
-      document.getElementById('btn-step1-pause').textContent = 'Pause';
+      step1Paused = true;
+      const ring = document.getElementById('reset-ring');
+      if (ring) ring.classList.remove('breath-inhale', 'breath-exhale');
+      const btn = document.getElementById('btn-step1-pause');
+      if (btn) {
+        btn.textContent = 'Start 90s';
+        btn.className = 'px-4 py-1.5 rounded-full bg-[#D97736] text-white text-xs font-bold';
+      }
       document.getElementById('reset-timer-display').textContent = '1:30';
+      document.getElementById('reset-breath-cue').textContent = 'Tap Start 90s when ready';
     }
 
     function toggleStep1Pause() {
+      if (step1Seconds <= 0) {
+        resetStep1Timer();
+        return;
+      }
       step1Paused = !step1Paused;
-      document.getElementById('btn-step1-pause').textContent = step1Paused ? 'Resume' : 'Pause';
+      const btn = document.getElementById('btn-step1-pause');
+      const cue = document.getElementById('reset-breath-cue');
+      if (btn) {
+        if (step1Paused) {
+          btn.textContent = 'Resume 90s';
+          btn.className = 'px-4 py-1.5 rounded-full bg-[#D97736] text-white text-xs font-bold';
+          if (cue) cue.textContent = 'Paused';
+        } else {
+          btn.textContent = 'Pause';
+          btn.className = 'px-4 py-1.5 rounded-full bg-white border border-[#DFD2C2] text-xs font-bold text-[#4A413A]';
+          if (cue) cue.textContent = 'Breathe in slowly...';
+        }
+      }
     }
 
     function setGroundingMode(mode) {
@@ -1183,6 +1476,23 @@
       } else {
         document.getElementById('branch-heavy-low').classList.remove('hidden');
       }
+    }
+
+    function selectLowBatteryStep(text) {
+      const inp = document.getElementById('low-battery-note');
+      if (inp) inp.value = text;
+    }
+
+    async function saveLowBatteryLog() {
+      const note = document.getElementById('low-battery-note')?.value.trim() || 'Rested / low-battery care';
+      await appendLog({
+        type: 'Low-Battery Care',
+        tag: appState.selectedContextTag || 'Life',
+        summary: note
+      });
+      document.getElementById('low-battery-note').value = '';
+      showGentleToast('Logged gently. Rest counts.');
+      backToTriageStep1();
     }
 
     let action120Seconds = 120;
@@ -1247,7 +1557,7 @@
       const folderId = document.getElementById('step3-folder-select')?.value;
       const folder = appState.folders.find((f) => f.id === folderId) || appState.folders[0];
       if (!folder || !folder.tasks.length) {
-        alert('This folder is empty — add a task or pick another folder!');
+        showGentleToast('This folder is empty — add a task or pick another folder!');
         return;
       }
       const randIdx = Math.floor(Math.random() * folder.tasks.length);
@@ -1324,7 +1634,275 @@
       action120Seconds = 120;
       document.getElementById('action-timer-display').textContent = '2:00';
       document.getElementById('btn-start-120s').textContent = 'Start 120s Timer';
-      alert('Logged! Even 120 seconds breaks the inertia.');
+      showGentleToast('Logged! Even 120 seconds breaks the inertia.');
+    }
+
+    function sendPileTaskTo120s(taskText) {
+      switchTab('reset');
+      hideAllResetPanels();
+      populateFolderDropdowns();
+      document.getElementById('branch-action-120s').classList.remove('hidden');
+      document.getElementById('step3-focus-input').value = taskText;
+    }
+
+    function renderParkPileView() {
+      populateFolderDropdowns();
+      const container = document.getElementById('pile-folders-container');
+      if (!container) return;
+
+      container.innerHTML = appState.folders.map((folder) => `
+        <div class="rounded-2xl bg-[#FAF6F0] border border-[#E6DACB] p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-[#2C2621]">📁 ${escapeHtml(folder.name)}</h3>
+              <span class="text-[11px] text-[#6E655F]">${folder.tasks.length} parked item${folder.tasks.length === 1 ? '' : 's'}</span>
+            </div>
+            ${appState.folders.length > 1
+              ? `<button type="button" onclick="deletePileFolder('${escapeJsAttr(folder.id)}')" class="text-[11px] font-semibold text-[#8E3535] underline">Delete</button>`
+              : ''}
+          </div>
+
+          ${folder.tasks.length
+            ? `<div class="space-y-1.5">
+                ${folder.tasks.map((task, idx) => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-[#E8DDD0] text-xs">
+                    <span class="flex-1 min-w-0 break-words text-[#3D352E]">${escapeHtml(task)}</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="sendPileTaskTo120s('${escapeJsAttr(task)}')"
+                        class="px-2 py-1 rounded-lg bg-[#FBEAD8] text-[#9C4A1A] text-[10px] font-bold">
+                        120s →
+                      </button>
+                      <button type="button" onclick="removePileTask('${escapeJsAttr(folder.id)}', ${idx})"
+                        class="px-2 py-1 rounded-lg bg-[#EFE6DA] text-[#5C534C] text-[10px] font-bold">
+                        ✓
+                      </button>
+                    </div>
+                  </div>`).join('')}
+              </div>`
+            : `<p class="text-xs text-[#7A6F67] italic">Empty folder — dump tasks above whenever your head feels full.</p>`}
+        </div>
+      `).join('');
+    }
+
+    async function createPileFolder() {
+      const inp = document.getElementById('pile-new-folder-name');
+      const name = (inp?.value || '').trim();
+      if (!name) return;
+      const newFolder = { id: 'f_' + Date.now(), name, tasks: [] };
+      appState.folders.push(newFolder);
+      await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
+      inp.value = '';
+      renderParkPileView();
+      const targetSel = document.getElementById('pile-target-folder');
+      const dumpSel = document.getElementById('pile-dump-folder-select');
+      if (targetSel) targetSel.value = newFolder.id;
+      if (dumpSel) dumpSel.value = newFolder.id;
+    }
+
+    async function addTaskToPile() {
+      const folderId = document.getElementById('pile-target-folder')?.value;
+      const inp = document.getElementById('pile-new-task-input');
+      const text = (inp?.value || '').trim();
+      if (!text) return;
+      const folder = appState.folders.find((f) => f.id === folderId) || appState.folders[0];
+      if (folder) {
+        folder.tasks.push(text);
+        await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
+        inp.value = '';
+        renderParkPileView();
+      }
+    }
+
+    async function dumpLinesFromParkPile() {
+      const ta = document.getElementById('pile-quick-dump-textarea');
+      const folderId = document.getElementById('pile-dump-folder-select')?.value;
+      const lines = (ta?.value || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) return;
+      const folder = appState.folders.find((f) => f.id === folderId) || appState.folders[0];
+      if (folder) {
+        folder.tasks.push(...lines);
+        await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
+        ta.value = '';
+        renderParkPileView();
+      }
+    }
+
+    async function removePileTask(folderId, index) {
+      const folder = appState.folders.find((f) => f.id === folderId);
+      if (!folder) return;
+      folder.tasks.splice(index, 1);
+      await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
+      renderParkPileView();
+    }
+
+    async function deletePileFolder(folderId) {
+      if (appState.folders.length <= 1) return;
+      appState.folders = appState.folders.filter((f) => f.id !== folderId);
+      await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
+      renderParkPileView();
+    }
+
+    function renderJournalCalendarView() {
+      const filterBox = document.getElementById('journal-calendar-filters');
+      const monthLabel = document.getElementById('journal-calendar-month-label');
+      const grid = document.getElementById('journal-calendar-grid');
+      if (!filterBox || !monthLabel || !grid) return;
+
+      const filterTags = ['All', ...getAllTags()];
+      filterBox.innerHTML = filterTags.map((t) => {
+        const active = appState.journalCalendarFilter === t;
+        return `<button type="button" onclick="setJournalAreaFilter('${escapeJsAttr(t)}')"
+          class="px-3 py-1 rounded-full text-xs font-bold transition ${active ? 'bg-[#2C2621] text-white' : 'bg-[#FAF6F0] border border-[#DFD2C2] text-[#4A413A]'}">
+          ${escapeHtml(t)}
+        </button>`;
+      }).join('');
+
+      const year = appState.journalViewYear;
+      const month = appState.journalViewMonth;
+      const firstOfMonth = new Date(year, month, 1);
+      monthLabel.textContent = firstOfMonth.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+
+      const startDayMon = (firstOfMonth.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayKey = toLocalDateKey(new Date());
+
+      const filteredLogs = appState.journalCalendarFilter === 'All'
+        ? appState.logs
+        : appState.logs.filter((l) => (l.tag || 'Life') === appState.journalCalendarFilter);
+
+      const countByDate = {};
+      filteredLogs.forEach((l) => {
+        const dk = l.dateKey || toLocalDateKey(l.timestamp);
+        countByDate[dk] = (countByDate[dk] || 0) + 1;
+      });
+
+      const cells = [];
+      for (let i = 0; i < startDayMon; i++) {
+        cells.push(`<div></div>`);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dk = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const count = countByDate[dk] || 0;
+        const isSelected = appState.journalSelectedDateKey === dk;
+        const isToday = dk === todayKey;
+
+        let cls = 'h-11 rounded-2xl flex flex-col items-center justify-center text-xs font-bold border transition ';
+        if (isSelected) {
+          cls += 'bg-[#D97736] text-white border-[#B4531A]';
+        } else if (count > 0) {
+          cls += 'bg-[#FBEAD8] text-[#8E3F12] border-[#E8C5A2]';
+        } else if (isToday) {
+          cls += 'bg-[#FAF6F0] text-[#2C2621] border-[#2C2621]';
+        } else {
+          cls += 'bg-[#FAF6F0] text-[#4A413A] border-transparent';
+        }
+
+        cells.push(`
+          <button type="button" onclick="selectJournalDate('${dk}')" class="${cls}">
+            <span>${day}</span>
+            ${count > 0 ? `<span class="w-1.5 h-1.5 rounded-full mt-0.5 ${isSelected ? 'bg-white' : 'bg-[#D97736]'}"></span>` : ''}
+          </button>`);
+      }
+
+      grid.innerHTML = cells.join('');
+      renderSelectedDateEntries();
+    }
+
+    function changeJournalMonth(delta) {
+      appState.journalViewMonth += delta;
+      if (appState.journalViewMonth < 0) {
+        appState.journalViewMonth = 11;
+        appState.journalViewYear--;
+      } else if (appState.journalViewMonth > 11) {
+        appState.journalViewMonth = 0;
+        appState.journalViewYear++;
+      }
+      renderJournalCalendarView();
+    }
+
+    function selectJournalDate(dateKey) {
+      appState.journalSelectedDateKey = dateKey;
+      renderJournalCalendarView();
+    }
+
+    function setJournalAreaFilter(tag) {
+      appState.journalCalendarFilter = tag;
+      renderJournalCalendarView();
+    }
+
+    function renderSelectedDateEntries() {
+      const titleEl = document.getElementById('journal-selected-date-title');
+      const listEl = document.getElementById('journal-date-entries-list');
+      if (!titleEl || !listEl) return;
+
+      const dk = appState.journalSelectedDateKey;
+      const dObj = new Date(dk + 'T12:00:00');
+      titleEl.textContent = `Entries for ${dObj.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}`;
+
+      const entries = appState.logs.filter((l) => {
+        const matchDate = (l.dateKey || toLocalDateKey(l.timestamp)) === dk;
+        const matchTag = appState.journalCalendarFilter === 'All' || (l.tag || 'Life') === appState.journalCalendarFilter;
+        return matchDate && matchTag;
+      });
+
+      if (!entries.length) {
+        listEl.innerHTML = `<p class="text-xs text-[#7A6F67] py-2">No entries on this date yet. Tap <strong>+ Write Entry</strong> to add one.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map((entry) => `
+        <div class="p-3.5 rounded-2xl bg-[#FAF6F0] border border-[#E6DACB] space-y-2 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-extrabold text-[#2C2621]">${escapeHtml(entry.type)} • <span class="text-[#B4531A]">${escapeHtml(entry.tag || 'Life')}</span></span>
+            <span class="text-[10px] text-[#7A6F67]">${formatDisplayTime(entry.timestamp)}</span>
+          </div>
+          <p class="text-[#3D352E] leading-relaxed whitespace-pre-line">${escapeHtml(entry.summary)}</p>
+          ${entry.nextTime ? `<p class="text-[11px] font-semibold text-[#366356]">Next time: ${escapeHtml(entry.nextTime)}</p>` : ''}
+          <button type="button" onclick="openSavedEntryReflection('${escapeJsAttr(entry.id)}')"
+            class="px-3 py-1.5 rounded-xl bg-[#D97736] text-white text-[11px] font-bold">
+            Reflect with Gemini ✨
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function openNewJournalFromTab() {
+      switchTab('reset');
+      chooseStateBranch('tough_attempt');
+    }
+
+    function openSavedEntryReflection(entryId) {
+      const entry = appState.logs.find((l) => l.id === entryId);
+      if (!entry) return;
+      appState.activeSavedEntryId = entryId;
+      if (!Array.isArray(entry.chatHistory)) entry.chatHistory = [];
+
+      document.getElementById('saved-entry-reflect-title').textContent = `${entry.type} (${entry.dateKey})`;
+      document.getElementById('saved-entry-reflect-card').classList.remove('hidden');
+      renderSavedEntryMessages(entry);
+
+      if (!entry.chatHistory.length) {
+        triggerSavedEntryInitialReflection(entry);
+      }
+      document.getElementById('saved-entry-reflect-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function closeSavedEntryReflection() {
+      appState.activeSavedEntryId = null;
+      document.getElementById('saved-entry-reflect-card').classList.add('hidden');
+    }
+
+    function renderSavedEntryMessages(entry) {
+      const box = document.getElementById('saved-entry-reflect-messages');
+      if (!box) return;
+      box.innerHTML = (entry.chatHistory || []).map((m) => {
+        if (m.role === 'user') {
+          return `<div class="ml-8 p-2.5 rounded-2xl bg-[#D97736] text-white leading-relaxed">${escapeHtml(m.text)}</div>`;
+        }
+        return `<div class="mr-4 p-2.5 rounded-2xl bg-[#FAF6F0] border border-[#E8DDD0] text-[#2C2621] leading-relaxed whitespace-pre-line">${escapeHtml(m.text)}</div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
     }
 
     function updateJournalFeelingLabel() {
@@ -1354,7 +1932,7 @@
     async function saveAttemptJournalEntry(silent = false) {
       const draft = getJournalFormDraft();
       if (!draft.task && !draft.unload && !draft.well && !draft.workOn && !draft.improve) {
-        if (!silent) alert('Write a quick note in at least one box before saving.');
+        if (!silent) showGentleToast('Write a quick note in at least one box before saving.');
         return null;
       }
 
@@ -1374,7 +1952,7 @@
           existing.journalData = draft;
           existing.chatHistory = [...appState.journalChatHistory];
           await dbSet(STORAGE_KEYS.LOGS, appState.logs);
-          if (!silent) alert('Journal entry updated! You can keep reflecting with Gemini below or tap New to start fresh.');
+          if (!silent) showGentleToast('Journal entry updated! Keep reflecting below or tap New to start fresh.');
           return existing;
         }
       }
@@ -1396,7 +1974,7 @@
       await dbSet(STORAGE_KEYS.LOGS, appState.logs);
 
       if (!silent) {
-        alert('Saved to your Journal Calendar! Your text stays right here so you can reflect with Gemini below.');
+        showGentleToast('Saved to your Journal Calendar! Your text stays here to reflect with Gemini below.');
       }
       return entry;
     }
@@ -1411,32 +1989,38 @@
         });
       document.getElementById('journal-feeling-slider').value = '5';
       updateJournalFeelingLabel();
-      renderJournalChatMessages();
+      renderJournalChatMessages(false);
     }
 
-    function renderJournalChatMessages() {
+    function renderJournalChatMessages(isThinking = false) {
       const box = document.getElementById('journal-gemini-messages');
       if (!box) return;
-      if (!appState.journalChatHistory.length) {
+      if (!appState.journalChatHistory.length && !isThinking) {
         box.innerHTML = `<div class="p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#4A413A] leading-relaxed">
           Write as much or as little as you want above, then tap <strong>Reflect with Gemini ✨</strong> (or send a message below) to talk it through together.
         </div>`;
         return;
       }
 
-      box.innerHTML = appState.journalChatHistory.map((m) => {
+      const items = appState.journalChatHistory.map((m) => {
         if (m.role === 'user') {
           return `<div class="ml-8 p-3 rounded-2xl bg-[#D97736] text-white leading-relaxed">${escapeHtml(m.text)}</div>`;
         }
         return `<div class="mr-4 p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#2C2621] leading-relaxed whitespace-pre-line">${escapeHtml(m.text)}</div>`;
-      }).join('');
+      });
+
+      if (isThinking) {
+        items.push(`<div class="mr-4 p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#6E655F] italic">Thinking...</div>`);
+      }
+
+      box.innerHTML = items.join('');
       box.scrollTop = box.scrollHeight;
     }
 
     async function triggerJournalGeminiReflection() {
       const draft = getJournalFormDraft();
       if (!draft.task && !draft.unload && !draft.well && !draft.workOn && !draft.improve) {
-        alert('Write a little about the task or how it felt first so Gemini has something to reflect on with you.');
+        showGentleToast('Write a little about the task or how it felt first so Gemini has something to reflect on.');
         return;
       }
 
@@ -1452,7 +2036,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
         role: 'user',
         text: `Reflect on: "${draft.task || 'my journal entry'}"`
       });
-      renderJournalChatMessages();
+      renderJournalChatMessages(true);
 
       const statusEl = document.getElementById('journal-gemini-status');
       if (statusEl) statusEl.textContent = 'Thinking...';
@@ -1465,7 +2049,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       });
 
       appState.journalChatHistory.push({ role: 'model', text: reply });
-      renderJournalChatMessages();
+      renderJournalChatMessages(false);
       await saveAttemptJournalEntry(true);
 
       if (statusEl) statusEl.textContent = appState.apiConnected ? 'Gemini Live' : 'Offline Helper';
@@ -1480,7 +2064,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
 
       const draft = getJournalFormDraft();
       appState.journalChatHistory.push({ role: 'user', text: msg });
-      renderJournalChatMessages();
+      renderJournalChatMessages(true);
 
       const statusEl = document.getElementById('journal-gemini-status');
       if (statusEl) statusEl.textContent = 'Thinking...';
@@ -1493,334 +2077,10 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       });
 
       appState.journalChatHistory.push({ role: 'model', text: reply });
-      renderJournalChatMessages();
+      renderJournalChatMessages(false);
       await saveAttemptJournalEntry(true);
 
       if (statusEl) statusEl.textContent = appState.apiConnected ? 'Gemini Live' : 'Offline Helper';
-    }
-
-    function selectLowBatteryStep(text) {
-      document.getElementById('low-battery-note').value = text;
-    }
-
-    async function saveLowBatteryLog() {
-      const note = document.getElementById('low-battery-note')?.value.trim() || 'Rested / low-battery care';
-      await appendLog({
-        type: 'Low-Battery Check-In',
-        tag: appState.selectedContextTag || 'Life',
-        summary: note
-      });
-      document.getElementById('low-battery-note').value = '';
-      alert('Logged gently. Rest counts.');
-    }
-
-    async function appendLog(partial) {
-      const entry = {
-        id: 'log_' + Date.now(),
-        timestamp: new Date().toISOString(),
-        dateKey: toLocalDateKey(new Date()),
-        type: partial.type || 'Check-In',
-        tag: partial.tag || 'Life',
-        summary: partial.summary || '',
-        nextTime: partial.nextTime || ''
-      };
-      appState.logs.unshift(entry);
-      await dbSet(STORAGE_KEYS.LOGS, appState.logs);
-      return entry;
-    }
-
-    async function createPileFolder() {
-      const inp = document.getElementById('pile-new-folder-name');
-      const name = (inp?.value || '').trim();
-      if (!name) return;
-      const newFolder = { id: 'f_' + Date.now(), name, tasks: [] };
-      appState.folders.push(newFolder);
-      await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
-      inp.value = '';
-      populateFolderDropdowns();
-      const targetSel = document.getElementById('pile-target-folder');
-      const dumpSel = document.getElementById('pile-dump-folder-select');
-      if (targetSel) targetSel.value = newFolder.id;
-      if (dumpSel) dumpSel.value = newFolder.id;
-      renderParkPileView();
-    }
-
-    async function addTaskToPile() {
-      const folderId = document.getElementById('pile-target-folder')?.value;
-      const inp = document.getElementById('pile-new-task-input');
-      const text = (inp?.value || '').trim();
-      if (!text) return;
-      const folder = appState.folders.find((f) => f.id === folderId) || appState.folders[0];
-      if (folder) {
-        folder.tasks.push(text);
-        await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
-        inp.value = '';
-        populateFolderDropdowns();
-        renderParkPileView();
-      }
-    }
-
-    async function dumpLinesFromParkPile() {
-      const ta = document.getElementById('pile-quick-dump-textarea');
-      const folderId = document.getElementById('pile-dump-folder-select')?.value;
-      const lines = (ta?.value || '').split('\n').map((l) => l.trim()).filter(Boolean);
-      if (!lines.length) return;
-
-      const folder = appState.folders.find((f) => f.id === folderId) || appState.folders[0];
-      if (folder) {
-        folder.tasks.push(...lines);
-        await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
-        ta.value = '';
-        populateFolderDropdowns();
-        renderParkPileView();
-      }
-    }
-
-    function renderParkPileView() {
-      populateFolderDropdowns();
-      const container = document.getElementById('pile-folders-container');
-      if (!container) return;
-
-      if (!appState.folders.length) {
-        container.innerHTML = `<p class="text-xs text-[#7A6F67] text-center py-4">No folders yet—create one above.</p>`;
-        return;
-      }
-
-      container.innerHTML = appState.folders.map((folder) => {
-        const tasksHtml = folder.tasks.length
-          ? folder.tasks.map((task, idx) => `
-              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-[#E6DACB]">
-                <span class="text-xs text-[#2C2621] flex-1 min-w-0 break-words">${escapeHtml(task)}</span>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" onclick="sendPileTaskTo120s('${escapeJsAttr(task)}')"
-                    class="px-2.5 py-1 rounded-lg bg-[#FBEAD8] text-[#9C4A1A] text-[11px] font-bold">
-                    120s →
-                  </button>
-                  <button type="button" onclick="removePileTask('${escapeJsAttr(folder.id)}', ${idx})"
-                    title="Remove task"
-                    class="w-7 h-7 rounded-lg bg-[#F3ECE3] text-[#6E655F] text-xs font-bold">
-                    ✓
-                  </button>
-                </div>
-              </div>`).join('')
-          : `<p class="text-[11px] text-[#7A6F67] italic">Folder is empty.</p>`;
-
-        return `
-          <div class="rounded-2xl bg-[#FAF6F0] border border-[#E5D8C8] p-4 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="text-sm font-extrabold text-[#2C2621] truncate">📁 ${escapeHtml(folder.name)}</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#EFE6DA] text-[11px] font-bold text-[#5C534C]">${folder.tasks.length}</span>
-              </div>
-              ${appState.folders.length > 1 ? `
-                <button type="button" onclick="deletePileFolder('${escapeJsAttr(folder.id)}')"
-                  class="text-[11px] font-semibold text-[#8E3535] underline shrink-0">
-                  Delete folder
-                </button>` : ''}
-            </div>
-            <div class="space-y-1.5">${tasksHtml}</div>
-          </div>`;
-      }).join('');
-    }
-
-    async function removePileTask(folderId, taskIndex) {
-      const folder = appState.folders.find((f) => f.id === folderId);
-      if (!folder) return;
-      folder.tasks.splice(taskIndex, 1);
-      await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
-      populateFolderDropdowns();
-      renderParkPileView();
-    }
-
-    async function deletePileFolder(folderId) {
-      if (appState.folders.length <= 1) return;
-      appState.folders = appState.folders.filter((f) => f.id !== folderId);
-      await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
-      populateFolderDropdowns();
-      renderParkPileView();
-    }
-
-    function sendPileTaskTo120s(taskText) {
-      switchTab('reset');
-      hideAllResetPanels();
-      populateFolderDropdowns();
-      document.getElementById('branch-action-120s').classList.remove('hidden');
-      document.getElementById('step3-focus-input').value = taskText;
-    }
-
-    function changeJournalMonth(delta) {
-      let m = appState.journalViewMonth + delta;
-      let y = appState.journalViewYear;
-      if (m < 0) {
-        m = 11;
-        y--;
-      } else if (m > 11) {
-        m = 0;
-        y++;
-      }
-      appState.journalViewMonth = m;
-      appState.journalViewYear = y;
-      renderJournalCalendarView();
-    }
-
-    function selectJournalDate(dateKey) {
-      appState.journalSelectedDateKey = dateKey;
-      renderJournalCalendarView();
-    }
-
-    function setJournalAreaFilter(tag) {
-      appState.journalCalendarFilter = tag;
-      renderJournalCalendarView();
-    }
-
-    function openNewJournalFromTab() {
-      switchTab('reset');
-      hideAllResetPanels();
-      clearAttemptJournalForm();
-      renderAllTagBars();
-      updateApiNoticeBanners();
-      document.getElementById('branch-tough-attempt').classList.remove('hidden');
-    }
-
-    function renderJournalCalendarView() {
-      const filterBox = document.getElementById('journal-calendar-filters');
-      const monthLabel = document.getElementById('journal-calendar-month-label');
-      const grid = document.getElementById('journal-calendar-grid');
-      const listTitle = document.getElementById('journal-selected-date-title');
-      const listBox = document.getElementById('journal-date-entries-list');
-      if (!grid || !listBox) return;
-
-      const allFilterTags = ['All', ...getAllTags()];
-      if (filterBox) {
-        filterBox.innerHTML = allFilterTags.map((tag) => {
-          const active = appState.journalCalendarFilter === tag;
-          return `<button type="button" onclick="setJournalAreaFilter('${escapeJsAttr(tag)}')"
-            class="px-3 py-1 rounded-full text-xs font-bold transition ${active ? 'bg-[#2C2621] text-white' : 'bg-[#FAF6F0] border border-[#DFD2C2] text-[#4A413A]'}">
-            ${escapeHtml(tag)}
-          </button>`;
-        }).join('');
-      }
-
-      const year = appState.journalViewYear;
-      const month = appState.journalViewMonth;
-      const firstOfMonth = new Date(year, month, 1);
-      if (monthLabel) {
-        monthLabel.textContent = firstOfMonth.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-      }
-
-      const filteredLogs = appState.logs.filter((l) =>
-        appState.journalCalendarFilter === 'All' || (l.tag || 'Life') === appState.journalCalendarFilter
-      );
-      const countByDate = {};
-      filteredLogs.forEach((l) => {
-        const dk = l.dateKey || toLocalDateKey(l.timestamp);
-        countByDate[dk] = (countByDate[dk] || 0) + 1;
-      });
-
-      const startDayMon = (firstOfMonth.getDay() + 6) % 7;
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const todayKey = toLocalDateKey(new Date());
-
-      let cellsHtml = '';
-      for (let i = 0; i < startDayMon; i++) {
-        cellsHtml += `<div class="h-11"></div>`;
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dk = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const isSelected = appState.journalSelectedDateKey === dk;
-        const isToday = todayKey === dk;
-        const count = countByDate[dk] || 0;
-
-        let btnStyle = 'bg-[#FAF6F0] border border-[#EAE0D3] text-[#3D352E]';
-        if (isSelected) {
-          btnStyle = 'bg-[#D97736] text-white border border-[#B4531A] shadow-xs';
-        } else if (count > 0) {
-          btnStyle = 'bg-[#F6E4D2] border border-[#DFB995] text-[#2C2621] font-extrabold';
-        } else if (isToday) {
-          btnStyle = 'bg-white border-2 border-[#D97736] text-[#2C2621]';
-        }
-
-        cellsHtml += `
-          <button type="button" onclick="selectJournalDate('${dk}')"
-            class="h-11 rounded-2xl flex flex-col items-center justify-center text-xs font-bold transition ${btnStyle}">
-            <span>${d}</span>
-            ${count > 0 ? `<span class="w-1.5 h-1.5 rounded-full mt-0.5 ${isSelected ? 'bg-white' : 'bg-[#B4531A]'}"></span>` : ''}
-          </button>`;
-      }
-      grid.innerHTML = cellsHtml;
-
-      const selectedKey = appState.journalSelectedDateKey;
-      if (listTitle) {
-        listTitle.textContent = appState.journalCalendarFilter === 'All'
-          ? `Entries on ${selectedKey}`
-          : `${appState.journalCalendarFilter} Entries on ${selectedKey}`;
-      }
-
-      const dayEntries = filteredLogs.filter((l) => (l.dateKey || toLocalDateKey(l.timestamp)) === selectedKey);
-      if (!dayEntries.length) {
-        listBox.innerHTML = `<div class="p-4 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3] text-center space-y-2">
-          <p class="text-xs text-[#6E655F]">No entries saved for ${selectedKey}.</p>
-          <button type="button" onclick="openNewJournalFromTab()" class="px-3.5 py-1.5 rounded-full bg-[#D97736] text-white text-xs font-bold">
-            + Write an Entry
-          </button>
-        </div>`;
-        return;
-      }
-
-      listBox.innerHTML = dayEntries.map((entry) => `
-        <div class="p-4 rounded-2xl bg-[#FAF6F0] border border-[#E5D8C8] space-y-2 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-extrabold text-[#2C2621]">${escapeHtml(entry.type)}</span>
-            <span class="text-[11px] text-[#7A6F67]">${formatDisplayTime(entry.timestamp)}</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#F6E4D2] text-[#9C4A1A] text-[11px] font-bold">${escapeHtml(entry.tag || 'Life')}</span>
-          </div>
-          <p class="text-[#3D352E] leading-relaxed whitespace-pre-line">${escapeHtml(entry.summary)}</p>
-          ${entry.nextTime ? `<p class="text-[#9A4716] font-semibold">Next time: ${escapeHtml(entry.nextTime)}</p>` : ''}
-          <div class="pt-1">
-            <button type="button" onclick="openSavedEntryReflection('${escapeJsAttr(entry.id)}')"
-              class="px-3.5 py-2 rounded-xl bg-[#D97736] text-white text-xs font-bold">
-              Reflect with Gemini ✨
-            </button>
-          </div>
-        </div>`).join('');
-    }
-
-    function openSavedEntryReflection(entryId) {
-      const entry = appState.logs.find((l) => l.id === entryId);
-      if (!entry) return;
-      appState.activeSavedEntryId = entryId;
-      if (!Array.isArray(entry.chatHistory)) entry.chatHistory = [];
-
-      const card = document.getElementById('saved-entry-reflect-card');
-      const title = document.getElementById('saved-entry-reflect-title');
-      if (title) title.textContent = `${entry.type} (${entry.dateKey})`;
-      card.classList.remove('hidden');
-      renderSavedEntryMessages(entry);
-      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      if (!entry.chatHistory.length) {
-        triggerSavedEntryInitialReflection(entry);
-      }
-    }
-
-    function closeSavedEntryReflection() {
-      appState.activeSavedEntryId = null;
-      document.getElementById('saved-entry-reflect-card').classList.add('hidden');
-    }
-
-    function renderSavedEntryMessages(entry) {
-      const box = document.getElementById('saved-entry-reflect-messages');
-      if (!box) return;
-      box.innerHTML = (entry.chatHistory || []).map((m) => {
-        if (m.role === 'user') {
-          return `<div class="ml-6 p-2.5 rounded-2xl bg-[#D97736] text-white">${escapeHtml(m.text)}</div>`;
-        }
-        return `<div class="mr-4 p-2.5 rounded-2xl bg-[#FAF6F0] border border-[#E6DACB] text-[#2C2621] whitespace-pre-line">${escapeHtml(m.text)}</div>`;
-      }).join('');
-      box.scrollTop = box.scrollHeight;
     }
 
     async function triggerSavedEntryInitialReflection(entry) {
@@ -1887,7 +2147,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       inp.value = '';
 
       appState.coachChatHistory.push({ role: 'user', text: msg });
-      renderCoachMessages();
+      renderCoachMessages(true);
 
       const badge = document.getElementById('coach-api-badge');
       if (badge) badge.textContent = 'Thinking...';
@@ -1900,11 +2160,11 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       });
 
       appState.coachChatHistory.push({ role: 'model', text: reply });
-      renderCoachMessages();
+      renderCoachMessages(false);
       updateApiNoticeBanners();
     }
 
-    function renderCoachMessages() {
+    function renderCoachMessages(isThinking = false) {
       const box = document.getElementById('coach-chat-messages');
       if (!box) return;
 
@@ -1926,7 +2186,11 @@ Idea for next time: ${draft.improve || 'not specified'}`;
         </div>`;
       }).join('');
 
-      box.innerHTML = intro + thread;
+      const thinkingBubble = isThinking
+        ? `<div class="mr-4 p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#6E655F] italic">Thinking...</div>`
+        : '';
+
+      box.innerHTML = intro + thread + thinkingBubble;
       box.scrollTop = box.scrollHeight;
     }
 
@@ -1936,6 +2200,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
     }
 
     function buildCoachSystemPrompt() {
+      const userName = (appState.settings.userName || '').trim();
       const folderSummary = appState.folders
         .map((f) => `${f.name}: ${f.tasks.slice(0, 5).join(', ') || 'empty'}`)
         .join(' | ');
@@ -1944,18 +2209,19 @@ Idea for next time: ${draft.improve || 'not specified'}`;
         .map((l) => `[${l.tag}] ${l.type}: ${l.summary}`)
         .join(' ; ');
 
-      return `You are a warm, calm, neurodivergent-friendly executive-function coach inside the "Ground & Log" app.
+      return `You are a warm, calm, neurodivergent-friendly executive-function coach inside the "Ground & Log" app${userName ? ` supporting ${userName}` : ''}.
 Your job is to respond directly and specifically to whatever the user just said—never give generic filler.
 Rules:
 - Keep responses concise (3 to 6 short lines max), gentle, and low-demand.
-- If the user names a specific task (e.g., "Shower", "Email", "Study", "Tidy"), break that exact task down into 2 or 3 tiny, concrete 120-second starter steps (starting with sensory/transition prep so they don't even have to commit to the whole task yet).
+- If the user names a specific task (e.g., "Shower", "Email", "Study", "Tidy", "Eat"), break that exact task down into 2 or 3 tiny, concrete 120-second starter steps (starting with sensory/transition prep so they don't even have to commit to the whole task yet).
 - End with one low-pressure question.
 User's current Park Pile folders: ${folderSummary || 'none yet'}.
 User's recent check-ins: ${recentLogs || 'none yet'}.`;
     }
 
     function buildJournalSystemPrompt(draft) {
-      return `You are a compassionate, grounded reflection partner inside "Ground & Log".
+      const userName = (appState.settings.userName || '').trim();
+      return `You are a compassionate, grounded reflection partner inside "Ground & Log"${userName ? ` speaking with ${userName}` : ''}.
 The user just experienced a new or tough attempt and wrote:
 - Task/Event: ${draft.task || 'Not specified'}
 - Intensity: ${draft.intensity || 5}/10
@@ -1967,137 +2233,123 @@ The user just experienced a new or tough attempt and wrote:
 Respond directly to the specific details they shared. Validate the difficulty without toxic positivity, highlight what they already spotted that went well, and ask one focused, practical question to help them make next time 10% easier. Keep it under 90 words.`;
     }
 
-    async function callGeminiWithAutoDiscovery({ systemPrompt, history, userMessage, fallbackFn }) {
-      const apiKey = (appState.settings.apiKey || '').trim();
-      if (!apiKey) {
-        appState.apiConnected = false;
-        appState.lastApiError = 'No Gemini API key saved yet. Tap Setup to paste your AIza... key.';
-        updateApiNoticeBanners();
-        return fallbackFn();
-      }
-
-      const cleanTurns = [];
-      for (const turn of (history || [])) {
-        const role = turn.role === 'model' ? 'model' : 'user';
-        const text = String(turn.text || '').trim();
-        if (!text) continue;
-        if (!cleanTurns.length && role === 'model') continue;
-        if (cleanTurns.length && cleanTurns[cleanTurns.length - 1].role === role) {
-          cleanTurns[cleanTurns.length - 1].parts[0].text += `\n${text}`;
-        } else {
-          cleanTurns.push({ role, parts: [{ text }] });
-        }
-      }
-
-      if (cleanTurns.length && cleanTurns[cleanTurns.length - 1].role === 'user') {
-        cleanTurns[cleanTurns.length - 1].parts[0].text += `\n${userMessage}`;
-      } else {
-        cleanTurns.push({ role: 'user', parts: [{ text: userMessage }] });
-      }
-
-      let models = ['gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
-
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
       try {
-        const listResp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
-        if (listResp.ok) {
-          const listData = await listResp.json();
-          const discovered = (listData.models || [])
-            .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-            .map((m) => String(m.name || '').replace(/^models\//, ''))
-            .filter((name) => name.includes('flash') && !name.includes('2.0'));
-          if (discovered.length) {
-            models = Array.from(new Set([...discovered.reverse(), ...models]));
-          }
-        }
-      } catch (e) {}
-
-      let lastErrMsg = '';
-
-      for (const model of models) {
-        try {
-          const resp = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                systemInstruction: { parts: [{ text: systemPrompt }] },
-                contents: cleanTurns,
-                generationConfig: { temperature: 0.7, maxOutputTokens: 350 }
-              })
-            }
-          );
-
-          const data = await resp.json().catch(() => ({}));
-          if (!resp.ok) {
-            if (!lastErrMsg) lastErrMsg = data?.error?.message || `HTTP ${resp.status} (${model})`;
-            continue;
-          }
-
-          const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim();
-          if (text) {
-            appState.apiConnected = true;
-            appState.lastApiError = '';
-            updateApiNoticeBanners();
-            return text;
-          }
-          if (!lastErrMsg) lastErrMsg = `Empty response from ${model}`;
-        } catch (err) {
-          if (!lastErrMsg) lastErrMsg = err?.message || 'Network/CORS error calling Gemini API';
-        }
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
       }
-
-      appState.apiConnected = false;
-      appState.lastApiError = lastErrMsg || 'Could not reach Gemini API.';
-      updateApiNoticeBanners();
-      return fallbackFn();
     }
 
-    function updateApiNoticeBanners() {
-      const hasKey = Boolean((appState.settings.apiKey || '').trim());
-      const badge = document.getElementById('coach-api-badge');
-      const coachBanner = document.getElementById('coach-api-banner');
-      const coachErr = document.getElementById('coach-api-error-detail');
-      const jBanner = document.getElementById('journal-api-banner');
-      const jText = document.getElementById('journal-api-banner-text');
+    async function callGeminiWithAutoDiscovery({ systemPrompt, history, userMessage, fallbackFn }) {
+      try {
+        const apiKey = (appState.settings.apiKey || '').trim();
+        if (!apiKey) {
+          appState.apiConnected = false;
+          appState.lastApiError = 'No Gemini API key saved yet. Tap Setup to paste your AIza... key.';
+          updateApiNoticeBanners();
+          return fallbackFn();
+        }
 
-      if (appState.apiConnected) {
-        if (badge) {
-          badge.textContent = 'Gemini Live ✓';
-          badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#E5F0EC] text-[#2F6353]';
+        const cleanTurns = [];
+        for (const turn of (history || [])) {
+          const role = turn.role === 'model' ? 'model' : 'user';
+          const text = String(turn.text || '').trim();
+          if (!text) continue;
+          if (!cleanTurns.length && role === 'model') continue;
+          if (cleanTurns.length && cleanTurns[cleanTurns.length - 1].role === role) {
+            cleanTurns[cleanTurns.length - 1].parts[0].text += `\n${text}`;
+          } else {
+            cleanTurns.push({ role, parts: [{ text }] });
+          }
         }
-        coachBanner?.classList.add('hidden');
-        jBanner?.classList.add('hidden');
-      } else if (!hasKey) {
-        if (badge) {
-          badge.textContent = 'Offline Mode';
-          badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FBEAD8] text-[#9C4A1A]';
+
+        if (cleanTurns.length && cleanTurns[cleanTurns.length - 1].role === 'user') {
+          cleanTurns[cleanTurns.length - 1].parts[0].text += `\n${userMessage}`;
+        } else {
+          cleanTurns.push({ role: 'user', parts: [{ text: userMessage }] });
         }
-        coachBanner?.classList.remove('hidden');
-        if (coachErr) coachErr.textContent = 'No Gemini API key added yet. Tap Setup to paste your free AIza... key.';
-        jBanner?.classList.remove('hidden');
-        if (jText) jText.textContent = 'Offline reflection mode (add a Gemini API key in Setup for full AI replies).';
-      } else if (appState.lastApiError) {
-        if (badge) {
-          badge.textContent = 'API Issue';
-          badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FBE5E5] text-[#8E3535]';
+
+        let models = ['gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+
+        try {
+          const listResp = await fetchWithTimeout(
+            `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+            {},
+            5000
+          );
+          if (listResp.ok) {
+            const listData = await listResp.json();
+            const discovered = (listData.models || [])
+              .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+              .map((m) => String(m.name || '').replace(/^models\//, ''))
+              .filter((name) => name.includes('flash') && !name.includes('2.0'));
+            if (discovered.length) {
+              models = Array.from(new Set([...discovered.reverse(), ...models]));
+            }
+          }
+        } catch (e) {}
+
+        let lastErrMsg = '';
+
+        for (const model of models.slice(0, 4)) {
+          try {
+            const resp = await fetchWithTimeout(
+              `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+              {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: systemPrompt }] },
+                  contents: cleanTurns,
+                  generationConfig: { temperature: 0.7, maxOutputTokens: 350 }
+                })
+              },
+              8000
+            );
+
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) {
+              if (!lastErrMsg) lastErrMsg = data?.error?.message || `HTTP ${resp.status} (${model})`;
+              continue;
+            }
+
+            const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim();
+            if (text) {
+              appState.apiConnected = true;
+              appState.lastApiError = '';
+              updateApiNoticeBanners();
+              return text;
+            }
+            if (!lastErrMsg) lastErrMsg = `Empty response from ${model}`;
+          } catch (err) {
+            if (!lastErrMsg) {
+              lastErrMsg = err?.name === 'AbortError'
+                ? `Timed out waiting for ${model}`
+                : (err?.message || 'Network error calling Gemini API');
+            }
+          }
         }
-        coachBanner?.classList.remove('hidden');
-        if (coachErr) coachErr.textContent = appState.lastApiError;
-        jBanner?.classList.remove('hidden');
-        if (jText) jText.textContent = `Gemini offline (${appState.lastApiError.slice(0, 65)}...)`;
-      } else {
-        if (badge) {
-          badge.textContent = 'Key Saved';
-          badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#E8F0F8] text-[#2F5377]';
-        }
-        coachBanner?.classList.add('hidden');
-        jBanner?.classList.add('hidden');
+
+        appState.apiConnected = false;
+        appState.lastApiError = lastErrMsg || 'Could not reach Gemini API.';
+        updateApiNoticeBanners();
+        return fallbackFn();
+      } catch (outerErr) {
+        appState.apiConnected = false;
+        appState.lastApiError = outerErr?.message || 'Unexpected error calling Gemini.';
+        updateApiNoticeBanners();
+        return fallbackFn();
       }
     }
 
     function buildOfflineCoachReply(userMsg) {
       const lower = userMsg.toLowerCase();
+      if (lower.includes('eat') || lower.includes('food') || lower.includes('hungry') || lower.includes('kitchen') || lower.includes('breakfast') || lower.includes('lunch') || lower.includes('dinner')) {
+        return `When getting up to eat feels too heavy, skip cooking completely for the next 120 seconds:\n1. Stand up and walk to the kitchen just to grab one zero-prep item (a banana, crackers, yoghurt, or a glass of juice).\n2. Sit right back down—eating anything small breaks the energy wall.\n\nWould grabbing one zero-prep snack feel doable right now?`;
+      }
       if (lower.includes('shower') || lower.includes('bath') || lower.includes('wash')) {
         return `Transitions like getting into the shower take real sensory energy. Let's make the first 120 seconds tiny:\n1. Put a clean towel and comfy clothes on the radiator or bed.\n2. Turn the water on so the bathroom warms up—you don't even have to step in yet.\n\nWant to load step 1 into your 120s timer?`;
       }
@@ -2230,8 +2482,20 @@ Respond directly to the specific details they shared. Validate the difficulty wi
     function copySummaryForSupport() {
       const lines = appState.logs.slice(0, 15).map((l) => `• ${l.dateKey} [${l.tag}] ${l.type}: ${l.summary}`);
       const text = `Ground & Log Summary\n\n` + (lines.join('\n') || 'No entries logged yet.');
-      navigator.clipboard?.writeText(text);
-      alert('Summary copied to clipboard!');
+      const tempTa = document.createElement('textarea');
+      tempTa.value = text;
+      tempTa.setAttribute('readonly', '');
+      tempTa.style.position = 'fixed';
+      tempTa.style.opacity = '0';
+      document.body.appendChild(tempTa);
+      tempTa.select();
+      try {
+        document.execCommand('copy');
+        showGentleToast('Summary copied to clipboard!');
+      } catch (e) {
+        showGentleToast('Could not copy automatically — try Export CSV instead.');
+      }
+      tempTa.remove();
     }
 
     function downloadJSONBackup() {
@@ -2264,12 +2528,13 @@ Respond directly to the specific details they shared. Validate the difficulty wi
           await dbSet(STORAGE_KEYS.SETTINGS, appState.settings);
 
           applySettingsToUI();
+          renderHomeView();
           renderAllTagBars();
           populateFolderDropdowns();
           renderPatternsView();
-          alert('Backup restored!');
+          showGentleToast('Backup restored!');
         } catch (e) {
-          alert('Could not read that JSON backup file.');
+          showGentleToast('Could not read that JSON backup file.');
         }
       };
       reader.readAsText(file);
@@ -2287,6 +2552,7 @@ Respond directly to the specific details they shared. Validate the difficulty wi
     }
 
     function openSettingsModal() {
+      document.getElementById('cfg-user-name').value = appState.settings.userName || '';
       document.getElementById('cfg-api-key').value = appState.settings.apiKey || '';
       document.getElementById('cfg-emergency-contact').value = appState.settings.emergencyContact || '';
       document.getElementById('cfg-support-contact').value = appState.settings.supportContact || '';
@@ -2333,6 +2599,7 @@ Respond directly to the specific details they shared. Validate the difficulty wi
     }
 
     async function saveSettingsModal() {
+      appState.settings.userName = document.getElementById('cfg-user-name').value.trim();
       appState.settings.apiKey = document.getElementById('cfg-api-key').value.trim();
       appState.settings.emergencyContact = document.getElementById('cfg-emergency-contact').value.trim();
       appState.settings.supportContact = document.getElementById('cfg-support-contact').value.trim();
@@ -2340,6 +2607,7 @@ Respond directly to the specific details they shared. Validate the difficulty wi
 
       await dbSet(STORAGE_KEYS.SETTINGS, appState.settings);
       applySettingsToUI();
+      renderHomeView();
       updateApiNoticeBanners();
       closeSettingsModal();
     }
@@ -2390,6 +2658,7 @@ Respond directly to the specific details they shared. Validate the difficulty wi
     (async function initApp() {
       await loadAllAppData();
       applySettingsToUI();
+      renderHomeView();
       renderAllTagBars();
       populateFolderDropdowns();
       updateApiNoticeBanners();
@@ -2398,4 +2667,3 @@ Respond directly to the specific details they shared. Validate the difficulty wi
   </script>
 </body>
 </html>
-```
