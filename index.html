@@ -2244,35 +2244,7 @@ Respond directly to the specific details they shared. Validate the difficulty wi
     }
 
     async function callGeminiWithAutoDiscovery({ systemPrompt, history, userMessage, fallbackFn }) {
-      try {
-        const apiKey = (appState.settings.apiKey || '').trim();
-        if (!apiKey) {
-          appState.apiConnected = false;
-          appState.lastApiError = 'No Gemini API key saved yet. Tap Setup to paste your AIza... key.';
-          updateApiNoticeBanners();
-          return fallbackFn();
-        }
-
-        const cleanTurns = [];
-        for (const turn of (history || [])) {
-          const role = turn.role === 'model' ? 'model' : 'user';
-          const text = String(turn.text || '').trim();
-          if (!text) continue;
-          if (!cleanTurns.length && role === 'model') continue;
-          if (cleanTurns.length && cleanTurns[cleanTurns.length - 1].role === role) {
-            cleanTurns[cleanTurns.length - 1].parts[0].text += `\n${text}`;
-          } else {
-            cleanTurns.push({ role, parts: [{ text }] });
-          }
-        }
-
-        if (cleanTurns.length && cleanTurns[cleanTurns.length - 1].role === 'user') {
-          cleanTurns[cleanTurns.length - 1].parts[0].text += `\n${userMessage}`;
-        } else {
-          cleanTurns.push({ role: 'user', parts: [{ text: userMessage }] });
-        }
-
-        let models = ['gemini-3.8-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+        let models = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
 
         try {
           const listResp = await fetchWithTimeout(
@@ -2285,7 +2257,14 @@ Respond directly to the specific details they shared. Validate the difficulty wi
             const discovered = (listData.models || [])
               .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
               .map((m) => String(m.name || '').replace(/^models\//, ''))
-              .filter((name) => name.includes('flash') && !name.includes('2.0'));
+              .filter((name) =>
+                name.startsWith('gemini-') &&
+                name.includes('flash') &&
+                !name.includes('2.0') &&
+                !name.includes('image') &&
+                !name.includes('audio') &&
+                !name.includes('tts')
+              );
             if (discovered.length) {
               models = Array.from(new Set([...discovered.reverse(), ...models]));
             }
@@ -2296,7 +2275,7 @@ Respond directly to the specific details they shared. Validate the difficulty wi
 
         for (const model of models.slice(0, 4)) {
           try {
-            const resp = await fetchWithTimeout(
+            let resp = await fetchWithTimeout(
               `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
               {
                 method: 'POST',
@@ -2310,7 +2289,29 @@ Respond directly to the specific details they shared. Validate the difficulty wi
               8000
             );
 
-            const data = await resp.json().catch(() => ({}));
+            let data = await resp.json().catch(() => ({}));
+
+            // Fallback for models that do not support systemInstruction / developer instruction
+            if (!resp.ok && /developer instruction|system.?instruction/i.test(data?.error?.message || '')) {
+              const mergedTurns = JSON.parse(JSON.stringify(cleanTurns));
+              if (mergedTurns.length && mergedTurns[0].role === 'user') {
+                mergedTurns[0].parts[0].text = `${systemPrompt}\n\n---\n${mergedTurns[0].parts[0].text}`;
+              }
+              resp = await fetchWithTimeout(
+                `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+                {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    contents: mergedTurns,
+                    generationConfig: { temperature: 0.7, maxOutputTokens: 350 }
+                  })
+                },
+                8000
+              );
+              data = await resp.json().catch(() => ({}));
+            }
+
             if (!resp.ok) {
               if (!lastErrMsg) lastErrMsg = data?.error?.message || `HTTP ${resp.status} (${model})`;
               continue;
