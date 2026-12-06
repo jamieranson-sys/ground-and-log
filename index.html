@@ -2244,6 +2244,34 @@ Respond directly to the specific details they shared. Validate the difficulty wi
     }
 
     async function callGeminiWithAutoDiscovery({ systemPrompt, history, userMessage, fallbackFn }) {
+      try {
+        const apiKey = (appState.settings.apiKey || '').trim();
+        if (!apiKey) {
+          appState.apiConnected = false;
+          appState.lastApiError = 'No Gemini API key saved yet. Tap Setup to paste your AIza... key.';
+          updateApiNoticeBanners();
+          return fallbackFn();
+        }
+
+        const cleanTurns = [];
+        for (const turn of (history || [])) {
+          const role = turn.role === 'model' ? 'model' : 'user';
+          const text = String(turn.text || '').trim();
+          if (!text) continue;
+          if (!cleanTurns.length && role === 'model') continue;
+          if (cleanTurns.length && cleanTurns[cleanTurns.length - 1].role === role) {
+            cleanTurns[cleanTurns.length - 1].parts[0].text += `\n${text}`;
+          } else {
+            cleanTurns.push({ role, parts: [{ text }] });
+          }
+        }
+
+        if (cleanTurns.length && cleanTurns[cleanTurns.length - 1].role === 'user') {
+          cleanTurns[cleanTurns.length - 1].parts[0].text += `\n${userMessage}`;
+        } else {
+          cleanTurns.push({ role: 'user', parts: [{ text: userMessage }] });
+        }
+
         let models = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
 
         try {
