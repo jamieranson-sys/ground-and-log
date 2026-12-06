@@ -528,7 +528,7 @@
         </div>
 
         <div class="p-3.5 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3] space-y-2.5">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-[#6E655F]">Park a new item</p>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#6E655F]">Park a single item</p>
           <select id="pile-target-folder"
             class="w-full min-w-0 max-w-full truncate px-3 py-2 rounded-xl bg-white border border-[#DFD2C2] text-xs font-semibold">
           </select>
@@ -541,6 +541,23 @@
               Park
             </button>
           </div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#F4F7FA] border border-[#D8E2EC] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#3B5570]">Quick Dump (One Per Line)</p>
+            <span class="text-[11px] text-[#63778C]">Brain dump anytime</span>
+          </div>
+          <textarea id="pile-quick-dump-textarea" rows="3"
+            placeholder="Dump multiple messy thoughts or tasks here (one per line)..."
+            class="w-full p-3 rounded-xl bg-white border border-[#CFDCE8] text-xs focus:outline-none focus:border-[#4A607A]"></textarea>
+          <select id="pile-dump-folder-select"
+            class="w-full min-w-0 max-w-full truncate px-3 py-2 rounded-xl bg-white border border-[#CFDCE8] text-xs font-semibold text-[#2C2621]">
+          </select>
+          <button type="button" onclick="dumpLinesFromParkPile()"
+            class="w-full py-2.5 rounded-xl bg-[#3B5570] text-white text-xs font-bold active:scale-[0.99] transition">
+            Dump All Lines to Folder
+          </button>
         </div>
 
         <div id="pile-folders-container" class="space-y-3"></div>
@@ -1175,7 +1192,7 @@
         `<option value="${escapeHtml(f.id)}">Folder: ${escapeHtml(f.name)} (${f.tasks.length})</option>`
       ).join('');
 
-      ['quick-dump-folder-select', 'step3-folder-select', 'pile-target-folder'].forEach((id) => {
+      ['quick-dump-folder-select', 'step3-folder-select', 'pile-target-folder', 'pile-dump-folder-select'].forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
           const prev = el.value;
@@ -1537,196 +1554,19 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       }
     }
 
-    async function removePileTask(folderId, idx) {
-      const folder = appState.folders.find((f) => f.id === folderId);
-      if (!folder) return;
-      folder.tasks.splice(idx, 1);
-      await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
-      populateFolderDropdowns();
-      renderParkPileView();
-    }
+    async function dumpLinesFromParkPile() {
+      const ta = document.getElementById('pile-quick-dump-textarea');
+      const folderId = document.getElementById('pile-dump-folder-select')?.value;
+      const lines = (ta?.value || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      if (!lines.length) return;
 
-    async function deletePileFolder(folderId) {
-      if (appState.folders.length <= 1) {
-        alert('Keep at least one folder in your Park Pile.');
-        return;
-      }
-      appState.folders = appState.folders.filter((f) => f.id !== folderId);
-      await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
-      populateFolderDropdowns();
-      renderParkPileView();
-    }
-
-    function sendPileTaskTo120s(taskText) {
-      switchTab('reset');
-      chooseStateBranch('brain_overload');
-      document.getElementById('step3-focus-input').value = taskText;
-    }
-
-    function renderParkPileView() {
-      populateFolderDropdowns();
-      const container = document.getElementById('pile-folders-container');
-      if (!container) return;
-
-      container.innerHTML = appState.folders.map((folder) => {
-        const itemsHtml = folder.tasks.length
-          ? folder.tasks.map((t, idx) => `
-              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-[#E6DACB] text-xs">
-                <span class="flex-1 min-w-0 break-words">${escapeHtml(t)}</span>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" onclick="sendPileTaskTo120s('${escapeJsAttr(t)}')"
-                    class="px-2.5 py-1 rounded-lg bg-[#FBEAD8] text-[#B4531A] font-bold text-[11px]">
-                    120s
-                  </button>
-                  <button type="button" onclick="removePileTask('${folder.id}', ${idx})"
-                    class="px-2 py-1 rounded-lg bg-[#EFE6DA] text-[#5C534C] font-bold text-[11px]">
-                    ✓
-                  </button>
-                </div>
-              </div>`).join('')
-          : `<p class="text-xs text-[#8A7E75] italic">No parked items in this folder yet.</p>`;
-
-        return `
-          <div class="rounded-2xl bg-[#FAF6F0] border border-[#E6DACB] p-4 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold text-[#2C2621]">📁 ${escapeHtml(folder.name)} (${folder.tasks.length})</h3>
-              <button type="button" onclick="deletePileFolder('${folder.id}')" class="text-[11px] text-[#8E3535] underline">Remove folder</button>
-            </div>
-            <div class="space-y-1.5">${itemsHtml}</div>
-          </div>`;
-      }).join('');
-    }
-
-    function changeJournalMonth(delta) {
-      appState.journalViewMonth += delta;
-      if (appState.journalViewMonth < 0) {
-        appState.journalViewMonth = 11;
-        appState.journalViewYear--;
-      } else if (appState.journalViewMonth > 11) {
-        appState.journalViewMonth = 0;
-        appState.journalViewYear++;
-      }
-      renderJournalCalendarView();
-    }
-
-    function selectJournalDate(dateKey) {
-      appState.journalSelectedDateKey = dateKey;
-      renderJournalCalendarView();
-    }
-
-    function setJournalAreaFilter(tag) {
-      appState.journalCalendarFilter = tag;
-      renderJournalCalendarView();
-    }
-
-    function openNewJournalFromTab() {
-      switchTab('reset');
-      chooseStateBranch('tough_attempt');
-      clearAttemptJournalForm();
-    }
-
-    function renderJournalCalendarView() {
-      const filtersEl = document.getElementById('journal-calendar-filters');
-      const monthLabelEl = document.getElementById('journal-calendar-month-label');
-      const gridEl = document.getElementById('journal-calendar-grid');
-      const dateTitleEl = document.getElementById('journal-selected-date-title');
-      const listEl = document.getElementById('journal-date-entries-list');
-      if (!gridEl || !monthLabelEl) return;
-
-      const allFilterTags = ['All', ...getAllTags()];
-      if (filtersEl) {
-        filtersEl.innerHTML = allFilterTags.map((tag) => {
-          const active = appState.journalCalendarFilter === tag;
-          return `<button type="button" onclick="setJournalAreaFilter('${escapeJsAttr(tag)}')"
-            class="px-3 py-1 rounded-full text-xs font-bold ${active ? 'bg-[#2C2621] text-white' : 'bg-[#FAF6F0] border border-[#DFD2C2] text-[#4A413A]'}">
-            ${escapeHtml(tag)}
-          </button>`;
-        }).join('');
-      }
-
-      const year = appState.journalViewYear;
-      const month = appState.journalViewMonth;
-      const monthDate = new Date(year, month, 1);
-      monthLabelEl.textContent = monthDate.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-
-      const filteredLogs = appState.logs.filter((l) =>
-        appState.journalCalendarFilter === 'All' || l.tag === appState.journalCalendarFilter
-      );
-      const datesWithEntries = new Set(filteredLogs.map((l) => l.dateKey || toLocalDateKey(l.timestamp)));
-
-      const firstDayOffset = (monthDate.getDay() + 6) % 7;
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-      let cellsHtml = '';
-      for (let i = 0; i < firstDayOffset; i++) {
-        cellsHtml += `<div class="h-10"></div>`;
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const isSelected = key === appState.journalSelectedDateKey;
-        const hasEntry = datesWithEntries.has(key);
-
-        let cls = 'h-10 rounded-xl flex flex-col items-center justify-center text-xs font-bold transition ';
-        if (isSelected) {
-          cls += 'bg-[#D97736] text-white shadow-xs';
-        } else if (hasEntry) {
-          cls += 'bg-[#FBEAD8] text-[#9C4A1A] border border-[#E5C19E]';
-        } else {
-          cls += 'bg-[#FAF6F0] text-[#4A413A]';
-        }
-
-        cellsHtml += `
-          <button type="button" onclick="selectJournalDate('${key}')" class="${cls}">
-            <span>${d}</span>
-            ${hasEntry ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-[#D97736]'} mt-0.5"></span>` : ''}
-          </button>`;
-      }
-      gridEl.innerHTML = cellsHtml;
-
-      const selectedKey = appState.journalSelectedDateKey;
-      if (dateTitleEl) dateTitleEl.textContent = `All Entries on ${selectedKey}`;
-
-      const dayEntries = filteredLogs.filter((l) => (l.dateKey || toLocalDateKey(l.timestamp)) === selectedKey);
-      if (!dayEntries.length) {
-        listEl.innerHTML = `<p class="text-xs text-[#7A6F67] py-2">No entries logged on ${selectedKey} for this filter.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = dayEntries.map((entry) => `
-        <div class="rounded-2xl bg-[#FAF6F0] border border-[#E6DACB] p-4 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[#2C2621]">${escapeHtml(entry.type)}</span>
-            <span class="text-[11px] text-[#7A6F67]">${formatDisplayTime(entry.timestamp)}</span>
-          </div>
-          <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#FBEAD8] text-[#9C4A1A] text-[11px] font-bold">${escapeHtml(entry.tag || 'Life')}</span>
-          </div>
-          <p class="text-xs text-[#3D352E] leading-relaxed whitespace-pre-line">${escapeHtml(entry.summary)}</p>
-          ${entry.nextTime ? `<p class="text-xs font-bold text-[#B4531A]">Next time: ${escapeHtml(entry.nextTime)}</p>` : ''}
-          <div class="pt-1">
-            <button type="button" onclick="openSavedEntryReflection('${entry.id}')"
-              class="px-3 py-1.5 rounded-xl bg-[#D97736] text-white text-xs font-bold">
-              Reflect with Gemini ✨
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function openSavedEntryReflection(entryId) {
-      const entry = appState.logs.find((l) => l.id === entryId);
-      if (!entry) return;
-      appState.activeSavedEntryId = entryId;
-      if (!Array.isArray(entry.chatHistory)) entry.chatHistory = [];
-
-      document.getElementById('saved-entry-reflect-title').textContent = `${entry.type} (${entry.dateKey || ''})`;
-      document.getElementById('saved-entry-reflect-card').classList.remove('hidden');
-      renderSavedEntryMessages(entry);
-      document.getElementById('saved-entry-reflect-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-      if (!entry.chatHistory.length) {
-        triggerSavedEntryInitialReflection(entry);
+      const folder = appState.folders.find((f) => f.id === folderId) || appState.folders[0];
+      if (folder) {
+        folder.tasks.push(...lines);
+        await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
+        ta.value = '';
+        populateFolderDropdowns();
+        renderParkPileView();
       }
     }
 
