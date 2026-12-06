@@ -645,17 +645,26 @@
             <h2 class="text-xl font-bold text-charcoal">Gentle AI Coach</h2>
             <p class="text-xs text-tabby mt-0.5">Low-demand help breaking one task into a tiny 120s step.</p>
           </div>
-          <button onclick="resetCoachChat()" class="px-3 py-1.5 rounded-xl bg-oat border border-sand text-xs font-semibold text-tabby hover:bg-sand/50">
-            New Chat
-          </button>
+          <div class="flex items-center gap-1.5">
+            <span id="coach-connection-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-oat text-tabby">Checking AI…</span>
+            <button onclick="resetCoachChat()" class="px-3 py-1.5 rounded-xl bg-oat border border-sand text-xs font-semibold text-tabby hover:bg-sand/50">
+              New Chat
+            </button>
+          </div>
+        </div>
+
+        <div id="coach-api-error-banner" class="hidden bg-roseSoft/80 border border-rose-200 rounded-2xl p-3 text-xs text-roseText space-y-1.5">
+          <p class="font-semibold">Gemini API couldn't connect — using offline helper:</p>
+          <p id="coach-api-error-detail" class="text-[11px] break-words"></p>
+          <button onclick="openSetupModal()" class="px-2.5 py-1 rounded-lg bg-charcoal text-white text-[11px] font-semibold">Check API Key in Setup</button>
         </div>
 
         <div class="flex flex-wrap gap-1.5">
-          <button onclick="sendQuickCoachPrompt('I have too many things to do and feel frozen. Give me one tiny 120s step.')" class="px-3 py-1.5 rounded-full bg-cream border border-sand text-xs font-medium text-charcoal hover:border-ginger">
-            Help me pick 1 step
+          <button onclick="sendQuickCoachPrompt('Look at my Park Pile and pick one gentle 120s starter step for me.')" class="px-3 py-1.5 rounded-full bg-cream border border-sand text-xs font-medium text-charcoal hover:border-ginger">
+            Pick 1 from my Park Pile
           </button>
-          <button onclick="sendQuickCoachPrompt('I feel embarrassed about a mistake today. Help me reframe it kindly.')" class="px-3 py-1.5 rounded-full bg-cream border border-sand text-xs font-medium text-charcoal hover:border-ginger">
-            Reframe a mistake
+          <button onclick="sendQuickCoachPrompt('I am struggling to get in the shower. Break it into tiny zero-pressure steps.')" class="px-3 py-1.5 rounded-full bg-cream border border-sand text-xs font-medium text-charcoal hover:border-ginger">
+            Break down a hard task
           </button>
           <button onclick="sendQuickCoachPrompt('My energy is really low today. What is the bare minimum that counts?')" class="px-3 py-1.5 rounded-full bg-cream border border-sand text-xs font-medium text-charcoal hover:border-ginger">
             Low-energy bare minimum
@@ -795,7 +804,13 @@
       <div class="space-y-3 text-xs">
         <div>
           <label class="block font-semibold text-charcoal mb-1">Gemini API Key (stored locally in browser)</label>
-          <input id="cfg-gemini-key" type="password" placeholder="AIza..." class="w-full px-3 py-2.5 rounded-xl bg-cream border border-sand text-xs focus:outline-none focus:border-ginger" />
+          <div class="flex gap-2">
+            <input id="cfg-gemini-key" type="password" placeholder="AIza..." class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-cream border border-sand text-xs focus:outline-none focus:border-ginger" />
+            <button type="button" onclick="testGeminiKeyInSetup()" class="px-3 py-2.5 rounded-xl bg-calmBlueSoft text-calmBlue font-semibold shrink-0 hover:bg-calmBlue/15">
+              Test Key
+            </button>
+          </div>
+          <p id="cfg-key-test-status" class="text-[11px] text-tabby mt-1"></p>
         </div>
 
         <div>
@@ -868,6 +883,7 @@
     let currentAttemptChatHistory = [];
     let activeSavedEntryId = null;
     let lastSavedAttemptEntryId = null;
+    let lastGeminiError = '';
 
     // 90s & 120s Timers
     let timer90Remaining = 90;
@@ -989,7 +1005,8 @@
     }
 
     function getAllTags() {
-      return Array.from(new Set([...DEFAULT_TAGS, ...state.tags]));
+      const fromLogs = state.logs.flatMap((l) => Array.isArray(l.tags) ? l.tags : []);
+      return Array.from(new Set([...DEFAULT_TAGS, ...state.tags, ...fromLogs]));
     }
 
     function hasGeminiKey() {
@@ -1002,6 +1019,135 @@
       const b2 = document.getElementById('saved-entry-api-notice');
       if (b1) b1.classList.toggle('hidden', !missing);
       if (b2) b2.classList.toggle('hidden', !missing);
+
+      const coachBadge = document.getElementById('coach-connection-badge');
+      const coachErrBanner = document.getElementById('coach-api-error-banner');
+      const coachErrDetail = document.getElementById('coach-api-error-detail');
+
+      if (coachBadge) {
+        if (missing) {
+          coachBadge.textContent = 'Offline Mode (No Key)';
+          coachBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-gingerSoft text-gingerDark';
+        } else if (lastGeminiError) {
+          coachBadge.textContent = 'API Issue';
+          coachBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-roseSoft text-roseText';
+        } else {
+          coachBadge.textContent = '✨ Gemini Connected';
+          coachBadge.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sageSoft text-sage';
+        }
+      }
+
+      if (coachErrBanner && coachErrDetail) {
+        if (!missing && lastGeminiError) {
+          coachErrBanner.classList.remove('hidden');
+          coachErrDetail.textContent = lastGeminiError;
+        } else {
+          coachErrBanner.classList.add('hidden');
+        }
+      }
+    }
+
+    async function callGeminiAPI(systemInstruction, conversationTurns, userMessage) {
+      const apiKey = (state.settings.geminiKey || '').trim();
+      if (!apiKey) {
+        lastGeminiError = 'No Gemini API key saved in Setup.';
+        return null;
+      }
+
+      const cleanTurns = [];
+      for (const m of conversationTurns.slice(-10)) {
+        const role = m.role === 'user' ? 'user' : 'model';
+        if (!cleanTurns.length && role === 'model') continue;
+        if (cleanTurns.length && cleanTurns[cleanTurns.length - 1].role === role) {
+          cleanTurns[cleanTurns.length - 1].parts[0].text += `\n${m.text}`;
+        } else {
+          cleanTurns.push({ role, parts: [{ text: String(m.text || '') }] });
+        }
+      }
+
+      if (!cleanTurns.length || cleanTurns[cleanTurns.length - 1].role !== 'user') {
+        cleanTurns.push({ role: 'user', parts: [{ text: String(userMessage || '') }] });
+      } else if (cleanTurns[cleanTurns.length - 1].parts[0].text !== String(userMessage || '')) {
+        cleanTurns[cleanTurns.length - 1].parts[0].text += `\n${userMessage}`;
+      }
+
+      const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+      let lastErrMsg = '';
+
+      for (const model of models) {
+        try {
+          const resp = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: {
+                  parts: [{ text: systemInstruction }]
+                },
+                contents: cleanTurns,
+                generationConfig: {
+                  temperature: 0.7,
+                  maxOutputTokens: 450
+                }
+              })
+            }
+          );
+
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            lastErrMsg = data?.error?.message || `HTTP ${resp.status} (${model})`;
+            continue;
+          }
+
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (text) {
+            lastGeminiError = '';
+            updateApiNoticeBanners();
+            return text;
+          }
+          lastErrMsg = `Empty response from ${model}`;
+        } catch (err) {
+          lastErrMsg = err?.message || 'Network/CORS error calling Gemini API';
+        }
+      }
+
+      lastGeminiError = lastErrMsg || 'Could not reach Gemini API.';
+      updateApiNoticeBanners();
+      return null;
+    }
+
+    async function testGeminiKeyInSetup() {
+      const keyInp = document.getElementById('cfg-gemini-key');
+      const statusEl = document.getElementById('cfg-key-test-status');
+      if (!keyInp || !statusEl) return;
+
+      const tempKey = keyInp.value.trim();
+      if (!tempKey) {
+        statusEl.textContent = 'Paste an AIza... API key first.';
+        statusEl.className = 'text-[11px] text-roseText mt-1';
+        return;
+      }
+
+      statusEl.textContent = 'Testing connection to Gemini…';
+      statusEl.className = 'text-[11px] text-tabby mt-1';
+
+      const prevKey = state.settings.geminiKey;
+      state.settings.geminiKey = tempKey;
+      const reply = await callGeminiAPI(
+        'Reply with exactly: Connected!',
+        [],
+        'Hello'
+      );
+
+      if (reply) {
+        statusEl.textContent = '✓ Connected! Gemini is working.';
+        statusEl.className = 'text-[11px] text-sage font-semibold mt-1';
+      } else {
+        state.settings.geminiKey = prevKey;
+        statusEl.textContent = `✕ Failed: ${lastGeminiError}`;
+        statusEl.className = 'text-[11px] text-roseText mt-1';
+      }
     }
 
     // =========================================================================
@@ -1760,50 +1906,25 @@
     }
 
     async function fetchGeminiOrConversationalFallback(userText, contextInfo, history, turnCount) {
-      const apiKey = (state.settings.geminiKey || '').trim();
-      if (apiKey) {
-        try {
-          const systemPrompt =
-            'You are a warm, neurodivergent-affirming reflection coach for a young adult with ADHD and anxiety. ' +
-            'Keep replies concise (2 short paragraphs max), compassionate, non-judgmental, and practical. ' +
-            'Validate effort, never shame, and ask one gentle follow-up question.';
+      const systemPrompt =
+        'You are a warm, neurodivergent-affirming reflection coach for a young adult with ADHD and anxiety. ' +
+        'Respond directly to the exact details of their entry and latest message—never give generic filler. ' +
+        'Keep replies concise (2 short paragraphs max), compassionate, non-judgmental, and practical. ' +
+        'Validate effort, never shame, and ask one gentle, specific follow-up question.';
 
-          const contextSummary =
-            `Entry context — Event: ${contextInfo.event || 'N/A'}; Feeling: ${contextInfo.feeling || 5}/10; ` +
-            `What felt wrong: ${contextInfo.wrong || 'N/A'}; What went well: ${contextInfo.well || 'N/A'}; ` +
-            `Work on: ${contextInfo.workOn || 'N/A'}; Next time: ${contextInfo.improve || 'N/A'}.`;
+      const contextSummary =
+        `Journal entry context — Event: ${contextInfo.event || 'N/A'}; Feeling: ${contextInfo.feeling || 5}/10; ` +
+        `What felt wrong: ${contextInfo.wrong || 'N/A'}; What went well: ${contextInfo.well || 'N/A'}; ` +
+        `Work on: ${contextInfo.workOn || 'N/A'}; Next time: ${contextInfo.improve || 'N/A'}.`;
 
-          const contents = [
-            { role: 'user', parts: [{ text: `${systemPrompt}\n\n${contextSummary}` }] },
-            ...history.slice(-8).map((m) => ({
-              role: m.role === 'user' ? 'user' : 'model',
-              parts: [{ text: m.text }]
-            }))
-          ];
+      const aiText = await callGeminiAPI(
+        `${systemPrompt}\n\n${contextSummary}`,
+        history,
+        userText
+      );
 
-          if (!history.length || history[history.length - 1].text !== userText) {
-            contents.push({ role: 'user', parts: [{ text: userText }] });
-          }
-
-          const resp = await fetch(
-            `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-            {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ contents })
-            }
-          );
-
-          if (resp.ok) {
-            const data = await resp.json();
-            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-            if (text) {
-              return { text, suggestedNextTime: '' };
-            }
-          }
-        } catch (err) {
-          // Fall through gracefully to conversational fallback
-        }
+      if (aiText) {
+        return { text: aiText, suggestedNextTime: '' };
       }
 
       return buildContextualReflectionFallback(userText, contextInfo, turnCount);
@@ -1868,11 +1989,16 @@
     }
 
     // =========================================================================
-    // JOURNAL CALENDAR & SAVED ENTRY REFLECTION
+    // JOURNAL & CALENDAR VIEW (MONTHLY GRID, DATE ENTRIES & SAVED REFLECTION)
     // =========================================================================
-    function openNewJournalFromTab() {
-      switchTab('reset');
-      selectStateBranch('New or Tough Attempt');
+    function getFilteredLogsForJournal() {
+      if (currentJournalAreaFilter === 'All') return state.logs;
+      return state.logs.filter((l) => Array.isArray(l.tags) && l.tags.includes(currentJournalAreaFilter));
+    }
+
+    function setJournalAreaFilter(tag) {
+      currentJournalAreaFilter = tag;
+      renderJournalCalendarView();
     }
 
     function changeJournalMonth(delta) {
@@ -1884,29 +2010,35 @@
       renderJournalCalendarView();
     }
 
-    function setJournalAreaFilter(tag) {
-      currentJournalAreaFilter = tag;
-      renderJournalCalendarView();
-    }
-
     function selectJournalDate(dateKey) {
       selectedJournalDateKey = dateKey;
       renderJournalCalendarView();
     }
 
+    function openNewJournalFromTab() {
+      switchTab('reset');
+      selectStateBranch('New or Tough Attempt');
+      clearAttemptJournalForm();
+    }
+
     function renderJournalCalendarView() {
-      const filterEl = document.getElementById('journal-calendar-area-filters');
-      if (filterEl) {
+      // 1. Area Filter Pills
+      const filterBar = document.getElementById('journal-calendar-area-filters');
+      if (filterBar) {
         const filters = ['All', ...getAllTags()];
-        filterEl.innerHTML = filters.map((t) => {
-          const active = currentJournalAreaFilter === t;
+        filterBar.innerHTML = filters.map((f) => {
+          const active = currentJournalAreaFilter === f;
           const cls = active
             ? 'bg-charcoal text-white border-charcoal'
             : 'bg-cream text-tabby border-sand hover:bg-oat';
-          return `<button type="button" onclick="setJournalAreaFilter('${escapeHtml(t)}')" class="px-3 py-1 rounded-full border text-xs font-medium transition ${cls}">${escapeHtml(t === 'All' ? 'All Tags' : t)}</button>`;
+          const label = f === 'All' ? 'All Areas' : f;
+          return `<button type="button" onclick="setJournalAreaFilter('${escapeHtml(f)}')" class="px-3 py-1.5 rounded-full border text-xs font-medium transition ${cls}">${escapeHtml(label)}</button>`;
         }).join('');
       }
 
+      // 2. Month Title & Grid
+      const year = journalCalendarMonth.getFullYear();
+      const month = journalCalendarMonth.getMonth();
       const monthLabel = document.getElementById('journal-month-label');
       if (monthLabel) {
         monthLabel.textContent = journalCalendarMonth.toLocaleDateString('en-GB', {
@@ -1915,82 +2047,101 @@
         });
       }
 
-      const filteredLogs = state.logs.filter((entry) => {
-        if (currentJournalAreaFilter === 'All') return true;
-        return Array.isArray(entry.tags) && entry.tags.includes(currentJournalAreaFilter);
-      });
-
+      const filteredLogs = getFilteredLogsForJournal();
       const countsByDate = {};
       filteredLogs.forEach((l) => {
-        const dk = l.dateKey || toLocalDateKey(l.timestamp);
-        countsByDate[dk] = (countsByDate[dk] || 0) + 1;
+        const key = l.dateKey || (l.timestamp ? toLocalDateKey(l.timestamp) : '');
+        if (key) countsByDate[key] = (countsByDate[key] || 0) + 1;
       });
 
       const grid = document.getElementById('journal-calendar-grid');
       if (grid) {
-        const year = journalCalendarMonth.getFullYear();
-        const month = journalCalendarMonth.getMonth();
         const firstDay = new Date(year, month, 1);
         const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
         const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const todayKey = toLocalDateKey(new Date());
 
-        let cells = '';
+        let cellsHtml = '';
         for (let i = 0; i < startOffset; i++) {
-          cells += `<div class="h-11"></div>`;
+          cellsHtml += `<div class="h-11 rounded-xl"></div>`;
         }
-        for (let d = 1; d <= daysInMonth; d++) {
-          const dk = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-          const isSelected = dk === selectedJournalDateKey;
-          const hasEntries = (countsByDate[dk] || 0) > 0;
-          const btnCls = isSelected
-            ? 'bg-ginger text-white font-bold shadow-xs'
-            : hasEntries
-              ? 'bg-gingerSoft text-charcoal font-semibold border border-ginger/30'
-              : 'bg-cream text-tabby hover:bg-oat';
-          const dot = hasEntries
-            ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-ginger'} mt-0.5"></span>`
-            : `<span class="w-1.5 h-1.5 mt-0.5"></span>`;
-          cells += `
-            <button type="button" onclick="selectJournalDate('${dk}')" class="h-11 rounded-2xl flex flex-col items-center justify-center text-xs transition ${btnCls}">
-              <span>${d}</span>
-              ${dot}
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const d = new Date(year, month, day);
+          const dKey = toLocalDateKey(d);
+          const count = countsByDate[dKey] || 0;
+          const isSelected = dKey === selectedJournalDateKey;
+          const isToday = dKey === todayKey;
+
+          let btnCls = 'bg-cream text-charcoal border-sand hover:bg-oat';
+          if (isSelected) {
+            btnCls = 'bg-ginger text-white border-ginger font-bold shadow-xs';
+          } else if (count > 0) {
+            btnCls = 'bg-gingerSoft/80 text-charcoal border-ginger/40 font-semibold';
+          } else if (isToday) {
+            btnCls = 'bg-white text-gingerDark border-ginger font-semibold';
+          }
+
+          const dotHtml = count > 0
+            ? `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-ginger'}"></span>`
+            : `<span class="w-1.5 h-1.5"></span>`;
+
+          cellsHtml += `
+            <button type="button" onclick="selectJournalDate('${dKey}')" class="h-11 rounded-xl border flex flex-col items-center justify-center gap-0.5 text-xs transition ${btnCls}">
+              <span>${day}</span>
+              ${dotHtml}
             </button>`;
         }
-        grid.innerHTML = cells;
+
+        grid.innerHTML = cellsHtml;
       }
 
+      // 3. Entries for Selected Date
       const heading = document.getElementById('journal-selected-date-heading');
       if (heading) {
         heading.textContent = `Entries on ${selectedJournalDateKey}`;
       }
 
-      const listEl = document.getElementById('journal-date-entries-list');
-      if (listEl) {
-        const dayEntries = filteredLogs.filter((l) => (l.dateKey || toLocalDateKey(l.timestamp)) === selectedJournalDateKey);
-        if (!dayEntries.length) {
-          listEl.innerHTML = `<div class="p-4 rounded-2xl bg-cream border border-sand text-xs text-tabby text-center">No entries logged on ${escapeHtml(selectedJournalDateKey)}.</div>`;
+      const list = document.getElementById('journal-date-entries-list');
+      if (list) {
+        const dateEntries = filteredLogs.filter((l) => {
+          const key = l.dateKey || (l.timestamp ? toLocalDateKey(l.timestamp) : '');
+          return key === selectedJournalDateKey;
+        });
+
+        if (!dateEntries.length) {
+          list.innerHTML = `
+            <div class="p-4 rounded-2xl bg-cream border border-sand text-xs text-tabby text-center space-y-2">
+              <p>No entries saved on ${escapeHtml(selectedJournalDateKey)}.</p>
+              <button type="button" onclick="openNewJournalFromTab()" class="px-3.5 py-2 rounded-xl bg-ginger text-white text-xs font-semibold">
+                Write an Entry
+              </button>
+            </div>`;
         } else {
-          listEl.innerHTML = dayEntries.map((entry) => {
-            const timeStr = new Date(entry.timestamp).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+          list.innerHTML = dateEntries.map((entry) => {
+            const timeStr = entry.timestamp
+              ? new Date(entry.timestamp).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+              : '';
             const tagsHtml = (entry.tags || [])
               .map((t) => `<span class="px-2.5 py-0.5 rounded-full bg-gingerSoft text-gingerDark text-[11px] font-semibold">${escapeHtml(t)}</span>`)
               .join('');
             const nextTimeHtml = entry.improveNextTime
-              ? `<p class="text-xs font-semibold text-gingerDark pt-1">Next time: ${escapeHtml(entry.improveNextTime)}</p>`
+              ? `<p class="text-xs font-semibold text-gingerDark">Next time: ${escapeHtml(entry.improveNextTime)}</p>`
               : '';
+
             return `
-              <div class="p-4 rounded-2xl bg-cream border border-sand space-y-2">
+              <div class="p-4 rounded-2xl bg-cream border border-sand space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="font-bold text-sm text-charcoal">${escapeHtml(entry.trigger)}</span>
-                  <span class="text-[11px] text-tabby">${timeStr}</span>
+                  <span class="text-sm font-bold text-charcoal">${escapeHtml(entry.trigger || 'Log')}</span>
+                  <span class="text-[11px] text-tabby">${escapeHtml(timeStr)}</span>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
                   ${tagsHtml}
-                  <span class="px-2.5 py-0.5 rounded-full bg-white border border-sand text-tabby text-[11px]">${escapeHtml(entry.outcome || '')}</span>
+                  ${entry.outcome ? `<span class="px-2.5 py-0.5 rounded-full bg-white border border-sand text-tabby text-[11px]">${escapeHtml(entry.outcome)}</span>` : ''}
                 </div>
-                <p class="text-xs text-charcoal leading-relaxed">${escapeHtml(entry.note || '')}</p>
+                <p class="text-xs sm:text-sm text-charcoal leading-relaxed whitespace-pre-line">${escapeHtml(entry.note || '')}</p>
                 ${nextTimeHtml}
-                <div class="pt-1">
+                <div class="pt-1 flex justify-end">
                   <button type="button" onclick="openSavedEntryReflection('${escapeHtml(entry.id)}')" class="px-3.5 py-2 rounded-xl bg-ginger text-white text-xs font-semibold hover:bg-gingerDark transition">
                     ✨ Reflect with Gemini
                   </button>
@@ -2005,122 +2156,210 @@
       const entry = state.logs.find((l) => l.id === entryId);
       if (!entry) return;
       activeSavedEntryId = entryId;
-      updateApiNoticeBanners();
 
       const panel = document.getElementById('saved-entry-reflect-panel');
       const title = document.getElementById('saved-entry-reflect-title');
       if (panel) panel.classList.remove('hidden');
-      if (title) title.textContent = `${entry.trigger} (${entry.dateKey || ''})`;
+      if (title) {
+        title.textContent = `${entry.trigger} (${entry.dateKey || ''})`;
+      }
 
+      updateApiNoticeBanners();
       if (!Array.isArray(entry.reflectionChat)) {
         entry.reflectionChat = [];
       }
 
+      renderSavedEntryChatMessages(entry);
+      panel?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
       if (!entry.reflectionChat.length) {
         const ctx = entry.journalData || {
           event: entry.trigger,
+          feeling: 5,
           wrong: entry.note,
           well: '',
           workOn: '',
-          improve: entry.improveNextTime
+          improve: entry.improveNextTime || ''
         };
-        const firstReply = await fetchGeminiOrConversationalFallback(
-          `Reflect on this saved entry: ${entry.note}`,
+        const reply = await fetchGeminiOrConversationalFallback(
+          `Reflect gently on my saved entry from ${entry.dateKey}: ${entry.note}. Next time idea: ${entry.improveNextTime || 'none yet'}.`,
           ctx,
           [],
           1
         );
-        entry.reflectionChat.push({ role: 'assistant', text: firstReply.text });
+        entry.reflectionChat.push({ role: 'assistant', text: reply.text });
         await dbSet(KEYS.LOGS, state.logs);
+        renderSavedEntryChatMessages(entry);
       }
-
-      renderSavedEntryChatMessages();
-      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function closeSavedEntryReflectPanel() {
       activeSavedEntryId = null;
-      const panel = document.getElementById('saved-entry-reflect-panel');
-      if (panel) panel.classList.add('hidden');
+      document.getElementById('saved-entry-reflect-panel')?.classList.add('hidden');
     }
 
-    function renderSavedEntryChatMessages() {
+    function renderSavedEntryChatMessages(entry) {
       const box = document.getElementById('saved-entry-chat-messages');
-      const entry = state.logs.find((l) => l.id === activeSavedEntryId);
-      if (!box || !entry) return;
-
-      box.innerHTML = (entry.reflectionChat || []).map((msg) => {
-        if (msg.role === 'user') {
-          return `
-            <div class="flex justify-end">
-              <div class="max-w-[85%] bg-ginger text-white rounded-2xl rounded-br-sm px-3.5 py-2 text-xs sm:text-sm leading-relaxed">
-                ${escapeHtml(msg.text)}
-              </div>
-            </div>`;
+      if (!box) return;
+      const msgs = entry.reflectionChat || [];
+      if (!msgs.length) {
+        box.innerHTML = `<p class="text-xs text-tabby">Loading reflection…</p>`;
+        return;
+      }
+      box.innerHTML = msgs.map((m) => {
+        if (m.role === 'user') {
+          return `<div class="flex justify-end"><div class="max-w-[85%] bg-ginger text-white rounded-2xl rounded-br-sm px-3 py-2 text-xs leading-relaxed">${escapeHtml(m.text)}</div></div>`;
         }
-        return `
-          <div class="flex justify-start">
-            <div class="max-w-[90%] bg-white border border-sand text-charcoal rounded-2xl rounded-bl-sm px-3.5 py-2 text-xs sm:text-sm leading-relaxed whitespace-pre-line">
-              ${escapeHtml(msg.text)}
-            </div>
-          </div>`;
+        return `<div class="flex justify-start"><div class="max-w-[90%] bg-white border border-sand text-charcoal rounded-2xl rounded-bl-sm px-3 py-2 text-xs leading-relaxed whitespace-pre-line">${escapeHtml(m.text)}</div></div>`;
       }).join('');
       box.scrollTop = box.scrollHeight;
     }
 
     async function handleSavedEntryChatSubmit(e) {
       e.preventDefault();
-      const input = document.getElementById('saved-entry-chat-input');
+      if (!activeSavedEntryId) return;
       const entry = state.logs.find((l) => l.id === activeSavedEntryId);
-      if (!input || !entry) return;
+      const input = document.getElementById('saved-entry-chat-input');
+      if (!entry || !input || !input.value.trim()) return;
 
       const text = input.value.trim();
-      if (!text) return;
       input.value = '';
-
       if (!Array.isArray(entry.reflectionChat)) entry.reflectionChat = [];
       entry.reflectionChat.push({ role: 'user', text });
-      renderSavedEntryChatMessages();
+      renderSavedEntryChatMessages(entry);
 
       const ctx = entry.journalData || {
         event: entry.trigger,
+        feeling: 5,
         wrong: entry.note,
         well: '',
         workOn: '',
-        improve: entry.improveNextTime
+        improve: entry.improveNextTime || ''
       };
       const turnCount = entry.reflectionChat.filter((m) => m.role === 'assistant').length + 1;
-      const replyObj = await fetchGeminiOrConversationalFallback(
-        text,
-        ctx,
-        entry.reflectionChat,
-        turnCount
-      );
-
-      entry.reflectionChat.push({ role: 'assistant', text: replyObj.text });
+      const reply = await fetchGeminiOrConversationalFallback(text, ctx, entry.reflectionChat, turnCount);
+      entry.reflectionChat.push({ role: 'assistant', text: reply.text });
       await dbSet(KEYS.LOGS, state.logs);
-      renderSavedEntryChatMessages();
+      renderSavedEntryChatMessages(entry);
     }
 
     // =========================================================================
-    // AI COACH TAB
+    // AI COACH TAB (TASK BREAKDOWN & CONTEXT-AWARE)
     // =========================================================================
+    function buildCoachContextString() {
+      const openTasks = state.parkItems.filter((i) => !i.done);
+      const byFolder = {};
+      openTasks.forEach((t) => {
+        if (!byFolder[t.folder]) byFolder[t.folder] = [];
+        byFolder[t.folder].push(t.text);
+      });
+
+      const folderLines = Object.entries(byFolder)
+        .map(([folder, items]) => `- ${folder}: ${items.slice(0, 6).join(', ')}`)
+        .join('\n');
+
+      const recentLogs = state.logs.slice(0, 5)
+        .map((l) => `- [${l.dateKey}] ${l.trigger}: ${l.note}`)
+        .join('\n');
+
+      return (
+        `User's current Park Pile tasks:\n${folderLines || '(None parked yet)'}\n\n` +
+        `User's recent check-in logs:\n${recentLogs || '(None logged yet)'}`
+      );
+    }
+
+    function buildOfflineCoachFallback(userText) {
+      const lower = String(userText || '').toLowerCase();
+      const raw = String(userText || '').trim();
+
+      if (lower.includes('shower') || lower.includes('wash') || lower.includes('bath') || lower.includes('hygiene')) {
+        return {
+          text:
+            `Showers have lots of hidden sensory transitions (temperature changes, getting undressed, wet hair), so it is completely normal for an ADHD brain to stall here.\n\n` +
+            `Tiny 120-second bridge:\n` +
+            `1. Just take a towel and comfy clothes into the bathroom.\n` +
+            `2. Turn the water on warm—you don't even have to get in yet.\n` +
+            `3. Even a 60-second quick rinse counts 100%.`,
+          actionStep: 'Put towel in bathroom & turn water on warm'
+        };
+      }
+
+      if (lower.includes('park pile') || lower.includes('pick') || lower.includes('what should i do')) {
+        const open = state.parkItems.filter((i) => !i.done);
+        if (open.length) {
+          const pick = open[0];
+          return {
+            text:
+              `Looking at your "${pick.folder}" folder, let's not worry about the whole list—just touch "${pick.text}" for 120 seconds.\n\n` +
+              `Open the file, page, or item and do the very first 2-minute setup step, then stop if you want.`,
+            actionStep: `Start 120s on: ${pick.text}`
+          };
+        }
+      }
+
+      if (lower.includes('email') || lower.includes('message') || lower.includes('reply') || lower.includes('text')) {
+        return {
+          text:
+            `Replying feels heavy when your brain thinks you have to write the whole thing perfectly.\n\n` +
+            `120-second step: Open the message, type a rough 1-sentence bullet draft (don't hit send yet), and take a breath.`,
+          actionStep: `Open message & write a rough 1-sentence draft`
+        };
+      }
+
+      if (lower.includes('tidy') || lower.includes('clean') || lower.includes('room') || lower.includes('dishes')) {
+        return {
+          text:
+            `Instead of "tidy everything", shrink the target to one tiny visible spot.\n\n` +
+            `120-second step: Grab a bag or basket and collect just rubbish or cups for 2 minutes—nothing else.`,
+          actionStep: `Collect just rubbish or cups for 120 seconds`
+        };
+      }
+
+      return {
+        text:
+          `Let's shrink "${raw}" right down so it doesn't feel like a wall:\n\n` +
+          `1. What is the physical "doorway" to "${raw}" (e.g. opening one tab, putting one item in front of you, or setting a 2-minute timer)?\n` +
+          `2. Do ONLY that setup step for 120 seconds—stopping after 2 minutes still counts as a win.`,
+        actionStep: `2-minute setup step for: ${raw}`
+      };
+    }
+
     function renderCoachMessages() {
       const el = document.getElementById('coach-messages-container');
       if (!el) return;
+      updateApiNoticeBanners();
+
       if (!state.coachTurns.length) {
         state.coachTurns = [{
           role: 'assistant',
-          text: 'Hi! Tell me one thing feeling heavy or tangled right now, and we will shrink it into a gentle 120-second starter step.'
+          text: 'Hi! Tell me one thing feeling heavy or tangled right now (like "shower", an email, or a task from your Park Pile), and we will shrink it into a gentle 120-second starter step.'
         }];
       }
+
       el.innerHTML = state.coachTurns.map((m) => {
         if (m.role === 'user') {
-          return `<div class="flex justify-end"><div class="max-w-[85%] bg-ginger text-white rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm">${escapeHtml(m.text)}</div></div>`;
+          return `<div class="flex justify-end"><div class="max-w-[85%] bg-ginger text-white rounded-2xl rounded-br-sm px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed">${escapeHtml(m.text)}</div></div>`;
         }
-        return `<div class="flex justify-start"><div class="max-w-[90%] bg-white border border-sand text-charcoal rounded-2xl px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line">${escapeHtml(m.text)}</div></div>`;
+        const stepBtn = m.actionStep
+          ? `<button type="button" onclick="loadCoachStepInto120s('${escapeHtml(m.actionStep).replace(/'/g, "\\'")}')" class="mt-2.5 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gingerSoft text-gingerDark text-[11px] font-semibold hover:bg-ginger/20 transition">⏱️ Load "${escapeHtml(m.actionStep)}" into 120s Timer</button>`
+          : '';
+        return `
+          <div class="flex justify-start">
+            <div class="max-w-[90%] bg-white border border-sand text-charcoal rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed whitespace-pre-line">
+              ${escapeHtml(m.text)}
+              ${stepBtn}
+            </div>
+          </div>`;
       }).join('');
       el.scrollTop = el.scrollHeight;
+    }
+
+    function loadCoachStepInto120s(stepText) {
+      switchTab('reset');
+      selectStateBranch('Task Pile-Up');
+      const focusInput = document.getElementById('active-120s-task');
+      if (focusInput) focusInput.value = stepText;
+      showToast('Loaded into your 120s focus!');
     }
 
     async function sendQuickCoachPrompt(text) {
@@ -2140,13 +2379,46 @@
       state.coachTurns.push({ role: 'user', text: userText });
       renderCoachMessages();
 
-      const reply = await fetchGeminiOrConversationalFallback(
-        userText,
-        { event: 'Coaching check-in', wrong: userText },
+      const el = document.getElementById('coach-messages-container');
+      if (el) {
+        const typing = document.createElement('div');
+        typing.id = 'coach-typing-indicator';
+        typing.className = 'text-xs text-tabby italic px-2';
+        typing.textContent = 'Thinking gently…';
+        el.appendChild(typing);
+        el.scrollTop = el.scrollHeight;
+      }
+
+      const coachSystemPrompt =
+        'You are a warm, practical, neurodivergent-affirming executive function coach (for someone with ADHD and anxiety). ' +
+        'Directly address the exact task or situation the user mentioned (for example: showering, emailing, studying, tidying, or a task from their Park Pile). ' +
+        'Break it down into 2–3 tiny, concrete, zero-pressure micro-steps, starting with a 120-second doorway step. ' +
+        'Keep your tone calm, validating, conversational, and concise (under 140 words). Never use generic therapy clichés.\n\n' +
+        buildCoachContextString();
+
+      const aiText = await callGeminiAPI(
+        coachSystemPrompt,
         state.coachTurns,
-        state.coachTurns.filter((m) => m.role === 'assistant').length + 1
+        userText
       );
-      state.coachTurns.push({ role: 'assistant', text: reply.text });
+
+      document.getElementById('coach-typing-indicator')?.remove();
+
+      if (aiText) {
+        state.coachTurns.push({
+          role: 'assistant',
+          text: aiText,
+          actionStep: `120s starter: ${userText.slice(0, 45)}`
+        });
+      } else {
+        const fallback = buildOfflineCoachFallback(userText);
+        state.coachTurns.push({
+          role: 'assistant',
+          text: fallback.text,
+          actionStep: fallback.actionStep || ''
+        });
+      }
+
       await dbSet(KEYS.COACH, state.coachTurns);
       renderCoachMessages();
     }
@@ -2253,6 +2525,7 @@
           applySettingsToUI();
           syncAllFolderUI();
           renderAllTagPickers();
+          renderJournalCalendarView();
           renderPatternsView();
           showToast('Backup restored!');
         } catch (err) {
@@ -2376,6 +2649,7 @@
       applySettingsToUI();
       renderAllTagPickers();
       syncAllFolderUI();
+      renderJournalCalendarView();
       update90TimerDisplay();
       update120sDisplay();
       updateApiNoticeBanners();
