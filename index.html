@@ -838,15 +838,151 @@
             placeholder="Dump multiple messy thoughts or tasks here (one per line)..."
             class="w-full p-3 rounded-xl bg-white border border-[#CFDCE8] text-xs focus:outline-none focus:border-[#4A607A]"></textarea>
           <select id="pile-dump-folder-select"
-          <div class="flex items-center gap-2 pt-1 border-t border-[#EFE6DA] text-[11px] text-[#6E655F]">
-            <span id="coach-save-hint">Log helpful advice straight into your Journal Calendar.</span>
-            <button type="button" onclick="saveCoachChatToJournal()"
-              class="px-3 py-1.5 rounded-xl bg-[#366356] text-white font-bold shrink-0 active:scale-95 transition">
-              + Log Chat to Journal
+            class="w-full min-w-0 max-w-full truncate px-3 py-2 rounded-xl bg-white border border-[#CFDCE8] text-xs font-semibold text-[#2C2621]">
+          </select>
+          <button type="button" onclick="dumpLinesFromParkPile()"
+            class="w-full py-2.5 rounded-xl bg-[#3B5570] text-white text-xs font-bold active:scale-[0.99] transition">
+            Dump All Lines to Folder
+          </button>
+        </div>
+
+        <div id="pile-folders-container" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: JOURNAL & CALENDAR ==================== -->
+    <section id="view-journal" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight">Journal &amp; Calendar</h2>
+            <p class="text-xs text-[#6E655F] mt-0.5">Saved locally in your browser. Tap a date to read or reflect.</p>
+          </div>
+          <button type="button" onclick="openNewJournalFromTab()"
+            class="px-3.5 py-2 rounded-full bg-[#D97736] text-white text-xs font-bold shrink-0">
+            + Write Entry
+          </button>
+        </div>
+
+        <div id="journal-calendar-filters" class="flex flex-wrap gap-1.5"></div>
+
+        <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3]">
+          <button type="button" onclick="changeJournalMonth(-1)"
+            class="px-3 py-1.5 rounded-xl bg-white border border-[#DFD2C2] text-xs font-bold text-[#4A413A]">
+            ← Prev
+          </button>
+          <span id="journal-calendar-month-label" class="text-sm font-extrabold text-[#2C2621]">Month Year</span>
+          <button type="button" onclick="changeJournalMonth(1)"
+            class="px-3 py-1.5 rounded-xl bg-white border border-[#DFD2C2] text-xs font-bold text-[#4A413A]">
+            Next →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-7 text-center text-[11px] font-bold text-[#7A6F67]">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+
+        <div id="journal-calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 id="journal-selected-date-title" class="text-sm font-extrabold text-[#2C2621]">Entries</h3>
+          <button type="button" onclick="openNewJournalFromTab()"
+            class="px-3 py-1.5 rounded-full bg-[#F6E4D2] text-[#9C4A1A] text-xs font-bold">
+            + Write Entry
+          </button>
+        </div>
+        <div id="journal-date-entries-list" class="space-y-3"></div>
+      </div>
+
+      <div id="saved-entry-reflect-card" class="hidden bg-white rounded-3xl p-5 border-2 border-[#D97736] shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#B4531A]">Reflecting on Saved Entry</span>
+            <h3 id="saved-entry-reflect-title" class="text-sm font-extrabold text-[#2C2621]">Entry</h3>
+          </div>
+          <button type="button" onclick="closeSavedEntryReflection()" class="px-2.5 py-1 rounded-full bg-[#EFE6DA] text-xs font-bold">Close</button>
+        </div>
+
+        <div id="saved-entry-reflect-messages" class="space-y-2 max-h-64 overflow-y-auto pr-1 text-xs"></div>
+
+        <div class="flex gap-2">
+          <input id="saved-entry-chat-input" type="text" placeholder="Ask Gemini about this entry..."
+            onkeydown="if(event.key==='Enter') sendSavedEntryChatMessage()"
+            class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] text-xs" />
+          <button type="button" onclick="sendSavedEntryChatMessage()"
+            class="px-4 py-2.5 rounded-xl bg-[#D97736] text-white text-xs font-bold shrink-0">
+            Send
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: AI COACH ==================== -->
+    <section id="view-coach" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold tracking-tight">Gentle AI Coach</h2>
+            <p class="text-xs text-[#6E655F] mt-0.5">Low-demand help breaking one task into a tiny 120s step.</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="coach-api-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#EFE6DA] text-[#5C534C]">Checking</span>
+            <button type="button" onclick="resetCoachChat()" class="px-2.5 py-1 rounded-xl bg-[#EFE6DA] text-xs font-bold text-[#4A413A]">
+              New Chat
             </button>
           </div>
         </div>
-      </section>
+
+        <div id="coach-api-banner" class="hidden rounded-2xl bg-[#FBE5E5] border border-[#ECC3C3] p-3 text-xs text-[#8E3535] space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold">Gemini API couldn't connect — using offline helper:</span>
+            <button type="button" onclick="openSettingsModal()" class="px-2.5 py-1 rounded-lg bg-[#8E3535] text-white text-[11px] font-bold shrink-0">Setup</button>
+          </div>
+          <p id="coach-api-error-detail" class="text-[11px] leading-snug break-words"></p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="sendCoachQuickPrompt('Help me pick 1 tiny step from my Park Pile')"
+            class="px-3 py-1.5 rounded-full bg-[#FAF6F0] border border-[#E2D6C7] text-xs font-semibold text-[#4A413A]">
+            Help me pick 1 step
+          </button>
+          <button type="button" onclick="sendCoachQuickPrompt('Help me gently reframe a mistake I made today')"
+            class="px-3 py-1.5 rounded-full bg-[#FAF6F0] border border-[#E2D6C7] text-xs font-semibold text-[#4A413A]">
+            Reframe a mistake
+          </button>
+          <button type="button" onclick="sendCoachQuickPrompt('I have very low energy. Give me a bare minimum option.')"
+            class="px-3 py-1.5 rounded-full bg-[#FAF6F0] border border-[#E2D6C7] text-xs font-semibold text-[#4A413A]">
+            Low-energy bare minimum
+          </button>
+        </div>
+
+        <div id="coach-chat-messages" class="rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3] p-3.5 space-y-3 max-h-80 overflow-y-auto text-xs">
+          <div class="p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#3D352E] leading-relaxed">
+            Hi! Tell me one thing feeling heavy or tangled right now, and we will shrink it into a gentle 120-second starter step.
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="coach-chat-input" type="text" placeholder="Tell me what feels stuck right now..."
+            onkeydown="if(event.key==='Enter') sendCoachMessage()"
+            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] text-xs" />
+          <button type="button" onclick="sendCoachMessage()"
+            class="px-4 py-2.5 rounded-xl bg-[#D97736] text-white text-xs font-bold shrink-0">
+            Send
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-[#EFE6DA] text-[11px] text-[#6E655F]">
+          <span id="coach-save-hint">Log helpful advice straight into your Journal Calendar.</span>
+          <button type="button" onclick="saveCoachChatToJournal()"
+            class="px-3 py-1.5 rounded-xl bg-[#366356] text-white font-bold shrink-0 active:scale-95 transition">
+            + Log Chat to Journal
+          </button>
+        </div>
+      </div>
+    </section>
 
     <!-- ==================== TAB 5: PATTERNS & BACKUPS ==================== -->
     <section id="view-patterns" class="hidden space-y-4">
@@ -1086,6 +1222,12 @@
               Get free Gemini API key ↗
             </a>
           </div>
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] text-[#6E655F]">Connection status:</span>
+            <span id="settings-api-status-pill" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FBEAD8] text-[#9C4A1A]">
+              Offline Mode
+            </span>
+          </div>
           <div class="flex gap-2">
             <input id="cfg-api-key" type="password" placeholder="AIza..."
               class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2]" />
@@ -1139,7 +1281,7 @@
   </div>
 
   <!-- ==================== MODAL: SAFETY NET ==================== -->
-  <div id="modal-safetynet" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-safetynet" onclick="if(event.target===this) closeSafetyNetModal()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto shadow-xl">
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-extrabold text-[#8E3535]">♡ Safety Net &amp; Support</h3>
@@ -1348,7 +1490,11 @@
     async function dbSet(key, val) {
       try {
         localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {}
+      } catch (e) {
+        if (e && (e.name === 'QuotaExceededError' || e.code === 22)) {
+          showGentleToast('Browser storage quota is almost full — saving to IndexedDB backup.');
+        }
+      }
       const db = await openAppDB();
       if (!db) return;
       return new Promise((resolve) => {
@@ -1361,6 +1507,10 @@
           resolve();
         }
       });
+    }
+
+    function sanitizeApiKey(rawKey) {
+      return String(rawKey || '').replace(/[\s\u200B-\u200D\uFEFF]/g, '');
     }
 
     function readLocalFallback(key, fallback) {
@@ -1661,11 +1811,13 @@
 
     function switchTab(tabName) {
       const views = ['home', 'reset', 'timecalc', 'pile', 'journal', 'coach', 'patterns'];
+      const targetTab = views.includes(tabName) && document.getElementById(`view-${tabName}`) ? tabName : 'home';
+
       views.forEach((v) => {
         const sec = document.getElementById(`view-${v}`);
         const nav = document.getElementById(`nav-${v}`);
         if (sec) {
-          if (v === tabName) {
+          if (v === targetTab) {
             sec.classList.remove('hidden');
             sec.style.display = 'block';
           } else {
@@ -1674,7 +1826,7 @@
           }
         }
         if (nav) {
-          if (v === tabName) {
+          if (v === targetTab) {
             nav.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl bg-[#FBEAD8] text-[#B4531A] font-bold text-[9px]';
           } else {
             nav.className = 'flex flex-col items-center justify-center py-1.5 rounded-2xl text-[#6E655F] font-semibold text-[9px]';
@@ -1682,17 +1834,17 @@
         }
       });
 
-      if (tabName === 'home') renderHomeView();
-      if (tabName === 'reset') {
+      if (targetTab === 'home') renderHomeView();
+      if (targetTab === 'reset') {
         const anyStepVisible = ['triage-step-1', 'triage-step-2', 'branch-action-120s', 'branch-tough-attempt', 'branch-heavy-low']
           .some((id) => !document.getElementById(id)?.classList.contains('hidden'));
         if (!anyStepVisible) backToTriageStep1();
       }
-      if (tabName === 'timecalc') renderTimeCalcView();
-      if (tabName === 'pile') renderParkPileView();
-      if (tabName === 'journal') renderJournalCalendarView();
-      if (tabName === 'coach') updateApiNoticeBanners();
-      if (tabName === 'patterns') renderPatternsView();
+      if (targetTab === 'timecalc') renderTimeCalcView();
+      if (targetTab === 'pile') renderParkPileView();
+      if (targetTab === 'journal') renderJournalCalendarView();
+      if (targetTab === 'coach') updateApiNoticeBanners();
+      if (targetTab === 'patterns') renderPatternsView();
     }
 
     function toggleLowDemandMode() {
@@ -2089,13 +2241,32 @@
     // ==================== SCHEDULED ALARMS & RINGING ENGINE ====================
     let alarmRingInterval = null;
     let alarmWatcherInterval = null;
+    let sharedAudioCtx = null;
 
-    function playAlarmBellBurst() {
+    async function getResumedAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!sharedAudioCtx) {
+        sharedAudioCtx = new AudioCtx();
+      }
+      if (sharedAudioCtx.state === 'suspended') {
+        try {
+          await sharedAudioCtx.resume();
+        } catch (e) {}
+      }
+      return sharedAudioCtx;
+    }
+
+    async function playGentleChime(chimeType = 'bell') {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const pattern = [880, 1046.5, 880, 1046.5];
+        const ctx = await getResumedAudioContext();
+        if (!ctx) return;
+        const pattern = chimeType === 'warning'
+          ? [659.25, 880]
+          : chimeType === 'done'
+            ? [523.25, 659.25, 783.99, 1046.5]
+            : [880, 1046.5, 880, 1046.5];
+
         pattern.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -2112,8 +2283,12 @@
       } catch (e) {}
     }
 
-    function testAlarmSound() {
-      playAlarmBellBurst();
+    function playAlarmBellBurst() {
+      playGentleChime('bell');
+    }
+
+    async function testAlarmSound() {
+      await playGentleChime('bell');
       showGentleToast('🔔 Alarm chime tested! Make sure your device volume is turned up.');
     }
 
@@ -2167,7 +2342,7 @@
         if ('Notification' in window && Notification.permission === 'default') {
           try { await Notification.requestPermission(); } catch (e) {}
         }
-        playAlarmBellBurst();
+        await playGentleChime('bell');
         showGentleToast('Alarms armed! Keep this tab open on your device so the alarm can ring.');
       } else {
         stopRingingAlarm();
@@ -2607,68 +2782,6 @@
       updateBonusCountdownUI();
     }
 
-    function toggleBonusCountdown() {
-      if (bonusRemainingSeconds <= 0) {
-        resetBonusCountdown();
-      }
-
-      if ('Notification' in window && Notification.permission === 'default') {
-        try {
-          Notification.requestPermission().catch(() => {});
-        } catch (e) {}
-      }
-
-      bonusRunning = !bonusRunning;
-
-      if (bonusRunning) {
-        if (bonusRemainingSeconds <= 300) {
-          bonusFiveMinWarned = true;
-        }
-        if (bonusInterval) clearInterval(bonusInterval);
-        bonusInterval = setInterval(() => {
-          if (!bonusRunning) return;
-          if (bonusRemainingSeconds > 0) {
-            bonusRemainingSeconds--;
-            if (bonusRemainingSeconds === 300 && !bonusFiveMinWarned) {
-              bonusFiveMinWarned = true;
-              sendBonusNotification(
-                '5 Minutes Left',
-                'Gentle 5-minute warning on your bonus break time.',
-                'warning'
-              );
-            }
-            updateBonusCountdownUI();
-          } else {
-            bonusRunning = false;
-            clearInterval(bonusInterval);
-            bonusInterval = null;
-            updateBonusCountdownUI();
-            sendBonusNotification(
-              'Bonus Time Complete',
-              'Your bonus break is up! Ready to pick one tiny 120s step?',
-              'done'
-            );
-          }
-        }, 1000);
-      } else if (bonusInterval) {
-        clearInterval(bonusInterval);
-        bonusInterval = null;
-      }
-
-      updateBonusCountdownUI();
-    }
-
-    function resetBonusCountdown() {
-      bonusRunning = false;
-      if (bonusInterval) {
-        clearInterval(bonusInterval);
-        bonusInterval = null;
-      }
-      bonusRemainingSeconds = bonusDefaultMinutes * 60;
-      bonusFiveMinWarned = false;
-      updateBonusCountdownUI();
-    }
-
     function startStep1TimerLoop() {
       if (step1Interval) clearInterval(step1Interval);
       step1Interval = setInterval(() => {
@@ -2783,6 +2896,131 @@
         document.getElementById('branch-tough-attempt').classList.remove('hidden');
       } else {
         document.getElementById('branch-heavy-low').classList.remove('hidden');
+      }
+    }
+
+    function computeDateClockTimestamp(dateKey, clockStr) {
+      const [y, m, d] = String(dateKey || toLocalDateKey(new Date())).split('-').map(Number);
+      const [hh, mm] = String(clockStr || '09:00').split(':').map(Number);
+      return new Date(y, (m || 1) - 1, d || 1, hh || 0, mm || 0, 0, 0).getTime();
+    }
+
+    function checkScheduledTimeCalcAlarms() {
+      const tc = appState.timeCalc;
+      if (!tc.alarmsEnabled) return;
+
+      const now = new Date();
+      const nowMs = now.getTime();
+      const todayKey = toLocalDateKey(now);
+      const targetDate = tc.targetDate || todayKey;
+      if (targetDate !== todayKey) return;
+
+      const targetMins = parseTimeToMinutes(tc.targetTime);
+      const plannedTotal = tc.steps.reduce((acc, s) => acc + s.plannedMins, 0);
+      const overrunTotal = tc.steps.reduce((acc, s) => acc + (s.actualMins - s.plannedMins), 0);
+      const bonusRemaining = tc.initialBonusMins - overrunTotal;
+
+      const startClock = formatMinutesToClock(targetMins - plannedTotal - tc.initialBonusMins);
+      const hardClock = formatMinutesToClock(targetMins - plannedTotal);
+
+      const startTs = computeDateClockTimestamp(targetDate, startClock);
+      const hardTs = computeDateClockTimestamp(targetDate, hardClock);
+      const maxWakeGraceMs = 4 * 60 * 60 * 1000;
+
+      if (!tc.triggeredAlarmKeys) tc.triggeredAlarmKeys = {};
+
+      const startKey = `${targetDate}_start_${startClock}`;
+      if (nowMs >= startTs && (nowMs - startTs) <= maxWakeGraceMs && !tc.triggeredAlarmKeys[startKey]) {
+        tc.triggeredAlarmKeys[startKey] = true;
+        saveTimeCalcState();
+        triggerRingingAlarm(
+          'Time to Start Getting Ready',
+          `Start now (${startClock}) to keep all ${Math.max(0, bonusRemaining)}m of your bonus buffer!`,
+          startClock
+        );
+      }
+
+      const hardKey = `${targetDate}_hard_${hardClock}`;
+      if (nowMs >= hardTs && (nowMs - hardTs) <= maxWakeGraceMs && !tc.triggeredAlarmKeys[hardKey]) {
+        tc.triggeredAlarmKeys[hardKey] = true;
+        saveTimeCalcState();
+        triggerRingingAlarm(
+          'Zero-Buffer Deadline!',
+          `It's ${hardClock} — your bonus buffer is used up. Start immediately to arrive by ${tc.targetTime}!`,
+          hardClock
+        );
+      }
+    }
+
+    function startAlarmWatcherLoop() {
+      if (alarmWatcherInterval) clearInterval(alarmWatcherInterval);
+      alarmWatcherInterval = setInterval(checkScheduledTimeCalcAlarms, 3000);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          checkScheduledTimeCalcAlarms();
+        }
+      });
+    }
+    function updateApiNoticeBanners() {
+      const hasKey = Boolean(sanitizeApiKey(appState.settings.apiKey));
+      const badge = document.getElementById('coach-api-badge');
+      const settingsPill = document.getElementById('settings-api-status-pill');
+      const coachBanner = document.getElementById('coach-api-banner');
+      const coachErrDetail = document.getElementById('coach-api-error-detail');
+      const journalBanner = document.getElementById('journal-api-banner');
+      const journalBannerText = document.getElementById('journal-api-banner-text');
+
+      if (!hasKey) {
+        if (badge) {
+          badge.textContent = 'AI Coach • Offline';
+          badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FBEAD8] text-[#9C4A1A]';
+        }
+        if (settingsPill) {
+          settingsPill.textContent = 'Offline Mode';
+          settingsPill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FBEAD8] text-[#9C4A1A]';
+        }
+        if (coachBanner && coachErrDetail) {
+          coachBanner.classList.remove('hidden');
+          coachErrDetail.textContent = 'No Gemini API key saved yet. Tap Setup to paste your AIza... key.';
+        }
+        if (journalBanner && journalBannerText) {
+          journalBanner.classList.remove('hidden');
+          journalBannerText.textContent = 'Using offline reflection mode (add a Gemini API key in Setup for full AI replies).';
+        }
+        return;
+      }
+
+      if (appState.lastApiError) {
+        const isAuthErr = /400|403|api.?key|permission|invalid|expired|unauthorized/i.test(appState.lastApiError);
+        if (badge) {
+          badge.textContent = isAuthErr ? 'Key Issue' : 'API Issue';
+          badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FBE5E5] text-[#8E3535]';
+        }
+        if (settingsPill) {
+          settingsPill.textContent = isAuthErr
+            ? 'Invalid/Expired Key (regenerate in AI Studio)'
+            : 'API Connection Issue';
+          settingsPill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FBE5E5] text-[#8E3535]';
+        }
+        if (coachBanner && coachErrDetail) {
+          coachBanner.classList.remove('hidden');
+          coachErrDetail.textContent = appState.lastApiError;
+        }
+        if (journalBanner && journalBannerText) {
+          journalBanner.classList.remove('hidden');
+          journalBannerText.textContent = `Offline mode (${appState.lastApiError})`;
+        }
+      } else {
+        if (badge) {
+          badge.textContent = appState.apiConnected ? 'Gemini Chat' : 'AI Coach';
+          badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#E5F0EC] text-[#366356]';
+        }
+        if (settingsPill) {
+          settingsPill.textContent = appState.apiConnected ? 'Connected' : 'Key Saved';
+          settingsPill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#E5F0EC] text-[#366356]';
+        }
+        coachBanner?.classList.add('hidden');
+        journalBanner?.classList.add('hidden');
       }
     }
 
@@ -3183,6 +3421,9 @@
     function openSavedEntryReflection(entryId) {
       const entry = appState.logs.find((l) => l.id === entryId);
       if (!entry) return;
+      if (appState.activeSavedEntryId !== entryId) {
+        appState.journalChatHistory = [];
+      }
       appState.activeSavedEntryId = entryId;
       if (!Array.isArray(entry.chatHistory)) entry.chatHistory = [];
 
@@ -3314,7 +3555,10 @@
         if (m.role === 'user') {
           return `<div class="ml-8 p-3 rounded-2xl bg-[#D97736] text-white leading-relaxed">${escapeHtml(m.text)}</div>`;
         }
-        return `<div class="mr-4 p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#2C2621] leading-relaxed whitespace-pre-line">${escapeHtml(m.text)}</div>`;
+        return `<div class="mr-4 p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#2C2621] leading-relaxed space-y-1.5">
+          <div class="whitespace-pre-line">${escapeHtml(m.text)}</div>
+          ${m.isOffline ? `<div class="inline-block px-2 py-0.5 rounded-full bg-[#FBEAD8] text-[#9C4A1A] text-[10px] font-bold">Offline helper reply — check API key in Settings</div>` : ''}
+        </div>`;
       });
 
       if (isThinking) {
@@ -3349,18 +3593,18 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       const statusEl = document.getElementById('journal-gemini-status');
       if (statusEl) statusEl.textContent = 'Thinking...';
 
-      const reply = await callGeminiWithAutoDiscovery({
+      const result = await callGeminiWithAutoDiscovery({
         systemPrompt: buildJournalSystemPrompt(draft),
         history: appState.journalChatHistory.slice(0, -1),
         userMessage: userPrompt,
         fallbackFn: () => buildOfflineJournalReply(userPrompt, draft, appState.journalChatHistory.length)
       });
 
-      appState.journalChatHistory.push({ role: 'model', text: reply });
+      appState.journalChatHistory.push({ role: 'model', text: result.text, isOffline: result.isOffline });
       renderJournalChatMessages(false);
       await saveAttemptJournalEntry(true);
 
-      if (statusEl) statusEl.textContent = appState.apiConnected ? 'Gemini Live' : 'Offline Helper';
+      if (statusEl) statusEl.textContent = appState.apiConnected ? 'Gemini Chat' : 'Offline Helper';
       document.getElementById('journal-gemini-box')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
@@ -3377,18 +3621,18 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       const statusEl = document.getElementById('journal-gemini-status');
       if (statusEl) statusEl.textContent = 'Thinking...';
 
-      const reply = await callGeminiWithAutoDiscovery({
+      const result = await callGeminiWithAutoDiscovery({
         systemPrompt: buildJournalSystemPrompt(draft),
         history: appState.journalChatHistory.slice(0, -1),
         userMessage: msg,
         fallbackFn: () => buildOfflineJournalReply(msg, draft, appState.journalChatHistory.length)
       });
 
-      appState.journalChatHistory.push({ role: 'model', text: reply });
+      appState.journalChatHistory.push({ role: 'model', text: result.text, isOffline: result.isOffline });
       renderJournalChatMessages(false);
       await saveAttemptJournalEntry(true);
 
-      if (statusEl) statusEl.textContent = appState.apiConnected ? 'Gemini Live' : 'Offline Helper';
+      if (statusEl) statusEl.textContent = appState.apiConnected ? 'Gemini Chat' : 'Offline Helper';
     }
 
     async function triggerSavedEntryInitialReflection(entry) {
@@ -3396,14 +3640,14 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       renderSavedEntryMessages(entry);
 
       const draft = entry.journalData || { task: entry.type, unload: entry.summary, improve: entry.nextTime };
-      const reply = await callGeminiWithAutoDiscovery({
+      const result = await callGeminiWithAutoDiscovery({
         systemPrompt: buildJournalSystemPrompt(draft),
         history: [],
         userMessage: `Here is my saved journal entry from ${entry.dateKey}: ${entry.summary}. Next time note: ${entry.nextTime || 'none'}. Please give a warm, thoughtful reflection and one gentle follow-up question.`,
         fallbackFn: () => buildOfflineJournalReply(entry.summary, draft, 1)
       });
 
-      entry.chatHistory.push({ role: 'model', text: reply });
+      entry.chatHistory.push({ role: 'model', text: result.text, isOffline: result.isOffline });
       await dbSet(STORAGE_KEYS.LOGS, appState.logs);
       renderSavedEntryMessages(entry);
     }
@@ -3421,14 +3665,14 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       renderSavedEntryMessages(entry);
 
       const draft = entry.journalData || { task: entry.type, unload: entry.summary, improve: entry.nextTime };
-      const reply = await callGeminiWithAutoDiscovery({
+      const result = await callGeminiWithAutoDiscovery({
         systemPrompt: buildJournalSystemPrompt(draft),
         history: entry.chatHistory.slice(0, -1),
         userMessage: msg,
         fallbackFn: () => buildOfflineJournalReply(msg, draft, entry.chatHistory.length)
       });
 
-      entry.chatHistory.push({ role: 'model', text: reply });
+      entry.chatHistory.push({ role: 'model', text: result.text, isOffline: result.isOffline });
       await dbSet(STORAGE_KEYS.LOGS, appState.logs);
       renderSavedEntryMessages(entry);
     }
@@ -3499,14 +3743,14 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       const badge = document.getElementById('coach-api-badge');
       if (badge) badge.textContent = 'Thinking...';
 
-      const reply = await callGeminiWithAutoDiscovery({
+      const result = await callGeminiWithAutoDiscovery({
         systemPrompt: buildCoachSystemPrompt(),
         history: appState.coachChatHistory.slice(0, -1),
         userMessage: msg,
         fallbackFn: () => buildOfflineCoachReply(msg)
       });
 
-      appState.coachChatHistory.push({ role: 'model', text: reply });
+      appState.coachChatHistory.push({ role: 'model', text: result.text, isOffline: result.isOffline });
       renderCoachMessages(false);
       updateApiNoticeBanners();
     }
@@ -3526,10 +3770,11 @@ Idea for next time: ${draft.improve || 'not specified'}`;
         const firstStep = extractFirstMicroStep(m.text);
         return `<div class="mr-4 p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#2C2621] leading-relaxed space-y-2">
           <div class="whitespace-pre-line">${escapeHtml(m.text)}</div>
-          ${firstStep ? `<button type="button" onclick="sendPileTaskTo120s('${escapeJsAttr(firstStep)}')"
+          ${m.isOffline ? `<div class="inline-block px-2 py-0.5 rounded-full bg-[#FBEAD8] text-[#9C4A1A] text-[10px] font-bold">Offline helper reply — check API key in Settings</div>` : ''}
+          ${firstStep ? `<div><button type="button" onclick="sendPileTaskTo120s('${escapeJsAttr(firstStep)}')"
             class="px-3 py-1.5 rounded-xl bg-[#FBEAD8] text-[#9C4A1A] text-[11px] font-bold">
             Load "${escapeHtml(firstStep.slice(0, 32))}${firstStep.length > 32 ? '...' : ''}" into 120s Timer →
-          </button>` : ''}
+          </button></div>` : ''}
         </div>`;
       }).join('');
 
@@ -3553,37 +3798,18 @@ Idea for next time: ${draft.improve || 'not specified'}`;
         .join(' | ');
       const recentLogs = appState.logs
         .slice(0, 4)
-        .map((l) => `[${l.tag}] ${l.type}: ${l.summary.slice(0, 140)}`)
+        .map((l) => `[${l.tag}] ${l.type}: ${l.summary}`)
         .join(' ; ');
 
-      return `You are a warm, practical, neurodivergent-friendly executive-function coach inside the "Ground & Log" app${userName ? ` supporting ${userName}` : ''}.
-Your job is to give genuinely helpful, specific, actionable support tailored to what the user just wrote—never give vague one-line replies or repetitive filler.
+      return `You are a warm, calm, neurodivergent-friendly executive-function coach inside the "Ground & Log" app${userName ? ` supporting ${userName}` : ''}.
+Your job is to respond directly and specifically to whatever the user just said—never give generic filler.
 Rules:
-- Always provide 2 to 3 concrete, distinct, low-friction options or tiny 120-second starter moves numbered 1., 2., 3. so the user has clear suggestions to choose from.
-- If the user says they have "no motivation", feel frozen, or have low battery, validate that motivation doesn't have to come first and offer 3 distinct zero-pressure paths (e.g., 1. a sensory/body reset, 2. a 2-minute micro-step with zero commitment to finish, 3. permission to consciously park/rest).
-- If the user names a specific task (e.g., "Toast", "Shower", "Email", "Study", "Tidy"), break that exact task into 3 tiny, concrete starter moves (starting with transition/sensory prep).
-- Do not over-reference past logs unless directly relevant, and never repeat phrasing you already used earlier in the conversation.
-- End with one gentle, low-pressure question.
+- Keep responses practical, structured, and low-demand (usually 4 to 8 short lines).
+- Always give 2 to 3 concrete, numbered micro-options tailored to what they just typed.
+- If they feel unmotivated, exhausted, or stuck on a specific task (e.g. "Toast", "Shower", "Email", "Study", "Tidy", "Eat"), offer tiny 120-second starter steps plus one alternative path if they don't feel like doing it yet.
+- End with one low-pressure question.
 User's current Park Pile folders: ${folderSummary || 'none yet'}.
-User's recent check-ins (background context only): ${recentLogs || 'none yet'}.`;
-    }
-
-    function buildJournalSystemPrompt(draft) {
-      const userName = (appState.settings.userName || '').trim();
-      return `You are a compassionate, grounded reflection partner inside "Ground & Log"${userName ? ` speaking with ${userName}` : ''}.
-The user experienced a new or tough attempt and wrote:
-- Task/Event: ${draft.task || 'Not specified'}
-- Intensity: ${draft.intensity || 5}/10
-- What felt wrong/heavy: ${draft.unload || 'Not specified'}
-- What went well: ${draft.well || 'Not specified'}
-- Things to work on: ${draft.workOn || 'Not specified'}
-- Idea for next time: ${draft.improve || 'Not specified'}
-
-Guidelines for every reply:
-- Respond directly and naturally to the user's latest message and the full story of their entry.
-- NEVER repeat their intensity rating (e.g. "9/10") or repeat phrases you already used in earlier turns.
-- Validate how tough or awkward the situation felt without toxic positivity, recognise what went well, and offer 1 to 2 concrete, practical ideas or phrasing tweaks that could make next time easier.
-- Keep your tone warm, conversational, and helpful (around 80 to 140 words), ending with one thoughtful, easy-to-answer follow-up question.`;
+User's recent check-ins: ${recentLogs || 'none yet'}.`;
     }
 
     function buildJournalSystemPrompt(draft) {
@@ -3597,7 +3823,7 @@ The user just experienced a new or tough attempt and wrote:
 - Things to work on: ${draft.workOn || 'Not specified'}
 - Idea for next time: ${draft.improve || 'Not specified'}
 
-Respond directly to the specific details they shared. Validate the difficulty without toxic positivity, highlight what they already spotted that went well, and ask one focused, practical question to help them make next time 10% easier. Keep it under 90 words.`;
+Respond directly to the specific details they shared. Validate the difficulty without toxic positivity, highlight what they already spotted that went well, do not repeat the intensity score across turns, and offer one concrete, practical adjustment or question to make next time 10% easier. Keep it under 110 words.`;
     }
 
     async function fetchWithTimeout(url, options = {}, timeoutMs = 8000) {
@@ -3610,14 +3836,17 @@ Respond directly to the specific details they shared. Validate the difficulty wi
       }
     }
 
+    let cachedDiscoveredModels = null;
+    let cachedDiscoveredKey = '';
+
     async function callGeminiWithAutoDiscovery({ systemPrompt, history, userMessage, fallbackFn }) {
       try {
-        const apiKey = (appState.settings.apiKey || '').trim();
+        const apiKey = sanitizeApiKey(appState.settings.apiKey);
         if (!apiKey) {
           appState.apiConnected = false;
           appState.lastApiError = 'No Gemini API key saved yet. Tap Setup to paste your AIza... key.';
           updateApiNoticeBanners();
-          return fallbackFn();
+          return { text: fallbackFn(), isOffline: true };
         }
 
         const cleanTurns = [];
@@ -3639,48 +3868,52 @@ Respond directly to the specific details they shared. Validate the difficulty wi
           cleanTurns.push({ role: 'user', parts: [{ text: userMessage }] });
         }
 
-        // Prioritize fast, reliable models first so requests don't stall on experimental endpoints
-        const preferredModels = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3-flash-preview'];
+        const preferredModels = ['gemini-3-flash', 'gemini-3.8-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
         let models = [...preferredModels];
 
-        try {
-          const listResp = await fetchWithTimeout(
-            `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
-            {},
-            6000
-          );
-          if (listResp.ok) {
-            const listData = await listResp.json();
-            const discovered = (listData.models || [])
-              .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
-              .map((m) => String(m.name || '').replace(/^models\//, ''))
-              .filter((name) =>
-                name.startsWith('gemini-') &&
-                name.includes('flash') &&
-                !name.includes('2.0') &&
-                !name.includes('3.8') &&
-                !name.includes('live') &&
-                !name.includes('image') &&
-                !name.includes('audio') &&
-                !name.includes('tts') &&
-                !name.includes('robotics') &&
-                !name.includes('computer-use')
-              );
-            if (discovered.length) {
-              models = Array.from(new Set([...preferredModels, ...discovered]));
+        if (cachedDiscoveredModels && cachedDiscoveredKey === apiKey) {
+          models = Array.from(new Set([...preferredModels, ...cachedDiscoveredModels]));
+        } else {
+          try {
+            const listResp = await fetchWithTimeout(
+              `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`,
+              {},
+              6000
+            );
+            if (listResp.ok) {
+              const listData = await listResp.json();
+              const discovered = (listData.models || [])
+                .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                .map((m) => String(m.name || '').replace(/^models\//, ''))
+                .filter((name) =>
+                  name.startsWith('gemini-') &&
+                  name.includes('flash') &&
+                  !name.includes('2.0') &&
+                  !name.includes('live') &&
+                  !name.includes('image') &&
+                  !name.includes('audio') &&
+                  !name.includes('tts') &&
+                  !name.includes('robotics') &&
+                  !name.includes('computer-use')
+                );
+              if (discovered.length) {
+                cachedDiscoveredModels = discovered;
+                cachedDiscoveredKey = apiKey;
+                models = Array.from(new Set([...preferredModels, ...discovered]));
+              }
             }
-          }
-        } catch (e) {}
+          } catch (e) {}
+        }
 
         let lastErrMsg = '';
 
-        for (const model of models.slice(0, 4)) {
+        for (const model of models.slice(0, 5)) {
           try {
             const genConfig = {
               temperature: 0.5,
               maxOutputTokens: 1536
             };
-            if (model.includes('2.5')) {
+            if (model.startsWith('gemini-2.5-flash') && !model.startsWith('gemini-2.5-flash-lite')) {
               genConfig.thinkingConfig = { thinkingBudget: 0 };
             }
 
@@ -3700,7 +3933,6 @@ Respond directly to the specific details they shared. Validate the difficulty wi
 
             let data = await resp.json().catch(() => ({}));
 
-            // Fallback for models that do not support systemInstruction / developer instruction
             if (!resp.ok && /developer instruction|system.?instruction/i.test(data?.error?.message || '')) {
               const mergedTurns = JSON.parse(JSON.stringify(cleanTurns));
               if (mergedTurns.length && mergedTurns[0].role === 'user') {
@@ -3731,7 +3963,7 @@ Respond directly to the specific details they shared. Validate the difficulty wi
               appState.apiConnected = true;
               appState.lastApiError = '';
               updateApiNoticeBanners();
-              return text;
+              return { text, isOffline: false };
             }
             if (!lastErrMsg) lastErrMsg = `Empty response from ${model}`;
           } catch (err) {
@@ -3746,12 +3978,12 @@ Respond directly to the specific details they shared. Validate the difficulty wi
         appState.apiConnected = false;
         appState.lastApiError = lastErrMsg || 'Could not reach Gemini API.';
         updateApiNoticeBanners();
-        return fallbackFn();
+        return { text: fallbackFn(), isOffline: true };
       } catch (outerErr) {
         appState.apiConnected = false;
         appState.lastApiError = outerErr?.message || 'Unexpected error calling Gemini.';
         updateApiNoticeBanners();
-        return fallbackFn();
+        return { text: fallbackFn(), isOffline: true };
       }
     }
 
@@ -3871,14 +4103,16 @@ Respond directly to the specific details they shared. Validate the difficulty wi
       box.textContent = 'Looking gently across your recent logs...';
 
       const recent = appState.logs.slice(0, 15).map((l) => `${l.dateKey} [${l.tag}] ${l.type}: ${l.summary}`).join('\n');
-      const reply = await callGeminiWithAutoDiscovery({
+      const result = await callGeminiWithAutoDiscovery({
         systemPrompt: 'You are a warm, non-judgmental wellbeing assistant summarising a user’s recent check-ins. Highlight gentle patterns, strengths, and one kind suggestion for the week ahead in 4-5 short bullet points.',
         history: [],
         userMessage: recent || 'No recent logs yet.',
         fallbackFn: () => `• You have ${appState.logs.length} total check-ins logged across your folders and journal.\n• Pausing to externalise thoughts instead of holding them in your head reduces overwhelm.\n• For the week ahead, keep aiming for tiny 120-second starter steps rather than finishing everything at once.`
       });
 
-      box.textContent = reply;
+      box.textContent = result.isOffline
+        ? `${result.text}\n\n(Offline helper summary — check API key in Settings)`
+        : result.text;
     }
 
     function downloadCSVExport() {
@@ -4185,27 +4419,7 @@ Respond directly to the specific details they shared. Validate the difficulty wi
       document.getElementById('cfg-support-contact').value = appState.settings.supportContact || '';
       document.getElementById('cfg-med-start').value = appState.settings.medStartDate || '';
       document.getElementById('cfg-api-test-status').classList.add('hidden');
-      document.getElementById('modal-settings').classList.remove('hidden');
-    }
-
-    function closeSettingsModal() {
-      const modal = document.getElementById('modal-settings');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.style.display = 'none';
-      }
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
-    }
-
-    async function testGeminiApiKey() {
-    function openSettingsModal() {
-      document.getElementById('cfg-user-name').value = appState.settings.userName || '';
-      document.getElementById('cfg-api-key').value = appState.settings.apiKey || '';
-      document.getElementById('cfg-emergency-contact').value = appState.settings.emergencyContact || '';
-      document.getElementById('cfg-support-contact').value = appState.settings.supportContact || '';
-      document.getElementById('cfg-med-start').value = appState.settings.medStartDate || '';
-      document.getElementById('cfg-api-test-status').classList.add('hidden');
+      updateApiNoticeBanners();
       const modal = document.getElementById('modal-settings');
       if (modal) {
         modal.style.display = '';
@@ -4223,31 +4437,44 @@ Respond directly to the specific details they shared. Validate the difficulty wi
       document.documentElement.style.overflow = '';
     }
 
+    async function testGeminiApiKey() {
+      const key = sanitizeApiKey(document.getElementById('cfg-api-key')?.value);
+      const statusEl = document.getElementById('cfg-api-test-status');
+      if (!statusEl) return;
+      statusEl.classList.remove('hidden');
+
+      if (!key) {
+        statusEl.className = 'mt-1.5 text-[11px] font-bold text-[#8E3535]';
+        statusEl.textContent = 'Please paste your Gemini API key first.';
+        return;
+      }
+
       statusEl.className = 'mt-1.5 text-[11px] text-[#5C534C]';
       statusEl.textContent = 'Testing connection to Gemini...';
 
       appState.settings.apiKey = key;
       await dbSet(STORAGE_KEYS.SETTINGS, appState.settings);
 
-      const reply = await callGeminiWithAutoDiscovery({
+      const result = await callGeminiWithAutoDiscovery({
         systemPrompt: 'Reply with two words: Connected OK.',
         history: [],
         userMessage: 'Ping',
         fallbackFn: () => ''
       });
 
-      if (appState.apiConnected && reply) {
+      if (appState.apiConnected && !result.isOffline && result.text) {
         statusEl.className = 'mt-1.5 text-[11px] font-bold text-[#2F6353]';
         statusEl.textContent = '✓ Connected & saved! Gemini is active and ready.';
       } else {
         statusEl.className = 'mt-1.5 text-[11px] text-[#8E3535] break-words';
         statusEl.textContent = `✕ Failed: ${appState.lastApiError}`;
       }
+      updateApiNoticeBanners();
     }
 
     async function saveSettingsModal() {
       appState.settings.userName = document.getElementById('cfg-user-name').value.trim();
-      appState.settings.apiKey = document.getElementById('cfg-api-key').value.trim();
+      appState.settings.apiKey = sanitizeApiKey(document.getElementById('cfg-api-key').value);
       appState.settings.emergencyContact = document.getElementById('cfg-emergency-contact').value.trim();
       appState.settings.supportContact = document.getElementById('cfg-support-contact').value.trim();
       appState.settings.medStartDate = document.getElementById('cfg-med-start').value;
@@ -4294,12 +4521,6 @@ Respond directly to the specific details they shared. Validate the difficulty wi
       }
       document.body.style.overflow = '';
       document.documentElement.style.overflow = '';
-    }
-
-    function closeSafetyNetModal() {
-      document.getElementById('modal-safetynet').classList.add('hidden');
-      document.body.style.overflowY = 'auto';
-      document.documentElement.style.overflowY = 'auto';
     }
 
     function escapeHtml(str) {
