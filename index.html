@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,11 +27,17 @@
     html, body {
       margin: 0;
       padding: 0;
+      height: auto;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: visible;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
       background-color: var(--bg-warm);
       color: var(--text-ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
     }
 
     body.low-demand-mode .non-essential-ui {
@@ -113,9 +120,11 @@
   <!-- MAIN VIEWS -->
   <main class="flex-1 px-4 pt-3 space-y-4">
     <!-- Gentle Non-Blocking Toast Banner -->
-    <div id="gentle-toast" class="hidden fixed top-16 left-4 right-4 z-50 max-w-md mx-auto bg-[#2C2621] text-white px-4 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-3 text-xs">
-      <span id="gentle-toast-text" class="leading-snug"></span>
-      <button type="button" onclick="hideGentleToast()" class="px-2 py-1 rounded-lg bg-white/15 font-bold shrink-0">OK</button>
+    <div id="gentle-toast" class="hidden fixed top-16 left-4 right-4 z-50 max-w-md mx-auto pointer-events-none">
+      <div class="pointer-events-auto bg-[#2C2621] text-white px-4 py-3 rounded-2xl shadow-lg flex items-center justify-between gap-3 text-xs">
+        <span id="gentle-toast-text" class="leading-snug"></span>
+        <button type="button" onclick="hideGentleToast()" class="px-2 py-1 rounded-lg bg-white/15 font-bold shrink-0">OK</button>
+      </div>
     </div>
 
     <!-- ==================== TAB 0: WELCOME / HOME ==================== -->
@@ -4180,19 +4189,39 @@ Respond directly to the specific details they shared. Validate the difficulty wi
     }
 
     function closeSettingsModal() {
-      document.getElementById('modal-settings').classList.add('hidden');
+      const modal = document.getElementById('modal-settings');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+      }
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     }
 
     async function testGeminiApiKey() {
-      const key = document.getElementById('cfg-api-key').value.trim();
-      const statusEl = document.getElementById('cfg-api-test-status');
-      statusEl.classList.remove('hidden');
-
-      if (!key) {
-        statusEl.className = 'mt-1.5 text-[11px] text-[#8E3535]';
-        statusEl.textContent = 'Paste an API key starting with AIza... first.';
-        return;
+    function openSettingsModal() {
+      document.getElementById('cfg-user-name').value = appState.settings.userName || '';
+      document.getElementById('cfg-api-key').value = appState.settings.apiKey || '';
+      document.getElementById('cfg-emergency-contact').value = appState.settings.emergencyContact || '';
+      document.getElementById('cfg-support-contact').value = appState.settings.supportContact || '';
+      document.getElementById('cfg-med-start').value = appState.settings.medStartDate || '';
+      document.getElementById('cfg-api-test-status').classList.add('hidden');
+      const modal = document.getElementById('modal-settings');
+      if (modal) {
+        modal.style.display = '';
+        modal.classList.remove('hidden');
       }
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('modal-settings');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+      }
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
+    }
 
       statusEl.className = 'mt-1.5 text-[11px] text-[#5C534C]';
       statusEl.textContent = 'Testing connection to Gemini...';
@@ -4250,11 +4279,27 @@ Respond directly to the specific details they shared. Validate the difficulty wi
 
     function openSafetyNetModal() {
       applySettingsToUI();
-      document.getElementById('modal-safetynet').classList.remove('hidden');
+      const modal = document.getElementById('modal-safetynet');
+      if (modal) {
+        modal.style.display = '';
+        modal.classList.remove('hidden');
+      }
+    }
+
+    function closeSafetyNetModal() {
+      const modal = document.getElementById('modal-safetynet');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.style.display = 'none';
+      }
+      document.body.style.overflow = '';
+      document.documentElement.style.overflow = '';
     }
 
     function closeSafetyNetModal() {
       document.getElementById('modal-safetynet').classList.add('hidden');
+      document.body.style.overflowY = 'auto';
+      document.documentElement.style.overflowY = 'auto';
     }
 
     function escapeHtml(str) {
@@ -4288,3 +4333,4 @@ Respond directly to the specific details they shared. Validate the difficulty wi
   </script>
 </body>
 </html>
+```
