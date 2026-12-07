@@ -2992,14 +2992,17 @@
 
       if (appState.lastApiError) {
         const isAuthErr = /400|403|api.?key|permission|invalid|expired|unauthorized/i.test(appState.lastApiError);
+        const isBusyErr = /503|429|high demand|overloaded|quota|rate|temporar/i.test(appState.lastApiError);
         if (badge) {
-          badge.textContent = isAuthErr ? 'Key Issue' : 'API Issue';
+          badge.textContent = isAuthErr ? 'Key Issue' : isBusyErr ? 'Gemini Busy' : 'API Issue';
           badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FBE5E5] text-[#8E3535]';
         }
         if (settingsPill) {
           settingsPill.textContent = isAuthErr
             ? 'Invalid/Expired Key (regenerate in AI Studio)'
-            : 'API Connection Issue';
+            : isBusyErr
+              ? 'Google Servers Busy (temporary)'
+              : 'API Connection Issue';
           settingsPill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FBE5E5] text-[#8E3535]';
         }
         if (coachBanner && coachErrDetail) {
@@ -3008,7 +3011,9 @@
         }
         if (journalBanner && journalBannerText) {
           journalBanner.classList.remove('hidden');
-          journalBannerText.textContent = `Offline mode (${appState.lastApiError})`;
+          journalBannerText.textContent = isBusyErr
+            ? 'Gemini servers are briefly busy — using offline helper for this turn.'
+            : `Offline mode (${appState.lastApiError})`;
         }
       } else {
         if (badge) {
@@ -3555,9 +3560,12 @@
         if (m.role === 'user') {
           return `<div class="ml-8 p-3 rounded-2xl bg-[#D97736] text-white leading-relaxed">${escapeHtml(m.text)}</div>`;
         }
+        const badgeLabel = m.offlineReason === 'busy'
+          ? 'Offline helper reply — Gemini servers temporarily busy'
+          : 'Offline helper reply — check API key in Settings';
         return `<div class="mr-4 p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#2C2621] leading-relaxed space-y-1.5">
           <div class="whitespace-pre-line">${escapeHtml(m.text)}</div>
-          ${m.isOffline ? `<div class="inline-block px-2 py-0.5 rounded-full bg-[#FBEAD8] text-[#9C4A1A] text-[10px] font-bold">Offline helper reply — check API key in Settings</div>` : ''}
+          ${m.isOffline ? `<div class="inline-block px-2 py-0.5 rounded-full bg-[#FBEAD8] text-[#9C4A1A] text-[10px] font-bold">${badgeLabel}</div>` : ''}
         </div>`;
       });
 
@@ -3600,7 +3608,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
         fallbackFn: () => buildOfflineJournalReply(userPrompt, draft, appState.journalChatHistory.length)
       });
 
-      appState.journalChatHistory.push({ role: 'model', text: result.text, isOffline: result.isOffline });
+      appState.journalChatHistory.push({ role: 'model', text: result.text, isOffline: result.isOffline, offlineReason: result.offlineReason });
       renderJournalChatMessages(false);
       await saveAttemptJournalEntry(true);
 
@@ -3628,7 +3636,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
         fallbackFn: () => buildOfflineJournalReply(msg, draft, appState.journalChatHistory.length)
       });
 
-      appState.journalChatHistory.push({ role: 'model', text: result.text, isOffline: result.isOffline });
+      appState.journalChatHistory.push({ role: 'model', text: result.text, isOffline: result.isOffline, offlineReason: result.offlineReason });
       renderJournalChatMessages(false);
       await saveAttemptJournalEntry(true);
 
@@ -3750,7 +3758,7 @@ Idea for next time: ${draft.improve || 'not specified'}`;
         fallbackFn: () => buildOfflineCoachReply(msg)
       });
 
-      appState.coachChatHistory.push({ role: 'model', text: result.text, isOffline: result.isOffline });
+      appState.coachChatHistory.push({ role: 'model', text: result.text, isOffline: result.isOffline, offlineReason: result.offlineReason });
       renderCoachMessages(false);
       updateApiNoticeBanners();
     }
@@ -3768,9 +3776,12 @@ Idea for next time: ${draft.improve || 'not specified'}`;
           return `<div class="ml-8 p-3 rounded-2xl bg-[#D97736] text-white leading-relaxed">${escapeHtml(m.text)}</div>`;
         }
         const firstStep = extractFirstMicroStep(m.text);
+        const badgeLabel = m.offlineReason === 'busy'
+          ? 'Offline helper reply — Gemini servers temporarily busy'
+          : 'Offline helper reply — check API key in Settings';
         return `<div class="mr-4 p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#2C2621] leading-relaxed space-y-2">
           <div class="whitespace-pre-line">${escapeHtml(m.text)}</div>
-          ${m.isOffline ? `<div class="inline-block px-2 py-0.5 rounded-full bg-[#FBEAD8] text-[#9C4A1A] text-[10px] font-bold">Offline helper reply — check API key in Settings</div>` : ''}
+          ${m.isOffline ? `<div class="inline-block px-2 py-0.5 rounded-full bg-[#FBEAD8] text-[#9C4A1A] text-[10px] font-bold">${badgeLabel}</div>` : ''}
           ${firstStep ? `<div><button type="button" onclick="sendPileTaskTo120s('${escapeJsAttr(firstStep)}')"
             class="px-3 py-1.5 rounded-xl bg-[#FBEAD8] text-[#9C4A1A] text-[11px] font-bold">
             Load "${escapeHtml(firstStep.slice(0, 32))}${firstStep.length > 32 ? '...' : ''}" into 120s Timer →
@@ -3839,6 +3850,10 @@ Respond directly to the specific details they shared. Validate the difficulty wi
     let cachedDiscoveredModels = null;
     let cachedDiscoveredKey = '';
 
+    function sleepMs(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
     async function callGeminiWithAutoDiscovery({ systemPrompt, history, userMessage, fallbackFn }) {
       try {
         const apiKey = sanitizeApiKey(appState.settings.apiKey);
@@ -3846,7 +3861,7 @@ Respond directly to the specific details they shared. Validate the difficulty wi
           appState.apiConnected = false;
           appState.lastApiError = 'No Gemini API key saved yet. Tap Setup to paste your AIza... key.';
           updateApiNoticeBanners();
-          return { text: fallbackFn(), isOffline: true };
+          return { text: fallbackFn(), isOffline: true, offlineReason: 'key' };
         }
 
         const cleanTurns = [];
@@ -3909,93 +3924,107 @@ Respond directly to the specific details they shared. Validate the difficulty wi
           } catch (e) {}
         }
 
-        const models = Array.from(new Set([...fallbackModels, ...discoveredList]));
+        const models = Array.from(new Set([...fallbackModels, ...discoveredList])).slice(0, 6);
         let lastErrMsg = '';
         let authErrMsg = '';
+        let busyErrMsg = '';
 
-        for (const model of models.slice(0, 6)) {
-          try {
-            const genConfig = {
-              temperature: 0.5,
-              maxOutputTokens: 1536
-            };
-            if (model.startsWith('gemini-2.5-flash') && !model.startsWith('gemini-2.5-flash-lite')) {
-              genConfig.thinkingConfig = { thinkingBudget: 0 };
-            }
+        // Two passes: Pass 1 tries all candidate Flash models immediately; if a 503/429 demand spike hits,
+        // Pass 2 waits briefly (1.2s backoff) and retries the available Flash models before falling back offline.
+        for (let pass = 0; pass < 2; pass++) {
+          if (pass === 1) {
+            if (!busyErrMsg) break;
+            await sleepMs(1200);
+          }
 
-            let resp = await fetchWithTimeout(
-              `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
-              {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  systemInstruction: { parts: [{ text: systemPrompt }] },
-                  contents: cleanTurns,
-                  generationConfig: genConfig
-                })
-              },
-              15000
-            );
-
-            let data = await resp.json().catch(() => ({}));
-
-            if (!resp.ok && /developer instruction|system.?instruction/i.test(data?.error?.message || '')) {
-              const mergedTurns = JSON.parse(JSON.stringify(cleanTurns));
-              if (mergedTurns.length && mergedTurns[0].role === 'user') {
-                mergedTurns[0].parts[0].text = `${systemPrompt}\n\n---\n${mergedTurns[0].parts[0].text}`;
+          for (const model of models) {
+            try {
+              const genConfig = {
+                temperature: 0.5,
+                maxOutputTokens: 1536
+              };
+              if (model.startsWith('gemini-2.5-flash') && !model.startsWith('gemini-2.5-flash-lite')) {
+                genConfig.thinkingConfig = { thinkingBudget: 0 };
               }
-              resp = await fetchWithTimeout(
+
+              let resp = await fetchWithTimeout(
                 `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
                 {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
-                    contents: mergedTurns,
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    contents: cleanTurns,
                     generationConfig: genConfig
                   })
                 },
                 15000
               );
-              data = await resp.json().catch(() => ({}));
-            }
 
-            if (!resp.ok) {
-              const msg = data?.error?.message || `HTTP ${resp.status} (${model})`;
-              if (resp.status === 400 || resp.status === 401 || resp.status === 403 || /api.?key|permission|invalid|expired/i.test(msg)) {
-                authErrMsg = msg;
-              }
-              if (resp.status !== 404 || !lastErrMsg) {
-                lastErrMsg = msg;
-              }
-              continue;
-            }
+              let data = await resp.json().catch(() => ({}));
 
-            const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim();
-            if (text) {
-              appState.apiConnected = true;
-              appState.lastApiError = '';
-              updateApiNoticeBanners();
-              return { text, isOffline: false };
-            }
-            if (!lastErrMsg) lastErrMsg = `Empty response from ${model}`;
-          } catch (err) {
-            if (!lastErrMsg) {
-              lastErrMsg = err?.name === 'AbortError'
-                ? `Timed out waiting for ${model}`
-                : (err?.message || 'Network error calling Gemini API');
+              if (!resp.ok && /developer instruction|system.?instruction/i.test(data?.error?.message || '')) {
+                const mergedTurns = JSON.parse(JSON.stringify(cleanTurns));
+                if (mergedTurns.length && mergedTurns[0].role === 'user') {
+                  mergedTurns[0].parts[0].text = `${systemPrompt}\n\n---\n${mergedTurns[0].parts[0].text}`;
+                }
+                resp = await fetchWithTimeout(
+                  `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
+                  {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                      contents: mergedTurns,
+                      generationConfig: genConfig
+                    })
+                  },
+                  15000
+                );
+                data = await resp.json().catch(() => ({}));
+              }
+
+              if (!resp.ok) {
+                const msg = data?.error?.message || `HTTP ${resp.status} (${model})`;
+                if (resp.status === 400 || resp.status === 401 || resp.status === 403 || /api.?key|permission|invalid|expired/i.test(msg)) {
+                  authErrMsg = msg;
+                } else if (resp.status === 429 || resp.status === 503 || resp.status === 500 || /high demand|overloaded|quota|rate|temporar/i.test(msg)) {
+                  busyErrMsg = msg;
+                }
+                if (resp.status !== 404 || !lastErrMsg) {
+                  lastErrMsg = msg;
+                }
+                continue;
+              }
+
+              const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('').trim();
+              if (text) {
+                appState.apiConnected = true;
+                appState.lastApiError = '';
+                updateApiNoticeBanners();
+                return { text, isOffline: false };
+              }
+              if (!lastErrMsg) lastErrMsg = `Empty response from ${model}`;
+            } catch (err) {
+              if (!lastErrMsg) {
+                lastErrMsg = err?.name === 'AbortError'
+                  ? `Timed out waiting for ${model}`
+                  : (err?.message || 'Network error calling Gemini API');
+              }
             }
           }
+          if (authErrMsg) break;
         }
 
         appState.apiConnected = false;
-        appState.lastApiError = authErrMsg || lastErrMsg || 'Could not reach Gemini API.';
+        appState.lastApiError = authErrMsg || busyErrMsg || lastErrMsg || 'Could not reach Gemini API.';
         updateApiNoticeBanners();
-        return { text: fallbackFn(), isOffline: true };
+        const reason = authErrMsg ? 'key' : (busyErrMsg ? 'busy' : 'network');
+        return { text: fallbackFn(), isOffline: true, offlineReason: reason };
       } catch (outerErr) {
         appState.apiConnected = false;
         appState.lastApiError = outerErr?.message || 'Unexpected error calling Gemini.';
         updateApiNoticeBanners();
-        return { text: fallbackFn(), isOffline: true };
+        return { text: fallbackFn(), isOffline: true, offlineReason: 'network' };
       }
     }
 
