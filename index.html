@@ -30,6 +30,7 @@
       color: var(--text-ink);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
+      overscroll-behavior-y: contain;
     }
 
     body.low-demand-mode .non-essential-ui {
@@ -202,83 +203,6 @@
               <p class="text-xs text-[#5C534C] mt-0.5">See gentle weekly patterns, tag stats &amp; export backups</p>
             </div>
             <span class="text-sm font-bold text-[#2C2621] shrink-0">Open →</span>
-          </button>
-
-          <button type="button" onclick="openAppPage('scheduler')"
-            class="w-full text-left p-4 rounded-2xl bg-[#F4F5FA] hover:bg-[#E8EBF5] border border-[#D4DAE9] flex items-center justify-between gap-3 transition">
-            <div>
-              <div class="font-extrabold text-sm text-[#3E4C6E]">🧭 Time Blindness &amp; Checkpoints</div>
-              <p id="home-scheduler-subtext" class="text-xs text-[#505B75] mt-0.5">Work backwards from a leave-by or deadline time with a gentle buffer</p>
-            </div>
-            <span class="text-sm font-bold text-[#3E4C6E] shrink-0">Open →</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== DEDICATED PAGE: TIME BLINDNESS SCHEDULER ==================== -->
-    <section id="view-scheduler" class="hidden space-y-4">
-      <div id="time-blindness-card" class="essential-card bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <span class="px-3 py-1 rounded-full bg-[#E9EDF8] text-[#3E4C6E] text-[11px] font-bold">
-            ⏰ Time Blindness &amp; Transition Scheduler
-          </span>
-          <span id="tb-live-clock" class="text-xs font-extrabold text-[#5C534C]">--:--</span>
-        </div>
-
-        <div>
-          <h2 class="text-xl font-extrabold tracking-tight text-[#2C2621]">Work backwards without rushing</h2>
-          <p class="text-xs text-[#6E655F] mt-0.5">Set when you need to leave or start, and we'll map your real "stop everything &amp; get ready" time.</p>
-        </div>
-
-        <div class="space-y-3 text-xs">
-          <div>
-            <label class="block font-bold text-[#3D352E] mb-1">Event / Appointment / Deadline</label>
-            <input id="tb-event-name" type="text" placeholder="e.g. Uni lecture, GP appointment, Train..."
-              oninput="recalculateTimeBlindnessSchedule()"
-              class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2]" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block font-bold text-[#3D352E] mb-1">Target / Arrival Time</label>
-              <input id="tb-target-time" type="time" onchange="recalculateTimeBlindnessSchedule()"
-                class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-semibold" />
-            </div>
-            <div>
-              <label class="block font-bold text-[#3D352E] mb-1">Travel / Setup (mins)</label>
-              <input id="tb-travel-mins" type="number" min="0" max="240" value="20" oninput="recalculateTimeBlindnessSchedule()"
-                class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-semibold" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block font-bold text-[#3D352E] mb-1">Getting Ready (mins)</label>
-              <input id="tb-prep-mins" type="number" min="0" max="180" value="25" oninput="recalculateTimeBlindnessSchedule()"
-                class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-semibold" />
-            </div>
-            <div>
-              <label class="block font-bold text-[#3D352E] mb-1">Transition Buffer (mins)</label>
-              <input id="tb-buffer-mins" type="number" min="0" max="120" value="15" oninput="recalculateTimeBlindnessSchedule()"
-                class="w-full px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-semibold" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Visual Timeline Breakdown -->
-        <div id="tb-schedule-output" class="rounded-2xl bg-[#F4F6FB] border border-[#D8E0F0] p-4 space-y-2.5 text-xs">
-          <p class="text-[#505B75]">Pick a target time above to see your backwards countdown checkpoints.</p>
-        </div>
-
-        <div class="flex gap-2">
-          <button type="button" onclick="saveTimeBlindnessPlan()"
-            class="flex-1 py-2.5 rounded-xl bg-[#3E4C6E] text-white text-xs font-bold active:scale-[0.99] transition">
-            Save Plan
-          </button>
-          <button type="button" onclick="sendSchedulerPrepTo120s()"
-            class="px-3.5 py-2.5 rounded-xl bg-[#FBEAD8] text-[#9C4A1A] text-xs font-bold shrink-0">
-            Start Prep (120s) →
           </button>
         </div>
       </div>
@@ -685,30 +609,40 @@
         <div class="flex items-start justify-between gap-2">
           <div>
             <span class="px-3 py-1 rounded-full bg-[#EFE6F7] text-[#5B3B78] text-[11px] font-bold">
-              Time-Blindness Helper
+              Reverse Schedule Helper
             </span>
             <h2 class="text-xl font-extrabold tracking-tight mt-2">Work Backwards + Bonus Time</h2>
             <p class="text-xs text-[#6E655F] mt-0.5">
-              Set when you need to arrive, add your jobs, and protect a bonus buffer so overruns don't make you late.
+              Pick your date, set when you need to arrive, add your jobs, and save your plan for that day.
             </p>
           </div>
         </div>
 
-        <!-- Target Arrival Time & Starting Bonus Buffer -->
-        <div class="grid grid-cols-2 gap-2.5 bg-[#FAF6F0] p-3.5 rounded-2xl border border-[#EAE0D3]">
+        <!-- Date, Target Arrival Time & Starting Bonus Buffer -->
+        <div class="space-y-2.5 bg-[#FAF6F0] p-3.5 rounded-2xl border border-[#EAE0D3]">
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6E655F] mb-1">
-              Arrive / Leave By
+              Date
             </label>
-            <input id="tc-target-time" type="time" onchange="updateTimeCalcSettings()"
+            <input id="tc-target-date" type="date" onchange="updateTimeCalcSettings()"
               class="w-full px-3 py-2 rounded-xl bg-white border border-[#DFD2C2] text-sm font-extrabold text-[#2C2621]" />
           </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6E655F] mb-1">
-              Bonus Time (mins)
-            </label>
-            <input id="tc-bonus-mins" type="number" min="0" max="180" step="5" value="30" onchange="updateTimeCalcSettings()"
-              class="w-full px-3 py-2 rounded-xl bg-white border border-[#DFD2C2] text-sm font-extrabold text-[#5B3B78]" />
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6E655F] mb-1">
+                Arrive / Leave By
+              </label>
+              <input id="tc-target-time" type="time" onchange="updateTimeCalcSettings()"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-[#DFD2C2] text-sm font-extrabold text-[#2C2621]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#6E655F] mb-1">
+                Bonus Time (mins)
+              </label>
+              <input id="tc-bonus-mins" type="number" min="0" max="180" step="5" value="30" onchange="updateTimeCalcSettings()"
+                class="w-full px-3 py-2 rounded-xl bg-white border border-[#DFD2C2] text-sm font-extrabold text-[#5B3B78]" />
+            </div>
           </div>
         </div>
 
@@ -734,6 +668,54 @@
           <p id="tc-status-message" class="text-xs font-medium text-[#3D3147] leading-relaxed">
             Add your prep and travel jobs below to see when to start.
           </p>
+
+          <!-- Alarm & Alert Controls -->
+          <div class="pt-2 border-t border-[#DECFEA] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-sm">🔔</span>
+                <span class="text-xs font-extrabold text-[#2C2621]">Live Alarms</span>
+                <span id="tc-alarm-status-badge" class="px-2 py-0.5 rounded-full bg-[#EFE6F7] text-[#5B3B78] text-[10px] font-bold">Off</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="testAlarmSound()"
+                  class="px-2.5 py-1 rounded-xl bg-white border border-[#DECFEA] text-[11px] font-bold text-[#5B3B78] active:scale-95 transition">
+                  Test Ring
+                </button>
+                <button type="button" onclick="toggleTimeCalcAlarms()" id="btn-tc-alarm-toggle"
+                  class="px-3 py-1 rounded-xl bg-[#5B3B78] text-white text-[11px] font-bold active:scale-95 transition">
+                  Turn On Alarms
+                </button>
+              </div>
+            </div>
+
+            <div id="tc-alarm-details" class="hidden flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#594B66] bg-white/80 px-3 py-2 rounded-xl border border-[#E5D7F0]">
+              <span id="tc-alarm-times-text">Alarms armed for --:-- and --:--</span>
+              <button type="button" onclick="downloadCalendarAlarmICS()"
+                class="font-bold text-[#5B3B78] underline">
+                + Add to Phone Calendar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Ringing Alarm Overlay Banner -->
+        <div id="tc-ringing-banner" class="hidden rounded-3xl bg-[#8E3535] text-white p-4 shadow-lg space-y-2.5 animate-pulse">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider">⏰ Alarm Ringing</span>
+            <span id="tc-ringing-clock" class="text-xs font-bold bg-white/20 px-2 py-0.5 rounded-full">--:--</span>
+          </div>
+          <p id="tc-ringing-message" class="text-sm font-extrabold leading-snug">Time to start getting ready!</p>
+          <div class="flex gap-2">
+            <button type="button" onclick="stopRingingAlarm()"
+              class="flex-1 py-2.5 rounded-xl bg-white text-[#8E3535] text-xs font-extrabold">
+              Dismiss Alarm ✓
+            </button>
+            <button type="button" onclick="snoozeRingingAlarm(5)"
+              class="px-3.5 py-2.5 rounded-xl bg-white/20 text-white text-xs font-bold">
+              Snooze 5m
+            </button>
+          </div>
         </div>
 
         <!-- Add a Job / Step -->
@@ -786,6 +768,19 @@
           </div>
           <div id="tc-steps-list" class="space-y-2"></div>
         </div>
+
+        <!-- Save Plan for Selected Day -->
+        <div class="pt-1 space-y-3">
+          <button type="button" onclick="saveTimeCalcPlanForDay()"
+            class="w-full py-3 rounded-2xl bg-[#5B3B78] text-white text-xs font-bold shadow-sm active:scale-[0.99] transition">
+            Save Plan for Selected Date ✓
+          </button>
+
+          <div id="tc-saved-days-section" class="space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#6E655F]">Saved Day Plans</h3>
+            <div id="tc-saved-days-list" class="space-y-2"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -834,172 +829,46 @@
             placeholder="Dump multiple messy thoughts or tasks here (one per line)..."
             class="w-full p-3 rounded-xl bg-white border border-[#CFDCE8] text-xs focus:outline-none focus:border-[#4A607A]"></textarea>
           <select id="pile-dump-folder-select"
-            class="w-full min-w-0 max-w-full truncate px-3 py-2 rounded-xl bg-white border border-[#CFDCE8] text-xs font-semibold text-[#2C2621]">
-          </select>
-          <button type="button" onclick="dumpLinesFromParkPile()"
-            class="w-full py-2.5 rounded-xl bg-[#3B5570] text-white text-xs font-bold active:scale-[0.99] transition">
-            Dump All Lines to Folder
-          </button>
-        </div>
-
-        <div id="pile-folders-container" class="space-y-3"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: JOURNAL & CALENDAR ==================== -->
-    <section id="view-journal" class="hidden space-y-4">
-      <div class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <h2 class="text-xl font-extrabold tracking-tight">Journal &amp; Calendar</h2>
-            <p class="text-xs text-[#6E655F] mt-0.5">Saved locally in your browser. Tap a date to read or reflect.</p>
-          </div>
-          <button type="button" onclick="openNewJournalFromTab()"
-            class="px-3.5 py-2 rounded-full bg-[#D97736] text-white text-xs font-bold shrink-0">
-            + Write Entry
-          </button>
-        </div>
-
-        <div id="journal-calendar-filters" class="flex flex-wrap gap-1.5"></div>
-
-        <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3]">
-          <button type="button" onclick="changeJournalMonth(-1)"
-            class="px-3 py-1.5 rounded-xl bg-white border border-[#DFD2C2] text-xs font-bold text-[#4A413A]">
-            ← Prev
-          </button>
-          <span id="journal-calendar-month-label" class="text-sm font-extrabold text-[#2C2621]">Month Year</span>
-          <button type="button" onclick="changeJournalMonth(1)"
-            class="px-3 py-1.5 rounded-xl bg-white border border-[#DFD2C2] text-xs font-bold text-[#4A413A]">
-            Next →
-          </button>
-        </div>
-
-        <div class="grid grid-cols-7 text-center text-[11px] font-bold text-[#7A6F67]">
-          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
-        </div>
-
-        <div id="journal-calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
-      </div>
-
-      <div class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h3 id="journal-selected-date-title" class="text-sm font-extrabold text-[#2C2621]">Entries</h3>
-          <button type="button" onclick="openNewJournalFromTab()"
-            class="px-3 py-1.5 rounded-full bg-[#F6E4D2] text-[#9C4A1A] text-xs font-bold">
-            + Write Entry
-          </button>
-        </div>
-        <div id="journal-date-entries-list" class="space-y-3"></div>
-      </div>
-
-      <div id="saved-entry-reflect-card" class="hidden bg-white rounded-3xl p-5 border-2 border-[#D97736] shadow-sm space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#B4531A]">Reflecting on Saved Entry</span>
-            <h3 id="saved-entry-reflect-title" class="text-sm font-extrabold text-[#2C2621]">Entry</h3>
-          </div>
-          <button type="button" onclick="closeSavedEntryReflection()" class="px-2.5 py-1 rounded-full bg-[#EFE6DA] text-xs font-bold">Close</button>
-        </div>
-
-        <div id="saved-entry-reflect-messages" class="space-y-2 max-h-64 overflow-y-auto pr-1 text-xs"></div>
-
-        <div class="flex gap-2">
-          <input id="saved-entry-chat-input" type="text" placeholder="Ask Gemini about this entry..."
-            onkeydown="if(event.key==='Enter') sendSavedEntryChatMessage()"
-            class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] text-xs" />
-          <button type="button" onclick="sendSavedEntryChatMessage()"
-            class="px-4 py-2.5 rounded-xl bg-[#D97736] text-white text-xs font-bold shrink-0">
-            Send
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: AI COACH ==================== -->
-    <section id="view-coach" class="hidden space-y-4">
-      <div class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <h2 class="text-xl font-extrabold tracking-tight">Gentle AI Coach</h2>
-            <p class="text-xs text-[#6E655F] mt-0.5">Low-demand help breaking one task into a tiny 120s step.</p>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span id="coach-api-badge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#EFE6DA] text-[#5C534C]">Checking</span>
-            <button type="button" onclick="resetCoachChat()" class="px-2.5 py-1 rounded-xl bg-[#EFE6DA] text-xs font-bold text-[#4A413A]">
-              New Chat
+          <div class="flex items-center gap-2 pt-1 border-t border-[#EFE6DA] text-[11px] text-[#6E655F]">
+            <span id="coach-save-hint">Log helpful advice straight into your Journal Calendar.</span>
+            <button type="button" onclick="saveCoachChatToJournal()"
+              class="px-3 py-1.5 rounded-xl bg-[#366356] text-white font-bold shrink-0 active:scale-95 transition">
+              + Log Chat to Journal
             </button>
           </div>
         </div>
-
-        <div id="coach-api-banner" class="hidden rounded-2xl bg-[#FBE5E5] border border-[#ECC3C3] p-3 text-xs text-[#8E3535] space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-bold">Gemini API couldn't connect — using offline helper:</span>
-            <button type="button" onclick="openSettingsModal()" class="px-2.5 py-1 rounded-lg bg-[#8E3535] text-white text-[11px] font-bold shrink-0">Setup</button>
-          </div>
-          <p id="coach-api-error-detail" class="text-[11px] leading-snug break-words"></p>
-        </div>
-
-        <div class="flex flex-wrap gap-1.5">
-          <button type="button" onclick="sendCoachQuickPrompt('Help me pick 1 tiny step from my Park Pile')"
-            class="px-3 py-1.5 rounded-full bg-[#FAF6F0] border border-[#E2D6C7] text-xs font-semibold text-[#4A413A]">
-            Help me pick 1 step
-          </button>
-          <button type="button" onclick="sendCoachQuickPrompt('Help me gently reframe a mistake I made today')"
-            class="px-3 py-1.5 rounded-full bg-[#FAF6F0] border border-[#E2D6C7] text-xs font-semibold text-[#4A413A]">
-            Reframe a mistake
-          </button>
-          <button type="button" onclick="sendCoachQuickPrompt('I have very low energy. Give me a bare minimum option.')"
-            class="px-3 py-1.5 rounded-full bg-[#FAF6F0] border border-[#E2D6C7] text-xs font-semibold text-[#4A413A]">
-            Low-energy bare minimum
-          </button>
-        </div>
-
-        <div id="coach-chat-messages" class="rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3] p-3.5 space-y-3 max-h-80 overflow-y-auto text-xs">
-          <div class="p-3 rounded-2xl bg-white border border-[#E8DDD0] text-[#3D352E] leading-relaxed">
-            Hi! Tell me one thing feeling heavy or tangled right now, and we will shrink it into a gentle 120-second starter step.
-          </div>
-        </div>
-
-        <div class="flex gap-2">
-          <input id="coach-chat-input" type="text" placeholder="Tell me what feels stuck right now..."
-            onkeydown="if(event.key==='Enter') sendCoachMessage()"
-            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] text-xs" />
-          <button type="button" onclick="sendCoachMessage()"
-            class="px-4 py-2.5 rounded-xl bg-[#D97736] text-white text-xs font-bold shrink-0">
-            Send
-          </button>
-        </div>
-      </div>
-    </section>
+      </section>
 
     <!-- ==================== TAB 5: PATTERNS & BACKUPS ==================== -->
     <section id="view-patterns" class="hidden space-y-4">
       <div class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-start justify-between gap-2">
           <div>
-            <h2 class="text-xl font-extrabold tracking-tight">Patterns &amp; Logs</h2>
-            <p class="text-xs text-[#6E655F] mt-0.5">Spot gentle patterns across tags, times, and states.</p>
+            <h2 class="text-xl font-extrabold tracking-tight">Patterns &amp; Backups</h2>
+            <p class="text-xs text-[#6E655F] mt-0.5">Gentle weekly overview, quick notes &amp; full data backup/restore.</p>
           </div>
           <button type="button" onclick="generateWeeklyGeminiReview()"
-            class="px-3.5 py-2 rounded-full bg-[#D97736] text-white text-xs font-bold shrink-0">
-            Analyse Week ✨
+            class="px-3.5 py-2 rounded-full bg-[#D97736] text-white text-xs font-bold shrink-0 active:scale-95 transition">
+            Weekly Reflection ✨
           </button>
         </div>
 
-        <div id="weekly-review-box" class="hidden rounded-2xl bg-[#FBF4EC] border border-[#EBD6BE] p-4 text-xs text-[#3D352E] leading-relaxed space-y-2"></div>
+        <div id="weekly-review-box" class="hidden p-3.5 rounded-2xl bg-[#FBF4EC] border border-[#EBD6BE] text-xs text-[#3D352E] leading-relaxed whitespace-pre-line"></div>
 
         <div id="patterns-stats-grid" class="grid grid-cols-3 gap-2 text-center"></div>
 
         <div class="space-y-2">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#6E655F]">Most Logged Context Tags</h3>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#6E655F]">Check-ins by Area Tag</h3>
           <div id="patterns-tag-bars" class="space-y-2"></div>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3] space-y-2.5">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-[#6E655F]">Quick Mood / State Note</p>
+        <!-- Quick Manual Note -->
+        <div class="p-3.5 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3] space-y-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#6E655F]">Quick Log Note</p>
           <div id="patterns-quick-tags" class="flex flex-wrap gap-1.5"></div>
-          <div class="flex gap-2">
-            <input id="manual-log-note" type="text" placeholder="Quick note (e.g. Tired after lectures, felt calmer after walk)"
+          <div class="flex gap-2 pt-1">
+            <input id="manual-log-note" type="text" placeholder="Add a quick note to your log..."
+              onkeydown="if(event.key==='Enter') saveManualFeelingLog()"
               class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border border-[#DFD2C2] text-xs" />
             <button type="button" onclick="saveManualFeelingLog()"
               class="px-3.5 py-2 rounded-xl bg-[#2C2621] text-white text-xs font-bold shrink-0">
@@ -1007,31 +876,105 @@
             </button>
           </div>
         </div>
+      </div>
 
-        <div class="space-y-2">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#6E655F]">Recent History</h3>
-          <div id="patterns-history-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+      <!-- FULL IN-APP BACKUP & RESTORE CARD -->
+      <div id="backup-restore-card" class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-[#E5F0EC] text-[#366356] text-[11px] font-bold">
+              Data Safety
+            </span>
+            <h3 class="text-lg font-extrabold tracking-tight mt-1.5">Backup &amp; Restore Everything</h3>
+            <p class="text-xs text-[#6E655F] mt-0.5">
+              Save a portable backup before updating HTML files so your journal logs, Park Pile folders, and day plans are never lost.
+            </p>
+          </div>
+        </div>
+
+        <!-- Export Controls -->
+        <div class="p-3.5 rounded-2xl bg-[#FAF6F0] border border-[#EAE0D3] space-y-2.5 text-xs">
+          <label class="flex items-center gap-2 cursor-pointer text-[#4A413A]">
+            <input id="backup-include-apikey" type="checkbox" class="w-4 h-4 accent-[#D97736] rounded" />
+            <span>Include my Gemini API key in exported backup</span>
+          </label>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="downloadJSONBackup()"
+              class="py-2.5 px-3 rounded-xl bg-[#2C2621] text-white font-bold active:scale-95 transition">
+              ⬇ Download Backup (.json)
+            </button>
+            <button type="button" onclick="copyFullBackupToClipboard()"
+              class="py-2.5 px-3 rounded-xl bg-[#366356] text-white font-bold active:scale-95 transition">
+              📋 Copy Backup JSON
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="downloadCSVExport()"
+              class="py-2 px-3 rounded-xl bg-white border border-[#DFD2C2] font-bold text-[#4A413A]">
+              Export Logs (.csv)
+            </button>
+            <button type="button" onclick="copySummaryForSupport()"
+              class="py-2 px-3 rounded-xl bg-white border border-[#DFD2C2] font-bold text-[#4A413A]">
+              Copy Support Summary
+            </button>
+          </div>
+        </div>
+
+        <!-- Rolling Auto-Snapshot Recovery -->
+        <div id="auto-snapshot-box" class="p-3.5 rounded-2xl bg-[#F4F7FA] border border-[#D8E2EC] flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <div class="font-extrabold text-[#355373]">Rolling Auto-Snapshot</div>
+            <div id="auto-snapshot-meta" class="text-[11px] text-[#566A7F] truncate">Checking local snapshot...</div>
+          </div>
+          <button type="button" onclick="restoreRollingAutoSnapshot()"
+            class="px-3 py-2 rounded-xl bg-[#355373] text-white text-[11px] font-bold shrink-0 active:scale-95 transition">
+            Restore Snapshot
+          </button>
+        </div>
+
+        <!-- Restore from File or Pasted JSON -->
+        <div class="p-3.5 rounded-2xl bg-[#FBF4EC] border border-[#EBD6BE] space-y-2.5 text-xs">
+          <div class="font-extrabold text-[#9A4716]">Restore From Backup File or Pasted JSON</div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="px-3.5 py-2 rounded-xl bg-white border border-[#E4CBB0] font-bold text-[#8E4315] cursor-pointer active:scale-95 transition">
+              📂 Choose .json File
+              <input type="file" accept=".json,application/json" onchange="handleBackupFileSelect(event)" class="hidden" />
+            </label>
+            <span class="text-[11px] text-[#6E655F]">or paste backup JSON below:</span>
+          </div>
+
+          <textarea id="restore-json-textarea" rows="3" oninput="previewBackupFromTextarea()"
+            placeholder='Paste your Ground & Log backup JSON here (starts with {"exportedAt":...})'
+            class="w-full p-2.5 rounded-xl bg-white border border-[#E4CBB0] text-[11px] font-mono"></textarea>
+
+          <!-- Live Backup Preview -->
+          <div id="restore-preview-box" class="hidden p-3 rounded-xl bg-white border border-[#D97736] space-y-2">
+            <div id="restore-preview-summary" class="text-xs font-bold text-[#2C2621]"></div>
+            <div class="flex flex-wrap gap-3 text-[11px] text-[#4A413A]">
+              <label class="flex items-center gap-1.5 cursor-pointer font-semibold">
+                <input type="radio" name="restore-mode" value="merge" checked class="accent-[#D97736]" />
+                <span>Merge with existing data (recommended)</span>
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer font-semibold">
+                <input type="radio" name="restore-mode" value="replace" class="accent-[#8E3535]" />
+                <span>Replace all current data</span>
+              </label>
+            </div>
+            <button type="button" onclick="applyValidatedBackupRestore()"
+              class="w-full py-2.5 rounded-xl bg-[#D97736] text-white text-xs font-extrabold active:scale-95 transition">
+              Confirm &amp; Apply Restore ✓
+            </button>
+          </div>
         </div>
       </div>
 
+      <!-- Recent Log History -->
       <div class="bg-white rounded-3xl p-5 border border-[#E9DFD3] shadow-sm space-y-3">
-        <h3 class="text-sm font-extrabold">Export &amp; Local Backups</h3>
-        <p class="text-xs text-[#6E655F]">All data lives locally in your browser. Export anytime to keep a copy or share with support.</p>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <button type="button" onclick="downloadCSVExport()" class="py-2.5 px-3 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-bold">
-            Export CSV
-          </button>
-          <button type="button" onclick="copySummaryForSupport()" class="py-2.5 px-3 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2] font-bold">
-            Copy Summary
-          </button>
-          <button type="button" onclick="downloadJSONBackup()" class="py-2.5 px-3 rounded-xl bg-[#F3ECE2] border border-[#DFD2C2] font-bold">
-            Backup JSON
-          </button>
-          <label class="py-2.5 px-3 rounded-xl bg-[#F3ECE2] border border-[#DFD2C2] font-bold text-center cursor-pointer">
-            Restore JSON
-            <input type="file" accept=".json" onchange="restoreJSONBackup(event)" class="hidden" />
-          </label>
-        </div>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#6E655F]">Recent Logs</h3>
+        <div id="patterns-history-list" class="space-y-2"></div>
       </div>
     </section>
 
@@ -1127,7 +1070,13 @@
         </div>
 
         <div>
-          <label class="block font-bold text-[#3D352E] mb-1">Gemini API Key (stored locally in browser)</label>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label class="block font-bold text-[#3D352E]">Gemini API Key (stored locally in browser)</label>
+            <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener noreferrer"
+              class="text-[11px] font-bold text-[#D97736] underline hover:text-[#9C4A1A] shrink-0">
+              Get free Gemini API key ↗
+            </a>
+          </div>
           <div class="flex gap-2">
             <input id="cfg-api-key" type="password" placeholder="AIza..."
               class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#DFD2C2]" />
@@ -1162,9 +1111,20 @@
         <button type="button" onclick="saveSettingsModal()" class="flex-1 py-3 rounded-2xl bg-[#D97736] text-white text-xs font-bold">
           Save Settings
         </button>
-        <button type="button" onclick="closeSettingsModal()" class="px-4 py-3 rounded-2xl bg-[#EFE6DA] text-xs font-bold">
+        <button type="button" onclick="openBackupSectionFromSettings()" class="px-3.5 py-3 rounded-2xl bg-[#E5F0EC] text-[#366356] text-xs font-bold">
+          Backup / Restore
+        </button>
+        <button type="button" onclick="closeSettingsModal()" class="px-3.5 py-3 rounded-2xl bg-[#EFE6DA] text-xs font-bold">
           Cancel
         </button>
+      </div>
+
+      <!-- Creator Credit & Copyright Notice -->
+      <div class="pt-3 border-t border-[#EADFD2] text-[11px] text-[#6E655F] space-y-1">
+        <p class="font-extrabold text-[#2C2621]">Created by JR</p>
+        <p class="leading-relaxed">
+          &copy; 2026 JR. All rights reserved. Ground &amp; Log is provided for personal wellbeing and organizational support; all journal entries, tasks, and settings remain stored locally on your device.
+        </p>
       </div>
     </div>
   </div>
@@ -1206,52 +1166,16 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: TIME BLINDNESS START NUDGE ==================== -->
-  <div id="modal-reminder-alert" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-4 border-2 border-[#6B3F7D] shadow-2xl">
-      <div class="flex items-center justify-between gap-2">
-        <span class="px-3 py-1 rounded-full bg-[#F3E8F8] text-[#6B3F7D] text-[11px] font-extrabold">
-          ⏰ Gentle Transition Nudge
-        </span>
-        <span id="alert-reminder-time-badge" class="text-xs font-bold text-[#6E655F]"></span>
-      </div>
-
-      <div>
-        <h3 id="alert-reminder-title" class="text-xl font-extrabold text-[#2C2621] leading-snug">Time to start</h3>
-        <p id="alert-reminder-subtitle" class="text-xs text-[#5C534C] mt-1 leading-relaxed">
-          No need to finish the whole thing—just take one tiny 120-second starter step.
-        </p>
-      </div>
-
-      <div class="space-y-2 pt-1">
-        <button type="button" onclick="startReminderIn120s()"
-          class="w-full py-3.5 rounded-2xl bg-[#D97736] text-white text-xs font-extrabold shadow-sm active:scale-[0.99] transition">
-          Start 120s Micro-Step Now →
-        </button>
-
-        <div class="grid grid-cols-2 gap-2">
-          <button type="button" onclick="snoozeActiveReminder(10)"
-            class="py-2.5 rounded-xl bg-[#F3E8F8] text-[#6B3F7D] text-xs font-bold">
-            Snooze 10 mins
-          </button>
-          <button type="button" onclick="dismissActiveReminder()"
-            class="py-2.5 rounded-xl bg-[#EFE6DA] text-[#4A413A] text-xs font-bold">
-            Done / Dismiss
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <script>
     const STORAGE_KEYS = {
       FOLDERS: 'gl_park_pile_folders_v1',
       LOGS: 'gl_feeling_logs_v1',
       TAGS: 'gl_custom_tags_v1',
       SETTINGS: 'gl_user_settings_v1',
-      SCHEDULER: 'gl_time_blindness_v1',
-      REMINDERS: 'gl_start_reminders_v1',
-      TIMECALC: 'gl_reverse_timecalc_v1'
+      TIMECALC: 'gl_reverse_timecalc_v1',
+      TIMECALC_SAVED_DAYS: 'gl_reverse_timecalc_days_v1',
+      BONUS_TIMER: 'gl_bonus_break_timer_v1',
+      AUTO_SNAPSHOT: 'ground_and_log_auto_snapshot'
     };
 
     const DEFAULT_TAGS = ['Life', 'School', 'Home', 'Work', 'Health'];
@@ -1289,8 +1213,6 @@
       folders: [],
       logs: [],
       customTags: [],
-      reminders: [],
-      activeAlertReminderId: null,
       settings: {
         userName: '',
         apiKey: '',
@@ -1312,8 +1234,11 @@
       lastApiError: '',
       apiConnected: false,
       timeCalc: {
+        targetDate: toLocalDateKey(new Date()),
         targetTime: '09:00',
         initialBonusMins: 30,
+        alarmsEnabled: false,
+        triggeredAlarmKeys: {},
         steps: [
           { id: 'tc_1', name: 'Shower & get dressed', plannedMins: 20, actualMins: 20, done: false },
           { id: 'tc_2', name: 'Take bins out', plannedMins: 5, actualMins: 5, done: false },
@@ -1321,13 +1246,7 @@
           { id: 'tc_4', name: 'Bus journey', plannedMins: 20, actualMins: 20, done: false }
         ]
       },
-      scheduler: {
-        eventName: '',
-        targetTime: '',
-        travelMins: 20,
-        prepMins: 25,
-        bufferMins: 15
-      }
+      savedTimeCalcDays: {}
     };
 
     let gentleToastTimeout = null;
@@ -1444,14 +1363,166 @@
       }
     }
 
+    // Automatically inspect older/alternate Ground & Log storage keys and merge safely
+    async function migrateLegacyStorage() {
+      const legacyLogKeys = [
+        'ground_and_log_logs', 'groundAndLog_logs', 'gl_logs', 'gl_journal_logs',
+        'gl_feeling_logs', 'feelingLogs', 'journalEntries', 'gl_entries_v1'
+      ];
+      const legacyFolderKeys = [
+        'ground_and_log_folders', 'groundAndLog_folders', 'gl_folders',
+        'gl_park_pile', 'parkPileFolders', 'gl_park_pile_folders'
+      ];
+      const legacyTagKeys = ['gl_tags', 'gl_custom_tags', 'customTags'];
+      const legacyDayPlanKeys = ['gl_saved_day_plans', 'savedDayPlans', 'gl_timecalc_days'];
+
+      let migratedCount = 0;
+      const existingIds = new Set(appState.logs.map((l) => l.id));
+      const existingSigs = new Set(appState.logs.map((l) => `${l.timestamp}|${l.summary}`));
+
+      for (const k of legacyLogKeys) {
+        const raw = readLocalFallback(k, null) || (await dbGet(k));
+        if (Array.isArray(raw)) {
+          for (const item of raw) {
+            if (!item || typeof item !== 'object') continue;
+            const id = item.id || ('log_mig_' + Math.random().toString(36).slice(2, 9));
+            const ts = item.timestamp || new Date().toISOString();
+            const sum = item.summary || item.text || item.note || '';
+            const sig = `${ts}|${sum}`;
+            if (!existingIds.has(id) && !existingSigs.has(sig) && sum) {
+              appState.logs.push({
+                id,
+                timestamp: ts,
+                dateKey: item.dateKey || toLocalDateKey(ts),
+                type: item.type || 'Migrated Entry',
+                tag: item.tag || 'Life',
+                summary: sum,
+                nextTime: item.nextTime || '',
+                journalData: item.journalData || null,
+                chatHistory: Array.isArray(item.chatHistory) ? item.chatHistory : []
+              });
+              existingIds.add(id);
+              existingSigs.add(sig);
+              migratedCount++;
+            }
+          }
+        }
+      }
+
+      if (migratedCount > 0) {
+        appState.logs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+        await dbSet(STORAGE_KEYS.LOGS, appState.logs);
+      }
+
+      for (const k of legacyFolderKeys) {
+        const raw = readLocalFallback(k, null) || (await dbGet(k));
+        if (Array.isArray(raw)) {
+          for (const oldF of raw) {
+            if (!oldF || !oldF.name || !Array.isArray(oldF.tasks)) continue;
+            const target = appState.folders.find((f) => f.name.toLowerCase() === oldF.name.toLowerCase());
+            if (target) {
+              for (const t of oldF.tasks) {
+                if (t && !target.tasks.includes(t)) {
+                  target.tasks.push(t);
+                  migratedCount++;
+                }
+              }
+            } else {
+              appState.folders.push({
+                id: oldF.id || ('f_mig_' + Math.random().toString(36).slice(2, 8)),
+                name: oldF.name,
+                tasks: [...oldF.tasks]
+              });
+              migratedCount++;
+            }
+          }
+        }
+      }
+
+      for (const k of legacyTagKeys) {
+        const raw = readLocalFallback(k, null) || (await dbGet(k));
+        if (Array.isArray(raw)) {
+          for (const t of raw) {
+            if (typeof t === 'string' && t.trim() && !getAllTags().some((x) => x.toLowerCase() === t.trim().toLowerCase())) {
+              appState.customTags.push(t.trim());
+            }
+          }
+        }
+      }
+
+      for (const k of legacyDayPlanKeys) {
+        const raw = readLocalFallback(k, null) || (await dbGet(k));
+        if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+          for (const [dk, plan] of Object.entries(raw)) {
+            if (!appState.savedTimeCalcDays[dk] && plan && Array.isArray(plan.steps)) {
+              appState.savedTimeCalcDays[dk] = plan;
+            }
+          }
+        }
+      }
+
+      if (migratedCount > 0) {
+        await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
+        await dbSet(STORAGE_KEYS.TAGS, appState.customTags);
+        await dbSet(STORAGE_KEYS.TIMECALC_SAVED_DAYS, appState.savedTimeCalcDays);
+        showGentleToast(`Recovered ${migratedCount} item(s) from previous app storage!`);
+      }
+    }
+
+    function buildFullBackupPayload(includeApiKey = false) {
+      const settingsCopy = Object.assign({}, appState.settings);
+      if (!includeApiKey) {
+        delete settingsCopy.apiKey;
+      }
+      return {
+        app: 'Ground & Log',
+        schemaVersion: 2,
+        exportedAt: new Date().toISOString(),
+        logs: appState.logs,
+        parkPile: appState.folders,
+        folders: appState.folders,
+        customTags: appState.customTags,
+        savedDayPlans: appState.savedTimeCalcDays,
+        timeCalcState: appState.timeCalc,
+        bonusTimerState: readLocalFallback(STORAGE_KEYS.BONUS_TIMER, null),
+        settings: settingsCopy
+      };
+    }
+
+    async function saveRollingAutoSnapshot(reason = 'auto') {
+      try {
+        const hasMeaningfulData = appState.logs.length > 0 ||
+          appState.folders.some((f) => f.tasks.length > 0) ||
+          Object.keys(appState.savedTimeCalcDays || {}).length > 0;
+        if (!hasMeaningfulData) return;
+
+        const snap = buildFullBackupPayload(true);
+        snap.snapshotReason = reason;
+        await dbSet(STORAGE_KEYS.AUTO_SNAPSHOT, snap);
+        renderAutoSnapshotStatus();
+      } catch (e) {}
+    }
+
+    function renderAutoSnapshotStatus() {
+      const metaEl = document.getElementById('auto-snapshot-meta');
+      if (!metaEl) return;
+      const snap = readLocalFallback(STORAGE_KEYS.AUTO_SNAPSHOT, null);
+      if (!snap || !snap.exportedAt) {
+        metaEl.textContent = 'No auto-snapshot saved yet';
+        return;
+      }
+      const logCount = Array.isArray(snap.logs) ? snap.logs.length : 0;
+      const taskCount = Array.isArray(snap.folders) ? snap.folders.reduce((a, f) => a + (f.tasks?.length || 0), 0) : 0;
+      metaEl.textContent = `${formatDisplayTime(snap.exportedAt)} • ${logCount} logs, ${taskCount} tasks`;
+    }
+
     async function loadAllAppData() {
       const storedFolders = (await dbGet(STORAGE_KEYS.FOLDERS)) || readLocalFallback(STORAGE_KEYS.FOLDERS, null);
       const storedLogs = (await dbGet(STORAGE_KEYS.LOGS)) || readLocalFallback(STORAGE_KEYS.LOGS, []);
       const storedTags = (await dbGet(STORAGE_KEYS.TAGS)) || readLocalFallback(STORAGE_KEYS.TAGS, []);
       const storedSettings = (await dbGet(STORAGE_KEYS.SETTINGS)) || readLocalFallback(STORAGE_KEYS.SETTINGS, {});
-      const storedScheduler = (await dbGet(STORAGE_KEYS.SCHEDULER)) || readLocalFallback(STORAGE_KEYS.SCHEDULER, null);
-      const storedReminders = (await dbGet(STORAGE_KEYS.REMINDERS)) || readLocalFallback(STORAGE_KEYS.REMINDERS, []);
       const storedTimeCalc = (await dbGet(STORAGE_KEYS.TIMECALC)) || readLocalFallback(STORAGE_KEYS.TIMECALC, null);
+      const storedSavedDays = (await dbGet(STORAGE_KEYS.TIMECALC_SAVED_DAYS)) || readLocalFallback(STORAGE_KEYS.TIMECALC_SAVED_DAYS, {});
 
       appState.folders = Array.isArray(storedFolders) && storedFolders.length
         ? storedFolders
@@ -1462,19 +1533,23 @@
 
       appState.logs = Array.isArray(storedLogs) ? storedLogs : [];
       appState.customTags = Array.isArray(storedTags) ? storedTags : [];
-      appState.reminders = Array.isArray(storedReminders) ? storedReminders : [];
       appState.settings = Object.assign(
         { userName: '', apiKey: '', emergencyContact: '', supportContact: '', medStartDate: '' },
         storedSettings || {}
       );
-      if (storedScheduler && typeof storedScheduler === 'object') {
-        appState.scheduler = Object.assign(appState.scheduler, storedScheduler);
-      }
       if (storedTimeCalc && typeof storedTimeCalc === 'object' && Array.isArray(storedTimeCalc.steps)) {
         appState.timeCalc = Object.assign(appState.timeCalc, storedTimeCalc);
       }
+      if (!appState.timeCalc.targetDate) {
+        appState.timeCalc.targetDate = toLocalDateKey(new Date());
+      }
+      if (storedSavedDays && typeof storedSavedDays === 'object') {
+        appState.savedTimeCalcDays = storedSavedDays;
+      }
 
+      await migrateLegacyStorage();
       await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
+      await saveRollingAutoSnapshot('startup');
     }
 
     async function appendLog(entry) {
@@ -1489,6 +1564,7 @@
       };
       appState.logs.unshift(item);
       await dbSet(STORAGE_KEYS.LOGS, appState.logs);
+      await saveRollingAutoSnapshot('log_added');
       return item;
     }
 
@@ -1575,7 +1651,7 @@
     }
 
     function switchTab(tabName) {
-      const views = ['home', 'scheduler', 'reset', 'timecalc', 'pile', 'journal', 'coach', 'patterns'];
+      const views = ['home', 'reset', 'timecalc', 'pile', 'journal', 'coach', 'patterns'];
       views.forEach((v) => {
         const sec = document.getElementById(`view-${v}`);
         const nav = document.getElementById(`nav-${v}`);
@@ -1598,7 +1674,6 @@
       });
 
       if (tabName === 'home') renderHomeView();
-      if (tabName === 'scheduler') updateSchedulerClockAndOutput();
       if (tabName === 'reset') {
         const anyStepVisible = ['triage-step-1', 'triage-step-2', 'branch-action-120s', 'branch-tough-attempt', 'branch-heavy-low']
           .some((id) => !document.getElementById(id)?.classList.contains('hidden'));
@@ -1641,8 +1716,21 @@
     }
 
     async function updateTimeCalcSettings() {
+      const dateEl = document.getElementById('tc-target-date');
       const targetEl = document.getElementById('tc-target-time');
       const bonusEl = document.getElementById('tc-bonus-mins');
+
+      if (dateEl && dateEl.value) {
+        const chosenDate = dateEl.value;
+        appState.timeCalc.targetDate = chosenDate;
+        // If a saved plan already exists for this date, load it into the calculator
+        if (appState.savedTimeCalcDays && appState.savedTimeCalcDays[chosenDate]) {
+          stopActiveTimeCalcTimer();
+          const saved = JSON.parse(JSON.stringify(appState.savedTimeCalcDays[chosenDate]));
+          appState.timeCalc = Object.assign({}, appState.timeCalc, saved, { targetDate: chosenDate });
+          showGentleToast(`Loaded saved plan for ${formatShortDateLabel(chosenDate)}`);
+        }
+      }
       if (targetEl && targetEl.value) {
         appState.timeCalc.targetTime = targetEl.value;
       }
@@ -1652,6 +1740,82 @@
       }
       await saveTimeCalcState();
       renderTimeCalcView();
+    }
+
+    function formatShortDateLabel(dateKey) {
+      const todayKey = toLocalDateKey(new Date());
+      const tomorrowKey = toLocalDateKey(new Date(Date.now() + 24 * 60 * 60 * 1000));
+      if (dateKey === todayKey) return `Today (${dateKey})`;
+      if (dateKey === tomorrowKey) return `Tomorrow (${dateKey})`;
+      const dObj = new Date(`${dateKey}T12:00:00`);
+      if (Number.isNaN(dObj.getTime())) return dateKey;
+      return dObj.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    async function saveTimeCalcPlanForDay() {
+      const dateKey = document.getElementById('tc-target-date')?.value || appState.timeCalc.targetDate || toLocalDateKey(new Date());
+      appState.timeCalc.targetDate = dateKey;
+      appState.savedTimeCalcDays[dateKey] = JSON.parse(JSON.stringify(appState.timeCalc));
+      await dbSet(STORAGE_KEYS.TIMECALC_SAVED_DAYS, appState.savedTimeCalcDays);
+      await saveTimeCalcState();
+      renderSavedTimeCalcDays();
+      showGentleToast(`Saved schedule plan for ${formatShortDateLabel(dateKey)}!`);
+    }
+
+    async function loadSavedTimeCalcDay(dateKey) {
+      const saved = appState.savedTimeCalcDays[dateKey];
+      if (!saved) return;
+      stopActiveTimeCalcTimer();
+      appState.timeCalc = JSON.parse(JSON.stringify(saved));
+      appState.timeCalc.targetDate = dateKey;
+      await saveTimeCalcState();
+      renderTimeCalcView();
+      showGentleToast(`Loaded plan for ${formatShortDateLabel(dateKey)}`);
+    }
+
+    async function deleteSavedTimeCalcDay(dateKey) {
+      delete appState.savedTimeCalcDays[dateKey];
+      await dbSet(STORAGE_KEYS.TIMECALC_SAVED_DAYS, appState.savedTimeCalcDays);
+      renderSavedTimeCalcDays();
+      showGentleToast('Removed saved day plan.');
+    }
+
+    function renderSavedTimeCalcDays() {
+      const listEl = document.getElementById('tc-saved-days-list');
+      if (!listEl) return;
+
+      const entries = Object.entries(appState.savedTimeCalcDays || {}).sort((a, b) => a[0].localeCompare(b[0]));
+      if (!entries.length) {
+        listEl.innerHTML = `<p class="text-xs text-[#7A6F67] italic">No day plans saved yet — tap Save Plan above to store one for any date.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(([dateKey, plan]) => {
+        const targetMins = parseTimeToMinutes(plan.targetTime);
+        const plannedTotal = (plan.steps || []).reduce((acc, s) => acc + s.plannedMins, 0);
+        const startStr = formatMinutesToClock(targetMins - plannedTotal - (plan.initialBonusMins || 0));
+        const isCurrent = dateKey === appState.timeCalc.targetDate;
+
+        return `
+          <div class="p-3 rounded-2xl border ${isCurrent ? 'bg-[#F6F1FA] border-[#BFA4D6]' : 'bg-[#FAF6F0] border-[#E6DACB]'} flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-extrabold text-[#2C2621] truncate">${escapeHtml(formatShortDateLabel(dateKey))}</div>
+              <div class="text-[11px] text-[#594B66] mt-0.5">
+                Start <strong>${startStr}</strong> → Arrive <strong>${escapeHtml(plan.targetTime)}</strong> • ${(plan.steps || []).length} jobs (${plan.initialBonusMins || 0}m bonus)
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="loadSavedTimeCalcDay('${escapeJsAttr(dateKey)}')"
+                class="px-2.5 py-1.5 rounded-xl bg-[#5B3B78] text-white text-[11px] font-bold">
+                Load
+              </button>
+              <button type="button" onclick="deleteSavedTimeCalcDay('${escapeJsAttr(dateKey)}')"
+                class="px-2 py-1.5 rounded-xl bg-white border border-[#DFD2C2] text-[#8E3535] text-[11px] font-bold">
+                ✕
+              </button>
+            </div>
+          </div>`;
+      }).join('');
     }
 
     async function addTimeCalcStep() {
@@ -1777,8 +1941,10 @@
 
     function renderTimeCalcView() {
       const tc = appState.timeCalc;
+      const dateEl = document.getElementById('tc-target-date');
       const targetEl = document.getElementById('tc-target-time');
       const bonusEl = document.getElementById('tc-bonus-mins');
+      if (dateEl) dateEl.value = tc.targetDate || toLocalDateKey(new Date());
       if (targetEl) targetEl.value = tc.targetTime;
       if (bonusEl) bonusEl.value = tc.initialBonusMins;
 
@@ -1795,6 +1961,8 @@
       document.getElementById('tc-start-ready-time').textContent = formatMinutesToClock(bufferStartMins);
       document.getElementById('tc-hard-deadline-sub').textContent = `Zero-buffer deadline: ${formatMinutesToClock(hardStartMins)}`;
       document.getElementById('tc-total-jobs-sub').textContent = `Jobs total: ${plannedTotal}m`;
+
+      updateTimeCalcAlarmUI(formatMinutesToClock(bufferStartMins), formatMinutesToClock(hardStartMins));
 
       const bonusRemEl = document.getElementById('tc-bonus-remaining');
       const bonusBarEl = document.getElementById('tc-bonus-bar');
@@ -1838,6 +2006,7 @@
 
       if (!tc.steps.length) {
         listEl.innerHTML = `<p class="text-xs text-[#7A6F67] italic py-2">No jobs yet — add your shower, bins, or travel steps above.</p>`;
+        renderSavedTimeCalcDays();
         return;
       }
 
@@ -1904,13 +2073,213 @@
             </div>
           </div>`;
       }).join('');
+
+      renderSavedTimeCalcDays();
+    }
+
+    // ==================== SCHEDULED ALARMS & RINGING ENGINE ====================
+    let alarmRingInterval = null;
+    let alarmWatcherInterval = null;
+
+    function playAlarmBellBurst() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const pattern = [880, 1046.5, 880, 1046.5];
+        pattern.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.16);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + idx * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.15);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.16);
+          osc.stop(ctx.currentTime + idx * 0.16 + 0.16);
+        });
+      } catch (e) {}
+    }
+
+    function testAlarmSound() {
+      playAlarmBellBurst();
+      showGentleToast('🔔 Alarm chime tested! Make sure your device volume is turned up.');
+    }
+
+    function triggerRingingAlarm(title, message, clockStr) {
+      const banner = document.getElementById('tc-ringing-banner');
+      const msgEl = document.getElementById('tc-ringing-message');
+      const clkEl = document.getElementById('tc-ringing-clock');
+      if (banner && msgEl && clkEl) {
+        msgEl.textContent = message;
+        clkEl.textContent = clockStr;
+        banner.classList.remove('hidden');
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body: message, requireInteraction: true });
+        } catch (e) {}
+      }
+
+      if (navigator.vibrate) {
+        try { navigator.vibrate([400, 200, 400, 200, 600]); } catch (e) {}
+      }
+
+      playAlarmBellBurst();
+      if (alarmRingInterval) clearInterval(alarmRingInterval);
+      alarmRingInterval = setInterval(playAlarmBellBurst, 2200);
+    }
+
+    function stopRingingAlarm() {
+      if (alarmRingInterval) {
+        clearInterval(alarmRingInterval);
+        alarmRingInterval = null;
+      }
+      document.getElementById('tc-ringing-banner')?.classList.add('hidden');
+    }
+
+    function snoozeRingingAlarm(mins) {
+      stopRingingAlarm();
+      showGentleToast(`Snoozed for ${mins} minutes.`);
+      setTimeout(() => {
+        const nowStr = formatMinutesToClock(new Date().getHours() * 60 + new Date().getMinutes());
+        triggerRingingAlarm('Snoozed Alarm', `Your ${mins}-minute snooze is up!`, nowStr);
+      }, mins * 60 * 1000);
+    }
+
+    async function toggleTimeCalcAlarms() {
+      appState.timeCalc.alarmsEnabled = !appState.timeCalc.alarmsEnabled;
+      if (appState.timeCalc.alarmsEnabled) {
+        appState.timeCalc.triggeredAlarmKeys = {};
+        if ('Notification' in window && Notification.permission === 'default') {
+          try { await Notification.requestPermission(); } catch (e) {}
+        }
+        playAlarmBellBurst();
+        showGentleToast('Alarms armed! Keep this tab open on your device so the alarm can ring.');
+      } else {
+        stopRingingAlarm();
+        showGentleToast('Alarms turned off.');
+      }
+      await saveTimeCalcState();
+      renderTimeCalcView();
+    }
+
+    function updateTimeCalcAlarmUI(startStr, hardStr) {
+      const enabled = Boolean(appState.timeCalc.alarmsEnabled);
+      const badge = document.getElementById('tc-alarm-status-badge');
+      const btn = document.getElementById('btn-tc-alarm-toggle');
+      const details = document.getElementById('tc-alarm-details');
+      const text = document.getElementById('tc-alarm-times-text');
+      if (!badge || !btn || !details || !text) return;
+
+      if (enabled) {
+        badge.textContent = 'Armed';
+        badge.className = 'px-2 py-0.5 rounded-full bg-[#E5F0EC] text-[#366356] text-[10px] font-bold';
+        btn.textContent = 'Turn Off';
+        btn.className = 'px-3 py-1 rounded-xl bg-[#2C2621] text-white text-[11px] font-bold active:scale-95 transition';
+        details.classList.remove('hidden');
+        text.textContent = `1st ring: ${startStr} • Hard deadline: ${hardStr}`;
+      } else {
+        badge.textContent = 'Off';
+        badge.className = 'px-2 py-0.5 rounded-full bg-[#EFE6F7] text-[#5B3B78] text-[10px] font-bold';
+        btn.textContent = 'Turn On Alarms';
+        btn.className = 'px-3 py-1 rounded-xl bg-[#5B3B78] text-white text-[11px] font-bold active:scale-95 transition';
+        details.classList.add('hidden');
+      }
+    }
+
+    function downloadCalendarAlarmICS() {
+      const tc = appState.timeCalc;
+      const dateKey = tc.targetDate || toLocalDateKey(new Date());
+      const targetMins = parseTimeToMinutes(tc.targetTime);
+      const plannedTotal = tc.steps.reduce((acc, s) => acc + s.plannedMins, 0);
+      const startMins = targetMins - plannedTotal - (tc.initialBonusMins || 0);
+      const startClock = formatMinutesToClock(startMins);
+
+      const cleanDate = dateKey.replace(/-/g, '');
+      const cleanStart = startClock.replace(':', '') + '00';
+      const cleanEnd = tc.targetTime.replace(':', '') + '00';
+      const jobList = tc.steps.map((s) => `- ${s.name} (${s.plannedMins}m)`).join('\\n');
+
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//GroundAndLog//ReverseTimeCalc//EN',
+        'BEGIN:VEVENT',
+        `UID:gl-${Date.now()}@groundandlog.app`,
+        `DTSTAMP:${cleanDate}T${cleanStart}`,
+        `DTSTART:${cleanDate}T${cleanStart}`,
+        `DTEND:${cleanDate}T${cleanEnd}`,
+        `SUMMARY:Start Getting Ready (${tc.initialBonusMins}m bonus included)`,
+        `DESCRIPTION:Jobs:\\n${jobList}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Time to start getting ready!',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      triggerFileDownload(blob, `get-ready-alarm-${dateKey}.ics`);
+      showGentleToast('Calendar event with native phone alert downloaded!');
+    }
+
+    function startAlarmWatcherLoop() {
+      if (alarmWatcherInterval) clearInterval(alarmWatcherInterval);
+      alarmWatcherInterval = setInterval(() => {
+        const tc = appState.timeCalc;
+        if (!tc.alarmsEnabled) return;
+
+        const now = new Date();
+        const todayKey = toLocalDateKey(now);
+        const targetDate = tc.targetDate || todayKey;
+        if (targetDate !== todayKey) return;
+
+        const nowClock = formatMinutesToClock(now.getHours() * 60 + now.getMinutes());
+        const targetMins = parseTimeToMinutes(tc.targetTime);
+        const plannedTotal = tc.steps.reduce((acc, s) => acc + s.plannedMins, 0);
+        const overrunTotal = tc.steps.reduce((acc, s) => acc + (s.actualMins - s.plannedMins), 0);
+        const bonusRemaining = tc.initialBonusMins - overrunTotal;
+
+        const startClock = formatMinutesToClock(targetMins - plannedTotal - tc.initialBonusMins);
+        const hardClock = formatMinutesToClock(targetMins - plannedTotal);
+
+        if (!tc.triggeredAlarmKeys) tc.triggeredAlarmKeys = {};
+
+        const startKey = `${todayKey}_start_${startClock}`;
+        if (nowClock === startClock && !tc.triggeredAlarmKeys[startKey]) {
+          tc.triggeredAlarmKeys[startKey] = true;
+          saveTimeCalcState();
+          triggerRingingAlarm(
+            'Time to Start Getting Ready',
+            `Start now (${startClock}) to keep all ${Math.max(0, bonusRemaining)}m of your bonus buffer!`,
+            startClock
+          );
+        }
+
+        const hardKey = `${todayKey}_hard_${hardClock}`;
+        if (nowClock === hardClock && !tc.triggeredAlarmKeys[hardKey]) {
+          tc.triggeredAlarmKeys[hardKey] = true;
+          saveTimeCalcState();
+          triggerRingingAlarm(
+            'Zero-Buffer Deadline!',
+            `It's ${hardClock} — your bonus buffer is used up. Start immediately to arrive by ${tc.targetTime}!`,
+            hardClock
+          );
+        }
+      }, 3000);
     }
 
     function renderHomeView() {
       const name = (appState.settings.userName || '').trim();
       const titleEl = document.getElementById('home-greeting-title');
       const affEl = document.getElementById('home-affirmation-text');
-      const schedSubEl = document.getElementById('home-scheduler-subtext');
 
       if (titleEl) {
         titleEl.textContent = name ? `Hello, ${name}!` : 'Hello there!';
@@ -1919,486 +2288,11 @@
         const fn = AFFIRMATIONS[appState.affirmationIndex % AFFIRMATIONS.length];
         affEl.textContent = typeof fn === 'function' ? fn(name) : fn;
       }
-      if (schedSubEl) {
-        const pendingCount = (appState.reminders || []).filter((r) => !r.completed).length;
-        schedSubEl.textContent = pendingCount > 0
-          ? `${pendingCount} planned start reminder${pendingCount === 1 ? '' : 's'} active`
-          : 'Set morning or future-date start nudges so jobs don\'t slip past';
-      }
-    }
-
-    function openTimeBlindnessHelper() {
-      switchTab('reset');
-      renderScheduledReminders();
-      const card = document.getElementById('time-blindness-card');
-      if (card) {
-        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }
-
-    function initTimeBlindnessDefaults() {
-      const dateInp = document.getElementById('sched-date-input');
-      const timeInp = document.getElementById('sched-time-input');
-      if (dateInp && !dateInp.value) {
-        dateInp.value = toLocalDateKey(new Date());
-      }
-      if (timeInp && !timeInp.value) {
-        const nextHour = new Date(Date.now() + 60 * 60 * 1000);
-        const hh = String(nextHour.getHours()).padStart(2, '0');
-        const mm = String(nextHour.getMinutes()).padStart(2, '0');
-        timeInp.value = `${hh}:${mm}`;
-      }
-    }
-
-    function playGentleChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const notes = [523.25, 659.25, 783.99];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.18);
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.18);
-          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.18 + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.18 + 0.65);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.18);
-          osc.stop(ctx.currentTime + idx * 0.18 + 0.7);
-        });
-      } catch (e) {}
-    }
-
-    async function requestReminderNotificationPermission() {
-      if (!('Notification' in window)) {
-        showGentleToast('In-app reminders & chime are active! (Browser notifications unavailable here.)');
-        return;
-      }
-      if (Notification.permission === 'granted') {
-        playGentleChime();
-        showGentleToast('Alerts & gentle chime are already enabled!');
-        return;
-      }
-      const perm = await Notification.requestPermission();
-      if (perm === 'granted') {
-        playGentleChime();
-        showGentleToast('Browser notifications enabled for your scheduled jobs!');
-      } else {
-        showGentleToast('In-app popups & chime will still alert you whenever this tab is open.');
-      }
-      updateNotificationButtonState();
-    }
-
-    function updateNotificationButtonState() {
-      const btn = document.getElementById('btn-enable-notifs');
-      if (!btn || !('Notification' in window)) return;
-      if (Notification.permission === 'granted') {
-        btn.textContent = '🔔 Alerts On';
-        btn.className = 'px-3 py-1.5 rounded-full bg-[#E5F0EC] border border-[#CFE0D7] text-[11px] font-bold text-[#366356] shrink-0';
-      }
-    }
-
-    async function addScheduledReminder() {
-      const taskInp = document.getElementById('sched-task-input');
-      const dateInp = document.getElementById('sched-date-input');
-      const timeInp = document.getElementById('sched-time-input');
-      const nudgeSel = document.getElementById('sched-nudge-select');
-
-      const title = (taskInp?.value || '').trim();
-      const dateStr = dateInp?.value || toLocalDateKey(new Date());
-      const timeStr = timeInp?.value || '';
-      const nudgeMins = Number(nudgeSel?.value || 0);
-
-      if (!title) {
-        showGentleToast('Type the job or activity you want to be reminded to start.');
-        return;
-      }
-      if (!dateStr || !timeStr) {
-        showGentleToast('Choose both a date and start time.');
-        return;
-      }
-
-      const startDt = new Date(`${dateStr}T${timeStr}:00`);
-      if (Number.isNaN(startDt.getTime())) {
-        showGentleToast('Please pick a valid date and time.');
-        return;
-      }
-
-      const triggerAtMs = startDt.getTime() - nudgeMins * 60 * 1000;
-
-      const reminder = {
-        id: 'rem_' + Date.now(),
-        title,
-        dateStr,
-        timeStr,
-        nudgeMins,
-        startAtMs: startDt.getTime(),
-        triggerAtMs,
-        notified: false,
-        completed: false
-      };
-
-      appState.reminders.push(reminder);
-      appState.reminders.sort((a, b) => a.startAtMs - b.startAtMs);
-      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
-
-      if (taskInp) taskInp.value = '';
-      renderScheduledReminders();
-      renderHomeView();
-
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission().then(updateNotificationButtonState).catch(() => {});
-      }
-
-      showGentleToast(`Reminder set for ${formatScheduledDateTime(reminder)}!`);
-    }
-
-    function formatScheduledDateTime(rem) {
-      const todayKey = toLocalDateKey(new Date());
-      const tomorrowKey = toLocalDateKey(new Date(Date.now() + 24 * 60 * 60 * 1000));
-      let dayLabel = rem.dateStr;
-      if (rem.dateStr === todayKey) dayLabel = 'Today';
-      else if (rem.dateStr === tomorrowKey) dayLabel = 'Tomorrow';
-      else {
-        const dObj = new Date(`${rem.dateStr}T12:00:00`);
-        dayLabel = dObj.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-      }
-      return `${dayLabel} at ${rem.timeStr}`;
-    }
-
-    function formatCountdownText(rem) {
-      const diffMs = rem.triggerAtMs - Date.now();
-      if (rem.completed) return 'Started / Done';
-      if (diffMs <= 0) return 'Due now';
-      const totalMins = Math.ceil(diffMs / 60000);
-      if (totalMins < 60) return `in ${totalMins}m`;
-      const hrs = Math.floor(totalMins / 60);
-      const mins = totalMins % 60;
-      if (hrs < 24) return mins > 0 ? `in ${hrs}h ${mins}m` : `in ${hrs}h`;
-      const days = Math.floor(hrs / 24);
-      return `in ${days}d ${hrs % 24}h`;
-    }
-
-    function renderScheduledReminders() {
-      const listEl = document.getElementById('sched-reminders-list');
-      const clockEl = document.getElementById('sched-live-clock');
-      if (clockEl) {
-        clockEl.textContent = 'Now: ' + new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-      }
-      if (!listEl) return;
-
-      const activeList = appState.reminders.filter((r) => !r.completed);
-      if (!activeList.length) {
-        listEl.innerHTML = `<p class="text-xs text-[#7A6F67] italic py-1">No scheduled jobs yet — add one above in the morning or for an upcoming day.</p>`;
-        return;
-      }
-
-      listEl.innerHTML = activeList.map((rem) => {
-        const nudgeLabel = rem.nudgeMins > 0 ? ` • ${rem.nudgeMins}m heads-up` : '';
-        return `
-          <div class="p-3 rounded-2xl bg-[#F8F3FA] border border-[#E2D2EA] text-xs space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="font-extrabold text-[#2C2621] break-words">${escapeHtml(rem.title)}</div>
-                <div class="text-[11px] text-[#5A4963] mt-0.5">
-                  📅 ${escapeHtml(formatScheduledDateTime(rem))}${escapeHtml(nudgeLabel)}
-                </div>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-white border border-[#DEC9E8] text-[10px] font-extrabold text-[#6B3F7D] shrink-0">
-                ${escapeHtml(formatCountdownText(rem))}
-              </span>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
-              <button type="button" onclick="launchReminderInto120s('${escapeJsAttr(rem.id)}')"
-                class="px-2.5 py-1 rounded-lg bg-[#D97736] text-white text-[10px] font-bold">
-                Start 120s →
-              </button>
-              <button type="button" onclick="downloadReminderICS('${escapeJsAttr(rem.id)}')"
-                class="px-2.5 py-1 rounded-lg bg-white border border-[#DEC9E8] text-[#5A4963] text-[10px] font-bold">
-                + Phone Calendar (.ics)
-              </button>
-              <button type="button" onclick="deleteScheduledReminder('${escapeJsAttr(rem.id)}')"
-                class="px-2.5 py-1 rounded-lg bg-[#EFE6DA] text-[#5C534C] text-[10px] font-bold ml-auto">
-                Remove
-              </button>
-            </div>
-          </div>`;
-      }).join('');
-    }
-
-    async function deleteScheduledReminder(remId) {
-      appState.reminders = appState.reminders.filter((r) => r.id !== remId);
-      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
-      renderScheduledReminders();
-      renderHomeView();
-    }
-
-    async function launchReminderInto120s(remId) {
-      const rem = appState.reminders.find((r) => r.id === remId);
-      if (!rem) return;
-      rem.completed = true;
-      rem.notified = true;
-      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
-      renderScheduledReminders();
-      renderHomeView();
-      sendPileTaskTo120s(rem.title);
-    }
-
-    function downloadReminderICS(remId) {
-      const rem = appState.reminders.find((r) => r.id === remId);
-      if (!rem) return;
-      const startDt = new Date(rem.startAtMs);
-      const endDt = new Date(rem.startAtMs + 15 * 60 * 1000);
-      const toICSDate = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-      const alarmTrigger = rem.nudgeMins > 0 ? `-PT${rem.nudgeMins}M` : '-PT0M';
-
-      const icsContent = [
-        'BEGIN:VCALENDAR',
-        'VERSION:2.0',
-        'PRODID:-//GroundAndLog//TimeBlindnessHelper//EN',
-        'BEGIN:VEVENT',
-        `UID:${rem.id}@groundandlog.local`,
-        `DTSTAMP:${toICSDate(new Date())}`,
-        `DTSTART:${toICSDate(startDt)}`,
-        `DTEND:${toICSDate(endDt)}`,
-        `SUMMARY:Start: ${rem.title.replace(/[\r\n]/g, ' ')}`,
-        'DESCRIPTION:Gentle start nudge from Ground & Log (120s micro-step)',
-        'BEGIN:VALARM',
-        `TRIGGER:${alarmTrigger}`,
-        'ACTION:DISPLAY',
-        `DESCRIPTION:Time to start: ${rem.title.replace(/[\r\n]/g, ' ')}`,
-        'END:VALARM',
-        'END:VEVENT',
-        'END:VCALENDAR'
-      ].join('\r\n');
-
-      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
-      triggerFileDownload(blob, `start-${rem.dateStr}-${rem.timeStr.replace(':', '')}.ics`);
-      showGentleToast('Calendar event downloaded — tap it to add to your phone calendar/alarm!');
-    }
-
-    let reminderTickerInterval = null;
-    function startReminderEngine() {
-      if (reminderTickerInterval) clearInterval(reminderTickerInterval);
-      checkDueReminders();
-      reminderTickerInterval = setInterval(() => {
-        checkDueReminders();
-        renderScheduledReminders();
-      }, 5000);
-    }
-
-    async function checkDueReminders() {
-      if (appState.activeAlertReminderId) return;
-      const now = Date.now();
-      const due = appState.reminders.find((r) => !r.completed && !r.notified && r.triggerAtMs <= now);
-      if (!due) return;
-
-      due.notified = true;
-      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
-
-      appState.activeAlertReminderId = due.id;
-      playGentleChime();
-
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification(`Ground & Log: Time to start`, {
-            body: `${due.title} (scheduled ${due.timeStr})`
-          });
-        } catch (e) {}
-      }
-
-      const titleEl = document.getElementById('alert-reminder-title');
-      const badgeEl = document.getElementById('alert-reminder-time-badge');
-      const subEl = document.getElementById('alert-reminder-subtitle');
-      if (titleEl) titleEl.textContent = due.title;
-      if (badgeEl) badgeEl.textContent = `Target: ${due.timeStr}`;
-      if (subEl) {
-        subEl.textContent = due.nudgeMins > 0
-          ? `Heads-up (${due.nudgeMins} mins before ${due.timeStr}). Wrap up your current tab and take a tiny 120s starter step.`
-          : `It's ${due.timeStr}. No need to finish everything—just take one tiny 120-second starter step.`;
-      }
-      document.getElementById('modal-reminder-alert')?.classList.remove('hidden');
-      renderScheduledReminders();
-      renderHomeView();
-    }
-
-    async function snoozeActiveReminder(mins) {
-      const rem = appState.reminders.find((r) => r.id === appState.activeAlertReminderId);
-      document.getElementById('modal-reminder-alert')?.classList.add('hidden');
-      appState.activeAlertReminderId = null;
-      if (!rem) return;
-
-      rem.triggerAtMs = Date.now() + mins * 60 * 1000;
-      rem.notified = false;
-      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
-      renderScheduledReminders();
-      showGentleToast(`Snoozed "${rem.title}" for ${mins} minutes.`);
-    }
-
-    async function dismissActiveReminder() {
-      const rem = appState.reminders.find((r) => r.id === appState.activeAlertReminderId);
-      document.getElementById('modal-reminder-alert')?.classList.add('hidden');
-      appState.activeAlertReminderId = null;
-      if (!rem) return;
-
-      rem.completed = true;
-      await dbSet(STORAGE_KEYS.REMINDERS, appState.reminders);
-      renderScheduledReminders();
-      renderHomeView();
-    }
-
-    async function startReminderIn120s() {
-      const remId = appState.activeAlertReminderId;
-      document.getElementById('modal-reminder-alert')?.classList.add('hidden');
-      appState.activeAlertReminderId = null;
-      if (remId) {
-        await launchReminderInto120s(remId);
-      }
     }
 
     function cycleAffirmation() {
       appState.affirmationIndex = (appState.affirmationIndex + 1) % AFFIRMATIONS.length;
       renderHomeView();
-    }
-
-    function openSchedulerSection() {
-      openAppPage('scheduler');
-    }
-
-    function formatMinutesAsClock(totalMins) {
-      const normalized = ((totalMins % 1440) + 1440) % 1440;
-      const hh = String(Math.floor(normalized / 60)).padStart(2, '0');
-      const mm = String(normalized % 60).padStart(2, '0');
-      return `${hh}:${mm}`;
-    }
-
-    function formatCountdownDiff(diffMins) {
-      if (diffMins < 0) return `${Math.abs(diffMins)}m ago`;
-      if (diffMins === 0) return 'Right now';
-      const h = Math.floor(diffMins / 60);
-      const m = diffMins % 60;
-      return h > 0 ? `in ${h}h ${m}m` : `in ${m}m`;
-    }
-
-    function initTimeBlindnessScheduler() {
-      const nameEl = document.getElementById('tb-event-name');
-      const timeEl = document.getElementById('tb-target-time');
-      const travelEl = document.getElementById('tb-travel-mins');
-      const prepEl = document.getElementById('tb-prep-mins');
-      const bufferEl = document.getElementById('tb-buffer-mins');
-      if (!timeEl) return;
-
-      if (nameEl) nameEl.value = appState.scheduler.eventName || '';
-      if (travelEl) travelEl.value = appState.scheduler.travelMins ?? 20;
-      if (prepEl) prepEl.value = appState.scheduler.prepMins ?? 25;
-      if (bufferEl) bufferEl.value = appState.scheduler.bufferMins ?? 15;
-
-      if (appState.scheduler.targetTime) {
-        timeEl.value = appState.scheduler.targetTime;
-      } else {
-        const soon = new Date(Date.now() + 90 * 60000);
-        const defaultHH = String(soon.getHours()).padStart(2, '0');
-        const defaultMM = String(Math.floor(soon.getMinutes() / 5) * 5).padStart(2, '0');
-        timeEl.value = `${defaultHH}:${defaultMM}`;
-      }
-
-      updateSchedulerClockAndOutput();
-      setInterval(updateSchedulerClockAndOutput, 15000);
-    }
-
-    function updateSchedulerClockAndOutput() {
-      const now = new Date();
-      const clockEl = document.getElementById('tb-live-clock');
-      if (clockEl) {
-        clockEl.textContent = `Now ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      }
-      recalculateTimeBlindnessSchedule();
-    }
-
-    function recalculateTimeBlindnessSchedule() {
-      const out = document.getElementById('tb-schedule-output');
-      const targetStr = document.getElementById('tb-target-time')?.value || '';
-      if (!out) return;
-      if (!targetStr) {
-        out.innerHTML = `<p class="text-[#505B75]">Pick a target time above to see your backwards countdown checkpoints.</p>`;
-        return;
-      }
-
-      const [hh, mm] = targetStr.split(':').map(Number);
-      const targetTotal = hh * 60 + mm;
-      const travel = Math.max(0, Number(document.getElementById('tb-travel-mins')?.value || 0));
-      const prep = Math.max(0, Number(document.getElementById('tb-prep-mins')?.value || 0));
-      const buffer = Math.max(0, Number(document.getElementById('tb-buffer-mins')?.value || 0));
-
-      const leaveTotal = targetTotal - travel;
-      const prepStartTotal = leaveTotal - prep;
-      const windDownTotal = prepStartTotal - buffer;
-
-      const now = new Date();
-      const nowTotal = now.getHours() * 60 + now.getMinutes();
-
-      const eventLabel = (document.getElementById('tb-event-name')?.value || '').trim() || 'Target / Arrive';
-
-      out.innerHTML = `
-        <div class="flex items-center justify-between py-1 border-b border-[#DCE3F2]">
-          <div>
-            <span class="font-extrabold text-[#3E4C6E]">1. Wind down &amp; save work</span>
-            <span class="block text-[11px] text-[#606C88]">${buffer}m gentle transition buffer</span>
-          </div>
-          <div class="text-right">
-            <span class="font-extrabold text-sm text-[#2C2621]">${formatMinutesAsClock(windDownTotal)}</span>
-            <span class="block text-[10px] font-bold text-[#606C88]">${formatCountdownDiff(windDownTotal - nowTotal)}</span>
-          </div>
-        </div>
-        <div class="flex items-center justify-between py-1 border-b border-[#DCE3F2]">
-          <div>
-            <span class="font-extrabold text-[#9A4716]">2. Start getting ready</span>
-            <span class="block text-[11px] text-[#606C88]">${prep}m shoes, bag, keys, water</span>
-          </div>
-          <div class="text-right">
-            <span class="font-extrabold text-sm text-[#9A4716]">${formatMinutesAsClock(prepStartTotal)}</span>
-            <span class="block text-[10px] font-bold text-[#9A4716]">${formatCountdownDiff(prepStartTotal - nowTotal)}</span>
-          </div>
-        </div>
-        <div class="flex items-center justify-between py-1 border-b border-[#DCE3F2]">
-          <div>
-            <span class="font-extrabold text-[#2C2621]">3. Out the door / Join</span>
-            <span class="block text-[11px] text-[#606C88]">${travel}m travel / setup time</span>
-          </div>
-          <div class="text-right">
-            <span class="font-extrabold text-sm text-[#2C2621]">${formatMinutesAsClock(leaveTotal)}</span>
-            <span class="block text-[10px] font-bold text-[#606C88]">${formatCountdownDiff(leaveTotal - nowTotal)}</span>
-          </div>
-        </div>
-        <div class="flex items-center justify-between pt-1">
-          <span class="font-extrabold text-[#366356]">4. ${escapeHtml(eventLabel)}</span>
-          <span class="font-extrabold text-sm text-[#366356]">${formatMinutesAsClock(targetTotal)}</span>
-        </div>
-      `;
-    }
-
-    async function saveTimeBlindnessPlan() {
-      appState.scheduler = {
-        eventName: document.getElementById('tb-event-name')?.value.trim() || '',
-        targetTime: document.getElementById('tb-target-time')?.value || '',
-        travelMins: Math.max(0, Number(document.getElementById('tb-travel-mins')?.value || 0)),
-        prepMins: Math.max(0, Number(document.getElementById('tb-prep-mins')?.value || 0)),
-        bufferMins: Math.max(0, Number(document.getElementById('tb-buffer-mins')?.value || 0))
-      };
-      await dbSet(STORAGE_KEYS.SCHEDULER, appState.scheduler);
-      showGentleToast('Transition schedule saved on your device!');
-    }
-
-    function sendSchedulerPrepTo120s() {
-      const eventName = (document.getElementById('tb-event-name')?.value || '').trim();
-      const stepLabel = eventName
-        ? `Gather bag, keys & shoes for ${eventName}`
-        : 'Gather bag, keys & shoes for leaving';
-      sendPileTaskTo120s(stepLabel);
     }
 
     function updateApiNoticeBanners() {
@@ -2455,30 +2349,135 @@
     // ==================== BONUS / PROCRASTINATION COUNTDOWN ====================
     let bonusDefaultMinutes = 15;
     let bonusRemainingSeconds = bonusDefaultMinutes * 60;
+    let bonusEndTimestamp = null;
     let bonusRunning = false;
     let bonusInterval = null;
     let bonusFiveMinWarned = false;
+    let bonusCompletedNotified = false;
 
-    function playGentleChime(type = 'warning') {
+    function persistBonusTimerState() {
+      const payload = {
+        totalSeconds: bonusDefaultMinutes * 60,
+        remainingSecondsWhenPaused: bonusRemainingSeconds,
+        endTimestamp: bonusRunning ? bonusEndTimestamp : null,
+        isRunning: bonusRunning,
+        fiveMinWarned: bonusFiveMinWarned,
+        completedNotified: bonusCompletedNotified,
+        updatedAt: Date.now()
+      };
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const notes = type === 'warning' ? [523.25, 659.25] : [659.25, 587.33, 523.25];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.22);
-          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.22);
-          gain.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + idx * 0.22 + 0.04);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.22 + 0.35);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.22);
-          osc.stop(ctx.currentTime + idx * 0.22 + 0.38);
-        });
+        localStorage.setItem(STORAGE_KEYS.BONUS_TIMER, JSON.stringify(payload));
       } catch (e) {}
+      dbSet(STORAGE_KEYS.BONUS_TIMER, payload);
+    }
+
+    function startBonusTickerInterval() {
+      if (bonusInterval) clearInterval(bonusInterval);
+      bonusInterval = setInterval(() => {
+        if (!bonusRunning) return;
+        const now = Date.now();
+        const rem = bonusEndTimestamp ? Math.max(0, Math.round((bonusEndTimestamp - now) / 1000)) : 0;
+        bonusRemainingSeconds = rem;
+
+        if (bonusRemainingSeconds > 0) {
+          if (bonusRemainingSeconds <= 300 && !bonusFiveMinWarned) {
+            bonusFiveMinWarned = true;
+            persistBonusTimerState();
+            sendBonusNotification(
+              '5 Minutes Left',
+              'Gentle 5-minute warning on your bonus break time.',
+              'warning'
+            );
+          }
+          updateBonusCountdownUI();
+        } else {
+          bonusRunning = false;
+          bonusEndTimestamp = null;
+          clearInterval(bonusInterval);
+          bonusInterval = null;
+          if (!bonusCompletedNotified) {
+            bonusCompletedNotified = true;
+            sendBonusNotification(
+              'Bonus Time Complete',
+              'Your bonus break is up! Ready to pick one tiny 120s step?',
+              'done'
+            );
+          }
+          persistBonusTimerState();
+          updateBonusCountdownUI();
+        }
+      }, 1000);
+    }
+
+    async function restoreBonusTimerState() {
+      const saved = readLocalFallback(STORAGE_KEYS.BONUS_TIMER, null) || (await dbGet(STORAGE_KEYS.BONUS_TIMER));
+      if (!saved || typeof saved !== 'object') {
+        updateBonusCountdownUI();
+        return;
+      }
+
+      if (typeof saved.totalSeconds === 'number' && saved.totalSeconds >= 60) {
+        bonusDefaultMinutes = Math.round(saved.totalSeconds / 60);
+      }
+      bonusFiveMinWarned = Boolean(saved.fiveMinWarned);
+      bonusCompletedNotified = Boolean(saved.completedNotified);
+
+      if (saved.isRunning && typeof saved.endTimestamp === 'number') {
+        const rem = Math.max(0, Math.round((saved.endTimestamp - Date.now()) / 1000));
+        bonusRemainingSeconds = rem;
+        if (rem > 0) {
+          bonusRunning = true;
+          bonusEndTimestamp = saved.endTimestamp;
+          if (rem <= 300 && !bonusFiveMinWarned) {
+            bonusFiveMinWarned = true;
+            sendBonusNotification(
+              '5 Minutes Left',
+              'Gentle 5-minute warning on your bonus break time.',
+              'warning'
+            );
+          }
+          persistBonusTimerState();
+          startBonusTickerInterval();
+        } else {
+          bonusRunning = false;
+          bonusEndTimestamp = null;
+          if (!bonusCompletedNotified) {
+            bonusCompletedNotified = true;
+            sendBonusNotification(
+              'Bonus Time Complete',
+              'Your bonus break finished while away! Ready for 1 tiny step?',
+              'done'
+            );
+          }
+          persistBonusTimerState();
+        }
+      } else {
+        bonusRunning = false;
+        bonusEndTimestamp = null;
+        if (typeof saved.remainingSecondsWhenPaused === 'number') {
+          bonusRemainingSeconds = Math.max(0, saved.remainingSecondsWhenPaused);
+        } else {
+          bonusRemainingSeconds = bonusDefaultMinutes * 60;
+        }
+      }
+      updateBonusCountdownUI();
+    }
+
+    function sendBonusMinutesToBreakDock(mins) {
+      const validMins = Math.max(1, Math.min(180, Math.round(mins)));
+      bonusRunning = false;
+      bonusEndTimestamp = null;
+      if (bonusInterval) {
+        clearInterval(bonusInterval);
+        bonusInterval = null;
+      }
+      bonusDefaultMinutes = validMins;
+      bonusRemainingSeconds = validMins * 60;
+      bonusFiveMinWarned = validMins <= 5;
+      bonusCompletedNotified = false;
+      persistBonusTimerState();
+      updateBonusCountdownUI();
+      showGentleToast(`Loaded ${validMins}m into your Bonus Break timer!`);
     }
 
     function sendBonusNotification(title, body, chimeType) {
@@ -2532,14 +2531,70 @@
 
     function adjustBonusMinutes(deltaMins) {
       if (!bonusRunning && bonusRemainingSeconds === bonusDefaultMinutes * 60) {
-        bonusDefaultMinutes = Math.max(5, Math.min(120, bonusDefaultMinutes + deltaMins));
+        bonusDefaultMinutes = Math.max(1, Math.min(180, bonusDefaultMinutes + deltaMins));
         bonusRemainingSeconds = bonusDefaultMinutes * 60;
       } else {
-        bonusRemainingSeconds = Math.max(60, Math.min(120 * 60, bonusRemainingSeconds + deltaMins * 60));
+        bonusRemainingSeconds = Math.max(60, Math.min(180 * 60, bonusRemainingSeconds + deltaMins * 60));
+        if (bonusRunning && bonusEndTimestamp) {
+          bonusEndTimestamp = Date.now() + bonusRemainingSeconds * 1000;
+        }
       }
       if (bonusRemainingSeconds > 300) {
         bonusFiveMinWarned = false;
       }
+      if (bonusRemainingSeconds > 0) {
+        bonusCompletedNotified = false;
+      }
+      persistBonusTimerState();
+      updateBonusCountdownUI();
+    }
+
+    function toggleBonusCountdown() {
+      if (bonusRemainingSeconds <= 0) {
+        resetBonusCountdown();
+      }
+
+      if ('Notification' in window && Notification.permission === 'default') {
+        try {
+          Notification.requestPermission().catch(() => {});
+        } catch (e) {}
+      }
+
+      bonusRunning = !bonusRunning;
+
+      if (bonusRunning) {
+        bonusEndTimestamp = Date.now() + bonusRemainingSeconds * 1000;
+        if (bonusRemainingSeconds <= 300) {
+          bonusFiveMinWarned = true;
+        }
+        persistBonusTimerState();
+        startBonusTickerInterval();
+      } else {
+        if (bonusEndTimestamp) {
+          bonusRemainingSeconds = Math.max(0, Math.round((bonusEndTimestamp - Date.now()) / 1000));
+        }
+        bonusEndTimestamp = null;
+        if (bonusInterval) {
+          clearInterval(bonusInterval);
+          bonusInterval = null;
+        }
+        persistBonusTimerState();
+      }
+
+      updateBonusCountdownUI();
+    }
+
+    function resetBonusCountdown() {
+      bonusRunning = false;
+      bonusEndTimestamp = null;
+      if (bonusInterval) {
+        clearInterval(bonusInterval);
+        bonusInterval = null;
+      }
+      bonusRemainingSeconds = bonusDefaultMinutes * 60;
+      bonusFiveMinWarned = false;
+      bonusCompletedNotified = false;
+      persistBonusTimerState();
       updateBonusCountdownUI();
     }
 
@@ -3379,6 +3434,45 @@ Idea for next time: ${draft.improve || 'not specified'}`;
       }
     }
 
+    async function saveCoachChatToJournal() {
+      if (!appState.coachChatHistory || !appState.coachChatHistory.length) {
+        showGentleToast('Send a message in Gentle AI Coach first before saving to your journal.');
+        return;
+      }
+
+      const firstUserTurn = appState.coachChatHistory.find((m) => m.role === 'user');
+      const topic = firstUserTurn ? firstUserTurn.text.slice(0, 60) : 'Coaching check-in';
+      const transcript = appState.coachChatHistory
+        .map((m) => `${m.role === 'user' ? 'Me' : 'Coach'}: ${m.text}`)
+        .join('\n\n');
+
+      const lastModelTurn = [...appState.coachChatHistory].reverse().find((m) => m.role === 'model');
+      const nextStep = lastModelTurn ? extractFirstMicroStep(lastModelTurn.text) : '';
+
+      const entry = {
+        id: 'log_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        dateKey: toLocalDateKey(new Date()),
+        type: 'AI Coach Chat',
+        tag: appState.selectedContextTag || 'Life',
+        summary: `Topic: ${topic}\n\n${transcript}`,
+        nextTime: nextStep || '',
+        journalData: {
+          task: topic,
+          intensity: 5,
+          unload: transcript,
+          well: '',
+          workOn: '',
+          improve: nextStep || ''
+        },
+        chatHistory: JSON.parse(JSON.stringify(appState.coachChatHistory))
+      };
+
+      appState.logs.unshift(entry);
+      await dbSet(STORAGE_KEYS.LOGS, appState.logs);
+      showGentleToast('Saved AI Coach chat to today’s Journal & Calendar!');
+    }
+
     function sendCoachQuickPrompt(text) {
       document.getElementById('coach-chat-input').value = text;
       sendCoachMessage();
@@ -3450,17 +3544,37 @@ Idea for next time: ${draft.improve || 'not specified'}`;
         .join(' | ');
       const recentLogs = appState.logs
         .slice(0, 4)
-        .map((l) => `[${l.tag}] ${l.type}: ${l.summary}`)
+        .map((l) => `[${l.tag}] ${l.type}: ${l.summary.slice(0, 140)}`)
         .join(' ; ');
 
-      return `You are a warm, calm, neurodivergent-friendly executive-function coach inside the "Ground & Log" app${userName ? ` supporting ${userName}` : ''}.
-Your job is to respond directly and specifically to whatever the user just said—never give generic filler.
+      return `You are a warm, practical, neurodivergent-friendly executive-function coach inside the "Ground & Log" app${userName ? ` supporting ${userName}` : ''}.
+Your job is to give genuinely helpful, specific, actionable support tailored to what the user just wrote—never give vague one-line replies or repetitive filler.
 Rules:
-- Keep responses concise (3 to 6 short lines max), gentle, and low-demand.
-- If the user names a specific task (e.g., "Shower", "Email", "Study", "Tidy", "Eat"), break that exact task down into 2 or 3 tiny, concrete 120-second starter steps (starting with sensory/transition prep so they don't even have to commit to the whole task yet).
-- End with one low-pressure question.
+- Always provide 2 to 3 concrete, distinct, low-friction options or tiny 120-second starter moves numbered 1., 2., 3. so the user has clear suggestions to choose from.
+- If the user says they have "no motivation", feel frozen, or have low battery, validate that motivation doesn't have to come first and offer 3 distinct zero-pressure paths (e.g., 1. a sensory/body reset, 2. a 2-minute micro-step with zero commitment to finish, 3. permission to consciously park/rest).
+- If the user names a specific task (e.g., "Toast", "Shower", "Email", "Study", "Tidy"), break that exact task into 3 tiny, concrete starter moves (starting with transition/sensory prep).
+- Do not over-reference past logs unless directly relevant, and never repeat phrasing you already used earlier in the conversation.
+- End with one gentle, low-pressure question.
 User's current Park Pile folders: ${folderSummary || 'none yet'}.
-User's recent check-ins: ${recentLogs || 'none yet'}.`;
+User's recent check-ins (background context only): ${recentLogs || 'none yet'}.`;
+    }
+
+    function buildJournalSystemPrompt(draft) {
+      const userName = (appState.settings.userName || '').trim();
+      return `You are a compassionate, grounded reflection partner inside "Ground & Log"${userName ? ` speaking with ${userName}` : ''}.
+The user experienced a new or tough attempt and wrote:
+- Task/Event: ${draft.task || 'Not specified'}
+- Intensity: ${draft.intensity || 5}/10
+- What felt wrong/heavy: ${draft.unload || 'Not specified'}
+- What went well: ${draft.well || 'Not specified'}
+- Things to work on: ${draft.workOn || 'Not specified'}
+- Idea for next time: ${draft.improve || 'Not specified'}
+
+Guidelines for every reply:
+- Respond directly and naturally to the user's latest message and the full story of their entry.
+- NEVER repeat their intensity rating (e.g. "9/10") or repeat phrases you already used in earlier turns.
+- Validate how tough or awkward the situation felt without toxic positivity, recognise what went well, and offer 1 to 2 concrete, practical ideas or phrasing tweaks that could make next time easier.
+- Keep your tone warm, conversational, and helpful (around 80 to 140 words), ending with one thoughtful, easy-to-answer follow-up question.`;
     }
 
     function buildJournalSystemPrompt(draft) {
@@ -3553,6 +3667,14 @@ Respond directly to the specific details they shared. Validate the difficulty wi
 
         for (const model of models.slice(0, 4)) {
           try {
+            const genConfig = {
+              temperature: 0.5,
+              maxOutputTokens: 1536
+            };
+            if (model.includes('2.5')) {
+              genConfig.thinkingConfig = { thinkingBudget: 0 };
+            }
+
             let resp = await fetchWithTimeout(
               `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
               {
@@ -3561,10 +3683,10 @@ Respond directly to the specific details they shared. Validate the difficulty wi
                 body: JSON.stringify({
                   systemInstruction: { parts: [{ text: systemPrompt }] },
                   contents: cleanTurns,
-                  generationConfig: { temperature: 0.7, maxOutputTokens: 350 }
+                  generationConfig: genConfig
                 })
               },
-              14000
+              15000
             );
 
             let data = await resp.json().catch(() => ({}));
@@ -3582,10 +3704,10 @@ Respond directly to the specific details they shared. Validate the difficulty wi
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
                     contents: mergedTurns,
-                    generationConfig: { temperature: 0.7, maxOutputTokens: 350 }
+                    generationConfig: genConfig
                   })
                 },
-                14000
+                15000
               );
               data = await resp.json().catch(() => ({}));
             }
@@ -3660,6 +3782,7 @@ Respond directly to the specific details they shared. Validate the difficulty wi
 
     function renderPatternsView() {
       renderAllTagBars();
+      renderAutoSnapshotStatus();
       const statsGrid = document.getElementById('patterns-stats-grid');
       const tagBars = document.getElementById('patterns-tag-bars');
       const histList = document.getElementById('patterns-history-list');
@@ -3778,15 +3901,231 @@ Respond directly to the specific details they shared. Validate the difficulty wi
     }
 
     function downloadJSONBackup() {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        folders: appState.folders,
-        logs: appState.logs,
-        customTags: appState.customTags,
-        settings: appState.settings
-      };
+      const includeKey = Boolean(document.getElementById('backup-include-apikey')?.checked);
+      const payload = buildFullBackupPayload(includeKey);
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       triggerFileDownload(blob, `ground-and-log-backup-${toLocalDateKey(new Date())}.json`);
+      showGentleToast('Full backup JSON downloaded!');
+    }
+
+    function copyFullBackupToClipboard() {
+      const includeKey = Boolean(document.getElementById('backup-include-apikey')?.checked);
+      const payload = buildFullBackupPayload(includeKey);
+      const text = JSON.stringify(payload, null, 2);
+      const tempTa = document.createElement('textarea');
+      tempTa.value = text;
+      tempTa.setAttribute('readonly', '');
+      tempTa.style.position = 'fixed';
+      tempTa.style.opacity = '0';
+      document.body.appendChild(tempTa);
+      tempTa.select();
+      try {
+        document.execCommand('copy');
+        showGentleToast('Full backup JSON copied to clipboard!');
+      } catch (e) {
+        showGentleToast('Could not copy automatically — try Download Backup (.json).');
+      }
+      tempTa.remove();
+    }
+
+    let pendingValidatedBackup = null;
+
+    function parseAndValidateBackupObject(rawText) {
+      const parsed = JSON.parse(String(rawText || '').trim());
+      if (!parsed || typeof parsed !== 'object') {
+        throw new Error('Backup must be a JSON object.');
+      }
+      const logs = Array.isArray(parsed.logs) ? parsed.logs : [];
+      const folders = Array.isArray(parsed.parkPile)
+        ? parsed.parkPile
+        : (Array.isArray(parsed.folders) ? parsed.folders : []);
+      const savedDayPlans = parsed.savedDayPlans && typeof parsed.savedDayPlans === 'object'
+        ? parsed.savedDayPlans
+        : {};
+      const customTags = Array.isArray(parsed.customTags) ? parsed.customTags : [];
+
+      if (!logs.length && !folders.length && !Object.keys(savedDayPlans).length && !parsed.settings && !parsed.timeCalcState) {
+        throw new Error('No Ground & Log records found in this JSON.');
+      }
+
+      return {
+        raw: parsed,
+        logs,
+        folders,
+        customTags,
+        savedDayPlans,
+        timeCalcState: parsed.timeCalcState || null,
+        bonusTimerState: parsed.bonusTimerState || null,
+        settings: parsed.settings || null
+      };
+    }
+
+    function previewBackupFromTextarea() {
+      const ta = document.getElementById('restore-json-textarea');
+      const box = document.getElementById('restore-preview-box');
+      const sumEl = document.getElementById('restore-preview-summary');
+      if (!ta || !box || !sumEl) return;
+
+      const text = ta.value.trim();
+      if (!text) {
+        pendingValidatedBackup = null;
+        box.classList.add('hidden');
+        return;
+      }
+
+      try {
+        const validated = parseAndValidateBackupObject(text);
+        pendingValidatedBackup = validated;
+        const taskCount = validated.folders.reduce((acc, f) => acc + (Array.isArray(f.tasks) ? f.tasks.length : 0), 0);
+        const dayPlanCount = Object.keys(validated.savedDayPlans).length;
+        const dateNote = validated.raw.exportedAt ? ` (from ${formatDisplayTime(validated.raw.exportedAt)})` : '';
+        sumEl.textContent = `Ready to restore${dateNote}: ${validated.logs.length} journal logs, ${validated.folders.length} folders (${taskCount} tasks), ${dayPlanCount} saved day plans.`;
+        box.classList.remove('hidden');
+      } catch (e) {
+        pendingValidatedBackup = null;
+        sumEl.textContent = `Invalid backup JSON: ${e.message}`;
+        box.classList.remove('hidden');
+      }
+    }
+
+    function handleBackupFileSelect(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const ta = document.getElementById('restore-json-textarea');
+        if (ta) {
+          ta.value = String(reader.result || '');
+          previewBackupFromTextarea();
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function applyValidatedBackupRestore() {
+      if (!pendingValidatedBackup) {
+        showGentleToast('Please load or paste a valid backup JSON first.');
+        return;
+      }
+
+      const modeEl = document.querySelector('input[name="restore-mode"]:checked');
+      const mode = modeEl ? modeEl.value : 'merge';
+
+      await saveRollingAutoSnapshot('before_restore');
+      await executeBackupRestore(pendingValidatedBackup, mode);
+
+      const ta = document.getElementById('restore-json-textarea');
+      if (ta) ta.value = '';
+      document.getElementById('restore-preview-box')?.classList.add('hidden');
+      pendingValidatedBackup = null;
+    }
+
+    async function executeBackupRestore(validated, mode = 'merge') {
+      if (mode === 'replace') {
+        appState.logs = [...validated.logs];
+        appState.folders = validated.folders.length ? [...validated.folders] : appState.folders;
+        appState.customTags = [...validated.customTags];
+        appState.savedTimeCalcDays = Object.assign({}, validated.savedDayPlans);
+        if (validated.timeCalcState && Array.isArray(validated.timeCalcState.steps)) {
+          appState.timeCalc = Object.assign(appState.timeCalc, validated.timeCalcState);
+        }
+        if (validated.settings) {
+          const preservedKey = appState.settings.apiKey;
+          appState.settings = Object.assign(appState.settings, validated.settings);
+          if (!validated.settings.apiKey && preservedKey) {
+            appState.settings.apiKey = preservedKey;
+          }
+        }
+      } else {
+        // Merge safely without duplicating existing logs, folders, tasks, or day plans
+        const seenIds = new Set(appState.logs.map((l) => l.id));
+        const seenSigs = new Set(appState.logs.map((l) => `${l.timestamp}|${l.summary}`));
+        for (const item of validated.logs) {
+          const sig = `${item.timestamp}|${item.summary}`;
+          if (!seenIds.has(item.id) && !seenSigs.has(sig)) {
+            appState.logs.push(item);
+            seenIds.add(item.id);
+            seenSigs.add(sig);
+          }
+        }
+        appState.logs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+        for (const incomingF of validated.folders) {
+          if (!incomingF || !incomingF.name) continue;
+          const existingF = appState.folders.find((f) => f.name.toLowerCase() === incomingF.name.toLowerCase());
+          if (existingF) {
+            for (const t of (incomingF.tasks || [])) {
+              if (!existingF.tasks.includes(t)) existingF.tasks.push(t);
+            }
+          } else {
+            appState.folders.push({
+              id: incomingF.id || ('f_res_' + Math.random().toString(36).slice(2, 8)),
+              name: incomingF.name,
+              tasks: [...(incomingF.tasks || [])]
+            });
+          }
+        }
+
+        for (const tag of validated.customTags) {
+          if (typeof tag === 'string' && !getAllTags().some((x) => x.toLowerCase() === tag.toLowerCase())) {
+            appState.customTags.push(tag);
+          }
+        }
+
+        appState.savedTimeCalcDays = Object.assign({}, validated.savedDayPlans, appState.savedTimeCalcDays);
+
+        if (validated.settings) {
+          appState.settings.userName = appState.settings.userName || validated.settings.userName || '';
+          appState.settings.emergencyContact = appState.settings.emergencyContact || validated.settings.emergencyContact || '';
+          appState.settings.supportContact = appState.settings.supportContact || validated.settings.supportContact || '';
+          appState.settings.medStartDate = appState.settings.medStartDate || validated.settings.medStartDate || '';
+          if (!appState.settings.apiKey && validated.settings.apiKey) {
+            appState.settings.apiKey = validated.settings.apiKey;
+          }
+        }
+      }
+
+      if (validated.bonusTimerState && typeof validated.bonusTimerState === 'object') {
+        await dbSet(STORAGE_KEYS.BONUS_TIMER, validated.bonusTimerState);
+        await restoreBonusTimerState();
+      }
+
+      await dbSet(STORAGE_KEYS.FOLDERS, appState.folders);
+      await dbSet(STORAGE_KEYS.LOGS, appState.logs);
+      await dbSet(STORAGE_KEYS.TAGS, appState.customTags);
+      await dbSet(STORAGE_KEYS.SETTINGS, appState.settings);
+      await dbSet(STORAGE_KEYS.TIMECALC, appState.timeCalc);
+      await dbSet(STORAGE_KEYS.TIMECALC_SAVED_DAYS, appState.savedTimeCalcDays);
+
+      applySettingsToUI();
+      renderHomeView();
+      renderAllTagBars();
+      populateFolderDropdowns();
+      renderTimeCalcView();
+      renderPatternsView();
+      showGentleToast(mode === 'replace' ? 'Backup restored (replaced all data)!' : 'Backup merged safely with your existing data!');
+    }
+
+    async function restoreRollingAutoSnapshot() {
+      const snap = readLocalFallback(STORAGE_KEYS.AUTO_SNAPSHOT, null) || (await dbGet(STORAGE_KEYS.AUTO_SNAPSHOT));
+      if (!snap) {
+        showGentleToast('No rolling auto-snapshot found in this browser yet.');
+        return;
+      }
+      try {
+        const validated = parseAndValidateBackupObject(JSON.stringify(snap));
+        await executeBackupRestore(validated, 'merge');
+      } catch (e) {
+        showGentleToast('Could not restore auto-snapshot: ' + e.message);
+      }
+    }
+
+    function openBackupSectionFromSettings() {
+      closeSettingsModal();
+      openAppPage('patterns');
+      setTimeout(() => {
+        document.getElementById('backup-restore-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
     }
 
     function restoreJSONBackup(event) {
@@ -3936,14 +4275,15 @@ Respond directly to the specific details they shared. Validate the difficulty wi
 
     (async function initApp() {
       await loadAllAppData();
+      await restoreBonusTimerState();
       applySettingsToUI();
       renderHomeView();
-      initTimeBlindnessScheduler();
       renderTimeCalcView();
       renderAllTagBars();
       populateFolderDropdowns();
       updateApiNoticeBanners();
       startStep1TimerLoop();
+      startAlarmWatcherLoop();
     })();
   </script>
 </body>
