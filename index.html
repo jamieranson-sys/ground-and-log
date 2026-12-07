@@ -3868,11 +3868,11 @@ Respond directly to the specific details they shared. Validate the difficulty wi
           cleanTurns.push({ role: 'user', parts: [{ text: userMessage }] });
         }
 
-        const preferredModels = ['gemini-3-flash', 'gemini-3.8-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
-        let models = [...preferredModels];
+        const fallbackModels = ['gemini-3-flash-preview', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+        let discoveredList = [];
 
         if (cachedDiscoveredModels && cachedDiscoveredKey === apiKey) {
-          models = Array.from(new Set([...preferredModels, ...cachedDiscoveredModels]));
+          discoveredList = [...cachedDiscoveredModels];
         } else {
           try {
             const listResp = await fetchWithTimeout(
@@ -3897,17 +3897,23 @@ Respond directly to the specific details they shared. Validate the difficulty wi
                   !name.includes('computer-use')
                 );
               if (discovered.length) {
+                discovered.sort((a, b) => {
+                  const rank = (n) => (n === 'gemini-3-flash-preview' ? 0 : n.startsWith('gemini-3') ? 1 : n === 'gemini-2.5-flash' ? 2 : 3);
+                  return rank(a) - rank(b);
+                });
                 cachedDiscoveredModels = discovered;
                 cachedDiscoveredKey = apiKey;
-                models = Array.from(new Set([...preferredModels, ...discovered]));
+                discoveredList = [...discovered];
               }
             }
           } catch (e) {}
         }
 
+        const models = Array.from(new Set([...fallbackModels, ...discoveredList]));
         let lastErrMsg = '';
+        let authErrMsg = '';
 
-        for (const model of models.slice(0, 5)) {
+        for (const model of models.slice(0, 6)) {
           try {
             const genConfig = {
               temperature: 0.5,
@@ -3954,7 +3960,13 @@ Respond directly to the specific details they shared. Validate the difficulty wi
             }
 
             if (!resp.ok) {
-              if (!lastErrMsg) lastErrMsg = data?.error?.message || `HTTP ${resp.status} (${model})`;
+              const msg = data?.error?.message || `HTTP ${resp.status} (${model})`;
+              if (resp.status === 400 || resp.status === 401 || resp.status === 403 || /api.?key|permission|invalid|expired/i.test(msg)) {
+                authErrMsg = msg;
+              }
+              if (resp.status !== 404 || !lastErrMsg) {
+                lastErrMsg = msg;
+              }
               continue;
             }
 
@@ -3976,7 +3988,7 @@ Respond directly to the specific details they shared. Validate the difficulty wi
         }
 
         appState.apiConnected = false;
-        appState.lastApiError = lastErrMsg || 'Could not reach Gemini API.';
+        appState.lastApiError = authErrMsg || lastErrMsg || 'Could not reach Gemini API.';
         updateApiNoticeBanners();
         return { text: fallbackFn(), isOffline: true };
       } catch (outerErr) {
